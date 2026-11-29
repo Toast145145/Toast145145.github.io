@@ -77,6 +77,72 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-Linux的shell脚本" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" class="article-date">
+  <time class="dt-published" datetime="2026-11-29T13:18:18.000Z" itemprop="datePublished">2026-11-29</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/">Linux的shell脚本</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-Linux的shell脚本"><a href="#一-Linux的shell脚本" class="headerlink" title="一.Linux的shell脚本"></a>一.Linux的shell脚本</h1><h2 id="1-当前目下新建shell脚本，执行脚本输入1"><a href="#1-当前目下新建shell脚本，执行脚本输入1" class="headerlink" title="1.当前目下新建shell脚本，执行脚本输入1"></a>1.当前目下新建shell脚本，执行脚本输入1</h2><p><code>#使下面的内容覆盖在file.sh,再说明将以sh结尾</code></p>
+<p>&#96;&#96;cat &lt; file.sh &gt;&gt; sh&#96;</p>
+<p><code>#！记着</code></p>
+<p><code>#!/bin/bash</code></p>
+<p><code>echo 1</code></p>
+<p><code>sh</code></p>
+<p><code>chmod +x file.sh  #加权限</code></p>
+<p><code>./file.sh</code></p>
+<p>注意点：&gt;&gt;sh和&lt;&lt;sh 不相同，前者是告知后面以sh做结尾，后者是追加内容</p>
+<p>“\images\屏幕截图 2026-11-29 104657.png”</p>
+<h2 id="2-在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file-txt"><a href="#2-在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file-txt" class="headerlink" title="2.在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file.txt"></a>2.在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file.txt</h2><p><code>crontab  -e</code></p>
+<ul>
+<li><ul>
+<li><ul>
+<li><ul>
+<li><ul>
+<li><p><code>/file.sh &gt;&gt;/file.txt</code></p>
+<p>​    要改的          最终脚本</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmx1w6i5i0004yoth5ofc6u4u" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-Linux的基本命令行，正则运算" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" class="article-date">
@@ -174,7 +240,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" data-id="cmx1kh8cf000314th7msse7mz" data-title="Linux的基本命令行，正则运算" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" data-id="cmx1w6i5i0005yothc9jj1d3r" data-title="Linux的基本命令行，正则运算" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -212,7 +278,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/27/20261127/" data-id="cmx1kh8cf000514thejicbemy" data-title="20261127" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/27/20261127/" data-id="cmx1w6i5h0003yothfbqsg3nx" data-title="20261127" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -280,7 +346,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/26/20261126-python/" data-id="cmx1kh8cd000114th2gn70yix" data-title="python有关学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/26/20261126-python/" data-id="cmx1w6i5h0002yotha36pftkb" data-title="python有关学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -331,7 +397,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/25/20261125/" data-id="cmx1kh8cg000814thd60yg9bg" data-title="20261125" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/25/20261125/" data-id="cmx1w6i5g0001yothflw04sxi" data-title="20261125" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -382,7 +448,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/24/hello-world/" data-id="cmx1kh8ce000214thduwpe2sb" data-title="Hello World" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/24/hello-world/" data-id="cmx1w6i5i0006yothdbm5el5c" data-title="Hello World" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -430,7 +496,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2025/11/25/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/" data-id="cmx1kh8cf000414th8vpo0rhp" data-title="我的第一篇博客" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2025/11/25/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/" data-id="cmx1w6i5i0007yothatjq3xtg" data-title="我的第一篇博客" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -496,6 +562,10 @@
       <ul>
         
           <li>
+            <a href="/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/">Linux的shell脚本</a>
+          </li>
+        
+          <li>
             <a href="/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/">Linux的基本命令行，正则运算</a>
           </li>
         
@@ -509,10 +579,6 @@
         
           <li>
             <a href="/2026/11/25/20261125/">20261125</a>
-          </li>
-        
-          <li>
-            <a href="/2026/11/24/hello-world/">Hello World</a>
           </li>
         
       </ul>
