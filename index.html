@@ -77,6 +77,56 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-python的装饰器和数据结构" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" class="article-date">
+  <time class="dt-published" datetime="2026-11-30T13:28:19.000Z" itemprop="datePublished">2026-11-30</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">python的装饰器和数据结构</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-python的装饰器"><a href="#一-python的装饰器" class="headerlink" title="一.python的装饰器"></a>一.python的装饰器</h1><h2 id="1-作用"><a href="#1-作用" class="headerlink" title="1.作用"></a>1.作用</h2><p>有多个项目需要相同的前缀后缀或改动时，可以通过解释器来减少编写时间让代码更简洁（<strong>在不修改原函数代码的前提下，动态扩展函数或类的功能</strong>。）</p>
+<h2 id="2-形式"><a href="#2-形式" class="headerlink" title="2.形式"></a>2.形式</h2><p>通过一个函数来包装另一个函数</p>
+<p>def one_function(original_function)</p>
+<p>​		#这个*args,**kwargs是原函数的执行变量</p>
+<p>​		def wrapper(*args,**kwargs)</p>
+<p>​		       #就可以开始加后缀前缀了或者改变</p>
+<p>​				print(“调试前”)</p>
+<p>​				#还要将最初的函数用变量接住</p>
+<p>​                 result &#x3D; original_function(*args,**kwargs)</p>
+<p>​				print(“调试后”)</p>
+<p>​				return result</p>
+<p>​	return wrapper	</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" data-id="cmx3brs5y0006kgth1r7sgrj8" data-title="python的装饰器和数据结构" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-Linux的shell脚本" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" class="article-date">
@@ -108,7 +158,7 @@
 <p><code>chmod +x file.sh  #加权限</code></p>
 <p><code>./file.sh</code></p>
 <p>注意点：&gt;&gt;sh和&lt;&lt;sh 不相同，前者是告知后面以sh做结尾，后者是追加内容</p>
-<p>“\images\屏幕截图 2026-11-29 104657.png”</p>
+<p>“&#x2F;images&#x2F;屏幕截图 2026-11-29 104657.png”</p>
 <h2 id="2-在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file-txt"><a href="#2-在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file-txt" class="headerlink" title="2.在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file.txt"></a>2.在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file.txt</h2><p><code>crontab  -e</code></p>
 <ul>
 <li><ul>
@@ -131,7 +181,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmx1x2l9c0004q0thhflo64rh" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmx3brs5y0004kgthhqa65ow3" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -248,7 +298,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" data-id="cmx1x2l9c0005q0thee263pna" data-title="Linux的基本命令行，正则运算" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" data-id="cmx3brs5y0005kgthanzd1han" data-title="Linux的基本命令行，正则运算" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -286,7 +336,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/27/20261127/" data-id="cmx1x2l9b0002q0th49nbdcee" data-title="20261127" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/27/20261127/" data-id="cmx3brs5y0003kgth87us9y37" data-title="20261127" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -354,7 +404,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/26/20261126-python/" data-id="cmx1x2l9b0003q0th4pko05ou" data-title="python有关学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/26/20261126-python/" data-id="cmx3brs5x0002kgth3mcrecuz" data-title="python有关学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -405,7 +455,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/25/20261125/" data-id="cmx1x2l9a0001q0th8ikjbew3" data-title="20261125" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/25/20261125/" data-id="cmx3brs5w0001kgth6ts99j4q" data-title="20261125" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -456,7 +506,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/24/hello-world/" data-id="cmx1x2l9c0007q0th83exaray" data-title="Hello World" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/24/hello-world/" data-id="cmx3brs5z0008kgth17co9dqs" data-title="Hello World" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -504,7 +554,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2025/11/25/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/" data-id="cmx1x2l9c0006q0thd1lv7y6n" data-title="我的第一篇博客" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2025/11/25/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/" data-id="cmx3brs5z0007kgth5ouu01z8" data-title="我的第一篇博客" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -570,6 +620,10 @@
       <ul>
         
           <li>
+            <a href="/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">python的装饰器和数据结构</a>
+          </li>
+        
+          <li>
             <a href="/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/">Linux的shell脚本</a>
           </li>
         
@@ -583,10 +637,6 @@
         
           <li>
             <a href="/2026/11/26/20261126-python/">python有关学习</a>
-          </li>
-        
-          <li>
-            <a href="/2026/11/25/20261125/">20261125</a>
           </li>
         
       </ul>
