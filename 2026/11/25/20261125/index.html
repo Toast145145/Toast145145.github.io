@@ -15,8 +15,9 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://toast145145.github.io/images/python-notes-221528.png">
 <meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-01-110944.png">
+<meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-01-113956.png">
 <meta property="article:published_time" content="2026-11-25T13:36:29.000Z">
-<meta property="article:modified_time" content="2026-12-01T03:24:26.025Z">
+<meta property="article:modified_time" content="2026-12-01T03:53:08.997Z">
 <meta property="article:author" content="Toast145145">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://toast145145.github.io/images/python-notes-221528.png">
@@ -130,11 +131,29 @@
 <p>易错点：<img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-01-110944.png" alt="屏幕截图-2026-12-01-110944"></p>
 <p>这是我刚刚写的，有以下几个错误:1.for 和 in的位置写反了</p>
 <p>​														2.列表中没用双引号来表达字符串</p>
+<h6 id="3-集合推导式"><a href="#3-集合推导式" class="headerlink" title="3.集合推导式"></a>3.集合推导式</h6><p>格式：{  表达式for变量  in数据源   if  条件   }</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-01-113956.png" alt="屏幕截图-2026-12-01-113956"></p>
+<h6 id="4-元组推导式"><a href="#4-元组推导式" class="headerlink" title="4.元组推导式"></a>4.元组推导式</h6><p>其实元组并没有推导式，是利用列表，range范围，集合，字典再加上tuple来构成元组推导式</p>
+<p>eg： <code>a = (x for x in range(1,10))</code></p>
+<blockquote>
+<blockquote>
+<blockquote>
+<p><code>a</code><br><code>&lt;generator object &lt;genexpr&gt; at 0x7faf6ee20a50&gt;  # 返回的是生成器对象</code></p>
+</blockquote>
+</blockquote>
+</blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<p><code>tuple(a)       # 使用 tuple() 函数，可以直接将生成器对象转换成元组</code><br><code>(1, 2, 3, 4, 5, 6, 7, 8, 9)</code></p>
+</blockquote>
+</blockquote>
+</blockquote>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/25/20261125/" data-id="cmx44vbg30002gsthas23gygs" data-title="python的集合，条件控制，循环语句，编程的第一步，python推导式" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/25/20261125/" data-id="cmx45wi7a0002ngth713199ah" data-title="python的集合，条件控制，循环语句，编程的第一步，python推导式" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
