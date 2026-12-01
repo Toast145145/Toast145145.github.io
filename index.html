@@ -101,21 +101,37 @@
       
         <h1 id="一-python的装饰器"><a href="#一-python的装饰器" class="headerlink" title="一.python的装饰器"></a>一.python的装饰器</h1><h2 id="1-作用"><a href="#1-作用" class="headerlink" title="1.作用"></a>1.作用</h2><p>有多个项目需要相同的前缀后缀或改动时，可以通过解释器来减少编写时间让代码更简洁（<strong>在不修改原函数代码的前提下，动态扩展函数或类的功能</strong>。）</p>
 <h2 id="2-形式"><a href="#2-形式" class="headerlink" title="2.形式"></a>2.形式</h2><p>通过一个函数来包装另一个函数</p>
-<p>def one_function(original_function)</p>
-<p>​		#这个*args,**kwargs是原函数的执行变量</p>
-<p>​		def wrapper(*args,**kwargs)</p>
-<p>​		       #就可以开始加后缀前缀了或者改变</p>
-<p>​				print(“调试前”)</p>
-<p>​				#还要将最初的函数用变量接住</p>
-<p>​                 result &#x3D; original_function(*args,**kwargs)</p>
-<p>​				print(“调试后”)</p>
-<p>​				return result</p>
-<p>​	return wrapper	</p>
+<p><code>def one_function(original_function)</code></p>
+<p>​		&#96;#这个*args,**kwargs是原函数的参数</p>
+<p>​		<code>def wrapper(*args,**kwargs)</code></p>
+<p>​		       <code>#就可以开始加后缀前缀了或者改变</code></p>
+<p>​				<code>print(&quot;调试前&quot;)</code></p>
+<p>​				<code>#还要将最初的函数用变量接住</code></p>
+<p>​                 <code>result = original_function(*args,**kwargs)</code></p>
+<p>​				<code>print(&quot;调试后&quot;)</code></p>
+<p>​				<code>return result</code></p>
+<p>​	<code>return wrapper	#因为后面要用所以要用return来返回值</code></p>
+<p>目前已经将装饰器定义好，接下来用装饰糖来加在需要的函数上</p>
+<p><code>@</code>one_function</p>
+<p><strong>def</strong> target_function():</p>
+<p><code>   **print**(&quot;原函数执行&quot;)</code></p>
+<h1 id="二-python的数据结构"><a href="#二-python的数据结构" class="headerlink" title="二.python的数据结构"></a>二.python的数据结构</h1><h2 id="1-列表"><a href="#1-列表" class="headerlink" title="1.列表"></a>1.列表</h2><p>因为列表的可修改，所以可以用它来实行python没有的功能</p>
+<h3 id="1-实现栈的功能"><a href="#1-实现栈的功能" class="headerlink" title="1.实现栈的功能"></a>1.实现栈的功能</h3><p>栈：先进后出</p>
+<p>Push（压入）  &#x3D;   append</p>
+<p>pop（弹出）  &#x3D;     pop</p>
+<p>peek&#x2F;Top (查看栈顶元素)  &#x3D;   用下标</p>
+<p><strong>isEmpty（检查是否为空）</strong> &#x3D;   看列表的长度和0比较，再利用布尔值来输出正确还是错误</p>
+<p>size(<strong>获取栈的大小</strong>)  &#x3D;    len()</p>
+<p>队列：先进先出</p>
+<p>先加上<strong>from</strong> collections <strong>import</strong> deque</p>
+<p>从队首移除元素  &#x3D;    first_element &#x3D; queue.popleft()<br>查看队首元素（不移除）  &#x3D;   用下标</p>
+<p>检查队列是否为空   &#x3D;    类比栈</p>
+<p># 获取队列大小   &#x3D;     类比栈</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" data-id="cmx3brs5y0006kgth1r7sgrj8" data-title="python的装饰器和数据结构" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" data-id="cmx44oghs0005ikthf44v2rha" data-title="python的装饰器和数据结构" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -158,7 +174,7 @@
 <p><code>chmod +x file.sh  #加权限</code></p>
 <p><code>./file.sh</code></p>
 <p>注意点：&gt;&gt;sh和&lt;&lt;sh 不相同，前者是告知后面以sh做结尾，后者是追加内容</p>
-<p>“&#x2F;images&#x2F;屏幕截图 2026-11-29 104657.png”</p>
+<p><img src="https://toast145145.github.io/images/20261129-104657.png" alt="shell脚本示例"></p>
 <h2 id="2-在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file-txt"><a href="#2-在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file-txt" class="headerlink" title="2.在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file.txt"></a>2.在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file.txt</h2><p><code>crontab  -e</code></p>
 <ul>
 <li><ul>
@@ -181,7 +197,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmx3brs5y0004kgthhqa65ow3" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmx44oghr0002ikth17383uyb" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -285,12 +301,9 @@
 </li>
 <li><p><code>--strip-components=1</code>：去掉一层目录（CTF 高频）</p>
 <h1 id="二-python的正则运算"><a href="#二-python的正则运算" class="headerlink" title="二.python的正则运算"></a>二.python的正则运算</h1><h2 id="1-元函数"><a href="#1-元函数" class="headerlink" title="1.元函数"></a>1.元函数</h2><ol>
-<li><p>​    .</p>
-<p>是除换行符以外的所有字符#就是可以代替任意东西</p>
-<ol start="2">
-<li></li>
-</ol>
+<li><p>是除换行符以外的所有字符#就是可以代替任意东西</p>
 </li>
+<li></li>
 </ol>
 </li>
 </ul>
@@ -298,45 +311,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" data-id="cmx3brs5y0005kgthanzd1han" data-title="Linux的基本命令行，正则运算" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-20261127" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/11/27/20261127/" class="article-date">
-  <time class="dt-published" datetime="2026-11-27T08:11:28.000Z" itemprop="datePublished">2026-11-27</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/11/27/20261127/">20261127</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/27/20261127/" data-id="cmx3brs5y0003kgth87us9y37" data-title="20261127" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" data-id="cmx44oghs0003ikthh85zf8bh" data-title="Linux的基本命令行，正则运算" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -404,7 +379,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/26/20261126-python/" data-id="cmx3brs5x0002kgth3mcrecuz" data-title="python有关学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/26/20261126-python/" data-id="cmx44oghs0004ikth7m129au8" data-title="python有关学习" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -430,7 +405,7 @@
         
   
     <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/11/25/20261125/">20261125</a>
+      <a class="p-name article-title" href="/2026/11/25/20261125/">python的集合，条件控制，循环语句，编程的第一步，python推导式</a>
     </h1>
   
 
@@ -451,115 +426,28 @@
 <h3 id="4-编程第一步"><a href="#4-编程第一步" class="headerlink" title="4.编程第一步"></a>4.编程第一步</h3><p><img src="https://toast145145.github.io/images/python-notes-221528.png" alt="屏幕截图 2026-11-25 221528"></p>
 <p>​            </p>
 <p>a, b &#x3D; b, a+b  #这是将a变b，b变a+b</p>
-<h3 id="5-Python-推导式"><a href="#5-Python-推导式" class="headerlink" title="5.Python 推导式"></a>5.Python 推导式</h3><h5 id="基本都是-前面是不同类型不同形式-for-in-if"><a href="#基本都是-前面是不同类型不同形式-for-in-if" class="headerlink" title="基本都是 #前面是不同类型不同形式#   for      in      if"></a>基本都是 #前面是不同类型不同形式#   for      in      if</h5>
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/25/20261125/" data-id="cmx3brs5w0001kgth6ts99j4q" data-title="20261125" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-hello-world" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/11/24/hello-world/" class="article-date">
-  <time class="dt-published" datetime="2026-11-24T03:36:54.151Z" itemprop="datePublished">2026-11-24</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/11/24/hello-world/">Hello World</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>Welcome to <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a target="_blank" rel="noopener" href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a target="_blank" rel="noopener" href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a target="_blank" rel="noopener" href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>
-<h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/writing.html">Writing</a></p>
-<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/server.html">Server</a></p>
-<h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/generating.html">Generating</a></p>
-<h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure>
-
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>
+<h3 id="5-Python-推导式"><a href="#5-Python-推导式" class="headerlink" title="5.Python 推导式"></a>5.Python 推导式</h3><h6 id="1-列表推导式"><a href="#1-列表推导式" class="headerlink" title="1.列表推导式"></a>1.列表推导式</h6><p>格式：[表达式  for   变量   in   列表  if  条件]</p>
+<p><strong>注意：表达式可以是有返回值的函数</strong></p>
+<p><code>eg:</code></p>
+<p><code>def double(num)&lt;u&gt;：&lt;/u&gt;</code></p>
+<p>​		<code>return  num*2</code></p>
+<p><code>a = &lt;u&gt;[&lt;/u&gt;double(x)  for  x  in   range(10)&lt;u&gt;]&lt;/u&gt;</code></p>
+<p>&#96;print(a) &#96;&#96;&#96;</p>
+<h5 id="2-字典推导式"><a href="#2-字典推导式" class="headerlink" title="2.字典推导式"></a>2.字典推导式</h5><p>格式：{key:value   for 变量  in  范围 if  条件 } #变量就是前面key:value中有的未加工的元素</p>
+<p>例子：使用列表和其长度来构造字典推导式</p>
+<p><code>list = [&quot;jindong&quot;,&quot;taobao&quot;,&quot;pinduoduo&quot;]</code></p>
+<p><code>a  =   &#123;len(x):x for  x in list  &#125;</code></p>
+<p><code>print(a)</code></p>
+<p>易错点：”E:\blog\source\images\屏幕截图 2026-12-01 110944.png”</p>
+<p>这是我刚刚写的，有以下几个错误:1</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/24/hello-world/" data-id="cmx3brs5z0008kgth17co9dqs" data-title="Hello World" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/25/20261125/" data-id="cmx44oghq0001ikth09kgbdj6" data-title="python的集合，条件控制，循环语句，编程的第一步，python推导式" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-我的第一篇博客" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2025/11/25/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/" class="article-date">
-  <time class="dt-published" datetime="2025-11-25T08:20:00.000Z" itemprop="datePublished">2025-11-25</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2025/11/25/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/">我的第一篇博客</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h2 id="你好，世界"><a href="#你好，世界" class="headerlink" title="你好，世界"></a>你好，世界</h2><p>这是这个博客的第一篇文章，用来验证从<strong>本地写作</strong>到<strong>线上发布</strong>的完整流程。</p>
-<p>顺便把常用的东西记在这里，方便以后回来抄。</p>
-        
-          <p class="article-more-link">
-            <a href="/2025/11/25/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/#more">阅读全文</a>
-          </p>
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2025/11/25/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2/" data-id="cmx3brs5z0007kgth5ouu01z8" data-title="我的第一篇博客" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/GitHub-Pages/" rel="tag">GitHub Pages</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Hexo/" rel="tag">Hexo</a></li></ul>
-
     </footer>
   </div>
   
@@ -575,39 +463,18 @@
           <aside id="sidebar">
   
     
-  <div class="widget-wrap">
-    <h3 class="widget-title">分类</h3>
-    <div class="widget">
-      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a></li></ul>
-    </div>
-  </div>
-
 
   
     
-  <div class="widget-wrap">
-    <h3 class="widget-title">标签</h3>
-    <div class="widget">
-      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/GitHub-Pages/" rel="tag">GitHub Pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Hexo/" rel="tag">Hexo</a></li></ul>
-    </div>
-  </div>
-
 
   
     
-  <div class="widget-wrap">
-    <h3 class="widget-title">标签云</h3>
-    <div class="widget tagcloud">
-      <a href="/tags/GitHub-Pages/" style="font-size: 10px;">GitHub Pages</a> <a href="/tags/Hexo/" style="font-size: 10px;">Hexo</a>
-    </div>
-  </div>
-
   
     
   <div class="widget-wrap">
     <h3 class="widget-title">归档</h3>
     <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">十一月 2025</a></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li></ul>
     </div>
   </div>
 
@@ -632,11 +499,11 @@
           </li>
         
           <li>
-            <a href="/2026/11/27/20261127/">20261127</a>
+            <a href="/2026/11/26/20261126-python/">python有关学习</a>
           </li>
         
           <li>
-            <a href="/2026/11/26/20261126-python/">python有关学习</a>
+            <a href="/2026/11/25/20261125/">python的集合，条件控制，循环语句，编程的第一步，python推导式</a>
           </li>
         
       </ul>
