@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>SQL的简单注入 | Toast 的博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="一.SQL的less11.解题顺序：1.先找注入点 其中？是SQL中的分隔符，发现网页发生了变化，所以就是注入点 2.辨别是字符串还是数字的注入类型按照查询字段分成字符型和数字型，按照注入方式分成union注入，报错注入，布尔注入，时间注入。 区分字符和数字的方法是用and 1&#x3D;1还有1&#x3D;5 输入?id&#x3D;1and 1&#x3D;1还有?id&#x3D;1and 1&amp;#">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SQL的简单注入">
+<meta property="og:url" content="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/index.html">
+<meta property="og:site_name" content="Toast 的博客">
+<meta property="og:description" content="一.SQL的less11.解题顺序：1.先找注入点 其中？是SQL中的分隔符，发现网页发生了变化，所以就是注入点 2.辨别是字符串还是数字的注入类型按照查询字段分成字符型和数字型，按照注入方式分成union注入，报错注入，布尔注入，时间注入。 区分字符和数字的方法是用and 1&#x3D;1还有1&#x3D;5 输入?id&#x3D;1and 1&#x3D;1还有?id&#x3D;1and 1&amp;#">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-04-220350.png">
+<meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-093114.png">
+<meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-093315.png">
+<meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-094752.png">
+<meta property="article:published_time" content="2026-12-04T13:42:55.000Z">
+<meta property="article:modified_time" content="2026-12-05T07:51:25.051Z">
+<meta property="article:author" content="Toast145145">
+<meta property="article:tag" content="SQL注入">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-04-220350.png">
+  
+    <link rel="alternate" href="/atom.xml" title="Toast 的博客" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Toast 的博客</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">记录学习与折腾</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://Toast145145.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-SQL的简单注入" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" class="article-date">
+  <time class="dt-published" datetime="2026-12-04T13:42:55.000Z" itemprop="datePublished">2026-12-04</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      SQL的简单注入
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-SQL的less1"><a href="#一-SQL的less1" class="headerlink" title="一.SQL的less1"></a>一.SQL的less1</h1><h2 id="1-解题顺序："><a href="#1-解题顺序：" class="headerlink" title="1.解题顺序："></a>1.解题顺序：</h2><h3 id="1-先找注入点"><a href="#1-先找注入点" class="headerlink" title="1.先找注入点"></a>1.先找注入点</h3><p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-04-220350.png" alt="屏幕截图-2026-12-04-220350"></p>
+<p>其中？是SQL中的分隔符，发现网页发生了变化，所以就是注入点</p>
+<h3 id="2-辨别是字符串还是数字的"><a href="#2-辨别是字符串还是数字的" class="headerlink" title="2.辨别是字符串还是数字的"></a>2.辨别是字符串还是数字的</h3><p>注入类型按照查询字段分成字符型和数字型，按照注入方式分成union注入，报错注入，布尔注入，时间注入。</p>
+<p>区分字符和数字的方法是用and 1&#x3D;1还有1&#x3D;5</p>
+<p>输入?id&#x3D;1and 1&#x3D;1还有?id&#x3D;1and 1&#x3D;5</p>
+<p>如果是字符型，则前者后者都正常#<strong>服务器把他全部装到字符里面了</strong></p>
+<p>如果是数字型，则前者正确，后者错误#<strong>因为在and1&#x3D;1为正确，1&#x3D;5为错误</strong></p>
+<p>3.if是字符，则去找闭合方法：‘   “ ’） ”）</p>
+<p>在?id&#x3D;1后面加上 ‘   “ ’） ”），看哪个出错，就是哪个闭合方式</p>
+<p>4.使用union来非法访问服务器，</p>
+<p>​	（1）但是union的左右两边只允许列数相同，所以要先知道左侧?id&#x3D;1有多少列，</p>
+<p>​			用group by或soure by 来查看</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-093114.png" alt="屏幕截图-2026-12-05-093114"></p>
+<p>一般先从10列开始，用二分法，再是5，2，</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-093315.png" alt="屏幕截图-2026-12-05-093315"></p>
+<p>这个是三列（当出现正常时，就是对应的列数）</p>
+<p>​	（2）知道是三行后，但在此服务器里面，只读取第一行的，所以通过将第一行的命令变成不可执行的即可。</p>
+<p>综上，?id&#x3D;-1’union select 1,2,3</p>
+<p>5.找显示的位置：</p>
+<p>通过1，2，3，对应下面网页显示的来对应。</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-094752.png" alt="屏幕截图-2026-12-05-094752"></p>
+<p>就是在2.3上下文章。可以改2.3为指令，然后就可以看到你要的了。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" data-id="cmxa46l3b0007n4th4lmt6572" data-title="SQL的简单注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/SQL%E6%B3%A8%E5%85%A5/" rel="tag">SQL注入</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">前一篇</strong>
+      <div class="article-nav-title">
+        
+          SQL less1 的注入讲解
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">SQL的数据库查询</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/SQL%E6%B3%A8%E5%85%A5/" rel="tag">SQL注入</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签云</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/SQL%E6%B3%A8%E5%85%A5/" style="font-size: 10px;">SQL注入</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">十二月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/">SQL的报错注入</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/">SQL less1 的注入讲解</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/">SQL的简单注入</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/">SQL的数据库查询</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/03/python%E7%9A%84%E6%A8%A1%E6%9D%BF/">python的模板</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 Toast145145<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
