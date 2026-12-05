@@ -6,17 +6,27 @@
   
   <title>SQL的报错注入 | Toast 的博客</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="一.">
+  <meta name="description" content="一.extractValue()报错注入信息：a.concat函数为合并多个值,concat(1,2)会得到12 ​			b. 1.为什么能使用报错注入？因为数据库，后台绝对忠诚的执行，且面对后台没有产生回显，使得黑客可以通过报错代码，得到想要的数据  2.原理：了解就行，是用来查询  3.用法：通过将查询格式的&#x2F;给写错，就会报错，所以一般在路径做文章 #注意因为前面是and(连接错误报">
 <meta property="og:type" content="article">
 <meta property="og:title" content="SQL的报错注入">
 <meta property="og:url" content="https://toast145145.github.io/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/index.html">
 <meta property="og:site_name" content="Toast 的博客">
-<meta property="og:description" content="一.">
+<meta property="og:description" content="一.extractValue()报错注入信息：a.concat函数为合并多个值,concat(1,2)会得到12 ​			b. 1.为什么能使用报错注入？因为数据库，后台绝对忠诚的执行，且面对后台没有产生回显，使得黑客可以通过报错代码，得到想要的数据  2.原理：了解就行，是用来查询  3.用法：通过将查询格式的&#x2F;给写错，就会报错，所以一般在路径做文章 #注意因为前面是and(连接错误报">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-155545.png">
+<meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-160017.png">
+<meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-165432.png">
+<meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-165420.png">
+<meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-165659.png">
+<meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-170337.png">
+<meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-170347.png">
+<meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-164120.png">
+<meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-173008.png">
 <meta property="article:published_time" content="2026-12-05T07:50:07.000Z">
-<meta property="article:modified_time" content="2026-12-05T07:50:57.349Z">
+<meta property="article:modified_time" content="2026-12-05T09:37:48.539Z">
 <meta property="article:author" content="Toast145145">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-155545.png">
   
     <link rel="alternate" href="/atom.xml" title="Toast 的博客" type="application/atom+xml">
   
@@ -99,12 +109,34 @@
     
     <div class="e-content article-entry" itemprop="articleBody">
       
-        <p>一.</p>
+        <h1 id="一-extractValue-报错注入"><a href="#一-extractValue-报错注入" class="headerlink" title="一.extractValue()报错注入"></a>一.extractValue()报错注入</h1><p>信息：a.concat函数为合并多个值,concat(1,2)会得到12</p>
+<p>​			b.</p>
+<h2 id="1-为什么能使用报错注入？"><a href="#1-为什么能使用报错注入？" class="headerlink" title="1.为什么能使用报错注入？"></a>1.为什么能使用报错注入？</h2><p>因为数据库，后台绝对忠诚的执行，且面对后台没有产生回显，使得黑客可以通过报错代码，得到想要的数据</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-155545.png" alt="屏幕截图-2026-12-05-155545"></p>
+<h2 id="2-原理："><a href="#2-原理：" class="headerlink" title="2.原理："></a>2.原理：</h2><p>了解就行，是用来查询</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-160017.png" alt="屏幕截图-2026-12-05-160017"></p>
+<h2 id="3-用法："><a href="#3-用法：" class="headerlink" title="3.用法："></a>3.用法：</h2><p>通过将查询格式的&#x2F;给写错，就会报错，所以一般在路径做文章</p>
+<p>#注意因为前面是and(连接错误报错的)，不是union(与and相反)，所以不需要查看有多少行</p>
+<p><code>?id=1 and select extractValue(dor,concat(0x7e.(select database()))) from xml;</code></p>
+<p>#看a,0x7e是等同于<del>，因为用</del>可能会出现编码问题</p>
+<h1 id="————————–实践——————————"><a href="#————————–实践——————————" class="headerlink" title="————————–实践——————————"></a>————————–实践——————————</h1><h2 id="（1）找表"><a href="#（1）找表" class="headerlink" title="（1）找表"></a>（1）找表</h2><p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-165432.png" alt="屏幕截图-2026-12-05-165432"></p>
+<h2 id="（2）找列"><a href="#（2）找列" class="headerlink" title="（2）找列"></a>（2）找列</h2><p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-165420.png" alt="屏幕截图-2026-12-05-165420"></p>
+<h2 id="（3）查询最终目标"><a href="#（3）查询最终目标" class="headerlink" title="（3）查询最终目标"></a>（3）查询最终目标</h2><p><strong>因为报错注入一次只能返回32个字符</strong></p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-165659.png" alt="屏幕截图-2026-12-05-165659"></p>
+<p>，所以看信息b，则</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-170337.png" alt="屏幕截图-2026-12-05-170337"></p>
+<p>再将1改为31</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-170347.png" alt="屏幕截图-2026-12-05-170347">即可</p>
+<p><u>我在自己写时发现：extractValue中必须是select查询</u></p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-164120.png" alt="屏幕截图-2026-12-05-164120"></p>
+<h1 id="—————————————————————"><a href="#—————————————————————" class="headerlink" title="—————————————————————-"></a>—————————————————————-</h1><h1 id="二-updateXml错误注入"><a href="#二-updateXml错误注入" class="headerlink" title="二.updateXml错误注入"></a>二.updateXml错误注入</h1><p>可以类比extractvalue(),只是表达形式不同，</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-173008.png" alt="屏幕截图-2026-12-05-173008"></p>
+<p>前面最好用1&#x3D;这样的判断句，括号中是三个参数，中间的是报错核心（改变路径为~时会报错）</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" data-id="cmxa46l3a0005n4th9hhpbqf9" data-title="SQL的报错注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" data-id="cmxa7ywrj0004koth35khgrnk" data-title="SQL的报错注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
