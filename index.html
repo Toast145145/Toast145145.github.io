@@ -77,6 +77,66 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-SQL-less1-的注入讲解" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" class="article-date">
+  <time class="dt-published" datetime="2026-12-05T03:15:02.000Z" itemprop="datePublished">2026-12-05</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/">SQL less1 的注入讲解</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-用union注入拿到靶机中数据库里的所有用户和密码"><a href="#一-用union注入拿到靶机中数据库里的所有用户和密码" class="headerlink" title="一.用union注入拿到靶机中数据库里的所有用户和密码"></a>一.用union注入拿到靶机中数据库里的所有用户和密码</h1><p>基于前面SQL的简单注入，本章将在2，3上做文章</p>
+<p>思路：要想知道靶机中数据库里的所有用户和密码，就要想知道在什么库，怎么表，哪几列是用户和密码。</p>
+<p>了解：a.几个关键数据库，数据表。</p>
+<p>b.group_concat()是发现只能返回一个值，将所有查询的信息放在一行显示</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-112434.png" alt="屏幕截图-2026-12-05-112434"></p>
+<p>table是找所属表的关键，columns是找所属列的关键</p>
+<p>1.查复所在的库：database（）#此为函数，是找到第几列的桥梁，可以不用单独找是什么库（具体看下面）</p>
+<p>2.找表</p>
+<p>由了解a.可打出</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-113300.png" alt="屏幕截图-2026-12-05-113300"></p>
+<p>利用b.将所有数据输出了</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-113921.png" alt="屏幕截图-2026-12-05-113921"></p>
+<p>发现是users这个数据表</p>
+<p>3.找列</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-114712.png" alt="屏幕截图-2026-12-05-114712"></p>
+<p>注意user要将上双引号</p>
+<p>即可得到列名是username和password</p>
+<p>4.查询最终目标</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-115202.png" alt="屏幕截图-2026-12-05-115202"></p>
+<p>看的不是很清楚，在username和password中间加上‘<del>’或“</del>”</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-115726.png" alt="屏幕截图-2026-12-05-115726"></p>
+<p>即可</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" data-id="cmx9vugll0003n8th6s4jec29" data-title="SQL less1 的注入讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-SQL的数据库查询" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" class="article-date">
@@ -120,7 +180,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" data-id="cmx9u90dl0004aoth7z27hac5" data-title="SQL的数据库查询" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" data-id="cmx9vugll0004n8thd2u01k1c" data-title="SQL的数据库查询" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -179,7 +239,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/03/python%E7%9A%84%E6%A8%A1%E6%9D%BF/" data-id="cmx9u90dl0005aothgrj4ggwm" data-title="python的模板" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/03/python%E7%9A%84%E6%A8%A1%E6%9D%BF/" data-id="cmx9vugll0006n8th9waq52uf" data-title="python的模板" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -250,7 +310,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/02/SQL%E7%9A%84%E5%A2%9E%E5%88%A0%E6%94%B9/" data-id="cmx9u90dj0001aothagq0dp39" data-title="SQL的增删改" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/02/SQL%E7%9A%84%E5%A2%9E%E5%88%A0%E6%94%B9/" data-id="cmx9vuglm0009n8thhc358h0u" data-title="SQL的增删改" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -299,7 +359,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/02/python%E7%9A%84with%E5%85%B3%E9%94%AE%E5%AD%97/" data-id="cmx9u90dl0006aoth58jj19j7" data-title="python的with关键字" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/02/python%E7%9A%84with%E5%85%B3%E9%94%AE%E5%AD%97/" data-id="cmx9vuglm0007n8th9ub085r3" data-title="python的with关键字" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -381,7 +441,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/01/python%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%99%A8%E4%B8%8E%E7%94%9F%E6%88%90%E5%99%A8/" data-id="cmx9u90dm0009aoth4pfr7fkp" data-title="python的迭代器与生成器" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/01/python%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%99%A8%E4%B8%8E%E7%94%9F%E6%88%90%E5%99%A8/" data-id="cmx9vuglm0008n8thdt2q6in9" data-title="python的迭代器与生成器" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -449,7 +509,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" data-id="cmx9u90dl0007aoth6qcp1gmz" data-title="python的装饰器和数据结构" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" data-id="cmx9vugll0005n8th06v9ctb4" data-title="python的装饰器和数据结构" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -515,7 +575,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmx9u90dk0002aothg4jzfsfv" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmx9vuglk0001n8thcag2ebzv" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -624,7 +684,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" data-id="cmx9u90dk0003aoth4mt8es38" data-title="Linux的基本命令行" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" data-id="cmx9vuglk0002n8th8dv3ac5y" data-title="Linux的基本命令行" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -692,91 +752,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/26/20261126-python/" data-id="cmx9u90dg0000aoth8qu0cwm0" data-title="python的函数和匿名函数" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-python的集合，条件控制，循环语句，编程的第一步，python推导式" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/11/25/python%E7%9A%84%E9%9B%86%E5%90%88%EF%BC%8C%E6%9D%A1%E4%BB%B6%E6%8E%A7%E5%88%B6%EF%BC%8C%E5%BE%AA%E7%8E%AF%E8%AF%AD%E5%8F%A5%EF%BC%8C%E7%BC%96%E7%A8%8B%E7%9A%84%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%8Cpython%E6%8E%A8%E5%AF%BC%E5%BC%8F/" class="article-date">
-  <time class="dt-published" datetime="2026-11-25T13:36:29.000Z" itemprop="datePublished">2026-11-25</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/11/25/python%E7%9A%84%E9%9B%86%E5%90%88%EF%BC%8C%E6%9D%A1%E4%BB%B6%E6%8E%A7%E5%88%B6%EF%BC%8C%E5%BE%AA%E7%8E%AF%E8%AF%AD%E5%8F%A5%EF%BC%8C%E7%BC%96%E7%A8%8B%E7%9A%84%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%8Cpython%E6%8E%A8%E5%AF%BC%E5%BC%8F/">python的集合，条件控制，循环语句，编程的第一步，python推导式</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h1 id="学习了python的有关内容"><a href="#学习了python的有关内容" class="headerlink" title="学习了python的有关内容"></a>学习了python的有关内容</h1><h3 id="1-集合-set"><a href="#1-集合-set" class="headerlink" title="1.集合(set)"></a>1.集合(set)</h3><p>特点：无序性，不重复，必<u>可哈希，</u>无索引#可哈希是不可变的，除了列表，字典，集合</p>
-<p>形式：{A,B,C}</p>
-<p>注意：空集合用set()</p>
-<p>运算：差集：就是第一个有，第二个没有#有方向性</p>
-<p>​            对称插值：两者都没有的</p>
-<p>基本操作：add()添加一个集合   update()添加几个集合</p>
-<p>​                   remove()移除，但是会报错    discard()移除，不会报错   pop()随机移除   </p>
-<p>​                  len()获得长度        </p>
-<h3 id="2-条件控制"><a href="#2-条件控制" class="headerlink" title="2.条件控制"></a>2.条件控制</h3><h6 id="if-可以用-case代替，最后一个要用case-对了，还要加上match-subject"><a href="#if-可以用-case代替，最后一个要用case-对了，还要加上match-subject" class="headerlink" title="if 可以用    case代替，最后一个要用case_#对了，还要加上match subject"></a>if 可以用    case代替，最后一个要用case_#对了，还要加上match subject</h6><p>if的嵌套是用空几格来显示的</p>
-<h3 id="3-循环语句"><a href="#3-循环语句" class="headerlink" title="3.循环语句"></a>3.循环语句</h3><h5 id="for和while的比较：对于集合类的优先选择for代码更少"><a href="#for和while的比较：对于集合类的优先选择for代码更少" class="headerlink" title="for和while的比较：对于集合类的优先选择for代码更少"></a>for和while的比较：对于集合类的优先选择for代码更少</h5><p>break和continue：前者直接跳过目前的循环，后者是跳过后面的部分，再进行循环</p>
-<h3 id="4-编程第一步"><a href="#4-编程第一步" class="headerlink" title="4.编程第一步"></a>4.编程第一步</h3><p><img src="https://toast145145.github.io/images/python-notes-221528.png" alt="屏幕截图 2026-11-25 221528"></p>
-<p>​            </p>
-<p>a, b &#x3D; b, a+b  #这是将a变b，b变a+b</p>
-<h3 id="5-Python-推导式"><a href="#5-Python-推导式" class="headerlink" title="5.Python 推导式"></a>5.Python 推导式</h3><h6 id="1-列表推导式"><a href="#1-列表推导式" class="headerlink" title="1.列表推导式"></a>1.列表推导式</h6><p>格式：[表达式  for   变量   in   列表  if  条件]</p>
-<p><strong>注意：表达式可以是有返回值的函数</strong></p>
-<p><code>eg:</code></p>
-<p><code>def double(num)&lt;u&gt;：&lt;/u&gt;</code></p>
-<p>​		<code>return  num*2</code></p>
-<p><code>a = &lt;u&gt;[&lt;/u&gt;double(x)  for  x  in   range(10)&lt;u&gt;]&lt;/u&gt;</code></p>
-<p>&#96;print(a) &#96;&#96;&#96;</p>
-<h5 id="2-字典推导式"><a href="#2-字典推导式" class="headerlink" title="2.字典推导式"></a>2.字典推导式</h5><p>格式：{key:value   for 变量  in  范围 if  条件 } #变量就是前面key:value中有的未加工的元素</p>
-<p>例子：使用列表和其长度来构造字典推导式</p>
-<p><code>list = [&quot;jindong&quot;,&quot;taobao&quot;,&quot;pinduoduo&quot;]</code></p>
-<p><code>a  =   &#123;len(x):x for  x in list  &#125;</code></p>
-<p><code>print(a)</code></p>
-<p>易错点：<img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-01-110944.png" alt="屏幕截图-2026-12-01-110944"></p>
-<p>这是我刚刚写的，有以下几个错误:1.for 和 in的位置写反了</p>
-<p>​														2.列表中没用双引号来表达字符串</p>
-<h6 id="3-集合推导式"><a href="#3-集合推导式" class="headerlink" title="3.集合推导式"></a>3.集合推导式</h6><p>格式：{  表达式for变量  in数据源   if  条件   }</p>
-<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-01-113956.png" alt="屏幕截图-2026-12-01-113956"></p>
-<h6 id="4-元组推导式"><a href="#4-元组推导式" class="headerlink" title="4.元组推导式"></a>4.元组推导式</h6><p>其实元组并没有推导式，是利用列表，range范围，集合，字典再加上tuple来构成元组推导式</p>
-<p>eg： <code>a = (x for x in range(1,10))</code></p>
-<blockquote>
-<blockquote>
-<blockquote>
-<p><code>a</code><br><code>&lt;generator object &lt;genexpr&gt; at 0x7faf6ee20a50&gt;  # 返回的是生成器对象</code></p>
-</blockquote>
-</blockquote>
-</blockquote>
-<blockquote>
-<blockquote>
-<blockquote>
-<p><code>tuple(a)       # 使用 tuple() 函数，可以直接将生成器对象转换成元组</code><br><code>(1, 2, 3, 4, 5, 6, 7, 8, 9)</code></p>
-</blockquote>
-</blockquote>
-</blockquote>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/25/python%E7%9A%84%E9%9B%86%E5%90%88%EF%BC%8C%E6%9D%A1%E4%BB%B6%E6%8E%A7%E5%88%B6%EF%BC%8C%E5%BE%AA%E7%8E%AF%E8%AF%AD%E5%8F%A5%EF%BC%8C%E7%BC%96%E7%A8%8B%E7%9A%84%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%8Cpython%E6%8E%A8%E5%AF%BC%E5%BC%8F/" data-id="cmx9u90dm0008aothg9i0eohv" data-title="python的集合，条件控制，循环语句，编程的第一步，python推导式" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/26/20261126-python/" data-id="cmx9vuglg0000n8thd965g4oz" data-title="python的函数和匿名函数" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -789,6 +765,11 @@
 
   
 
+
+  <nav id="page-nav">
+    
+    <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="extend next" rel="next" href="/page/2/">下一页 &raquo;</a>
+  </nav>
 
 </section>
         
@@ -819,6 +800,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/">SQL less1 的注入讲解</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/">SQL的数据库查询</a>
           </li>
         
@@ -832,10 +817,6 @@
         
           <li>
             <a href="/2026/12/02/python%E7%9A%84with%E5%85%B3%E9%94%AE%E5%AD%97/">python的with关键字</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/01/python%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%99%A8%E4%B8%8E%E7%94%9F%E6%88%90%E5%99%A8/">python的迭代器与生成器</a>
           </li>
         
       </ul>
