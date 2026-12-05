@@ -6,15 +6,15 @@
   
   <title>Linux的基本命令行 | Toast 的博客</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="1.Linux的基本运算行一.Linux的基本运算行易错点：1.查看网络配置信息ip addr 2.ls的拓展使用表示查看详细信息 ls -l 表示查看隐藏信息 ls -a 表示查看详细隐藏信息 ( - 后面的可以相加) ls -la #看最后一行的开头是  .  就是隐藏信息 表示查看根目录下文件和目录的权限 ls -l &#x2F;root 3.创建新目录VS创建新文件左 mkdir new_file">
+  <meta name="description" content="1.Linux的基本运算行一.Linux的基本运算行易错点：1.查看网络配置信息#ip addr 2.ls的拓展使用表示查看详细信息 ls -l 表示查看隐藏信息 ls -a 表示查看详细隐藏信息 ( - 后面的可以相加) ls -la #看最后一行的开头是  .  就是隐藏信息 表示查看根目录下文件和目录的权限 ls -l &#x2F;root 3.创建新目录VS创建新文件左 mkdir new_file">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Linux的基本命令行">
 <meta property="og:url" content="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/index.html">
 <meta property="og:site_name" content="Toast 的博客">
-<meta property="og:description" content="1.Linux的基本运算行一.Linux的基本运算行易错点：1.查看网络配置信息ip addr 2.ls的拓展使用表示查看详细信息 ls -l 表示查看隐藏信息 ls -a 表示查看详细隐藏信息 ( - 后面的可以相加) ls -la #看最后一行的开头是  .  就是隐藏信息 表示查看根目录下文件和目录的权限 ls -l &#x2F;root 3.创建新目录VS创建新文件左 mkdir new_file">
+<meta property="og:description" content="1.Linux的基本运算行一.Linux的基本运算行易错点：1.查看网络配置信息#ip addr 2.ls的拓展使用表示查看详细信息 ls -l 表示查看隐藏信息 ls -a 表示查看详细隐藏信息 ( - 后面的可以相加) ls -la #看最后一行的开头是  .  就是隐藏信息 表示查看根目录下文件和目录的权限 ls -l &#x2F;root 3.创建新目录VS创建新文件左 mkdir new_file">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-28T13:22:46.000Z">
-<meta property="article:modified_time" content="2026-12-01T04:01:56.322Z">
+<meta property="article:modified_time" content="2026-12-04T13:11:23.822Z">
 <meta property="article:author" content="Toast145145">
 <meta name="twitter:card" content="summary">
   
@@ -99,7 +99,7 @@
     
     <div class="e-content article-entry" itemprop="articleBody">
       
-        <h1 id="1-Linux的基本运算行"><a href="#1-Linux的基本运算行" class="headerlink" title="1.Linux的基本运算行"></a>1.Linux的基本运算行</h1><h1 id="一-Linux的基本运算行"><a href="#一-Linux的基本运算行" class="headerlink" title="一.Linux的基本运算行"></a>一.Linux的基本运算行</h1><h2 id="易错点："><a href="#易错点：" class="headerlink" title="易错点："></a>易错点：</h2><h3 id="1-查看网络配置信息"><a href="#1-查看网络配置信息" class="headerlink" title="1.查看网络配置信息"></a>1.查看网络配置信息</h3><p><code>ip addr</code></p>
+        <h1 id="1-Linux的基本运算行"><a href="#1-Linux的基本运算行" class="headerlink" title="1.Linux的基本运算行"></a>1.Linux的基本运算行</h1><h1 id="一-Linux的基本运算行"><a href="#一-Linux的基本运算行" class="headerlink" title="一.Linux的基本运算行"></a>一.Linux的基本运算行</h1><h2 id="易错点："><a href="#易错点：" class="headerlink" title="易错点："></a>易错点：</h2><h3 id="1-查看网络配置信息"><a href="#1-查看网络配置信息" class="headerlink" title="1.查看网络配置信息#"></a>1.查看网络配置信息#</h3><p><code>ip addr</code></p>
 <h3 id="2-ls的拓展使用"><a href="#2-ls的拓展使用" class="headerlink" title="2.ls的拓展使用"></a>2.ls的拓展使用</h3><p>表示查看详细信息</p>
 <p><code>ls -l</code></p>
 <p>表示查看隐藏信息</p>
@@ -115,10 +115,10 @@
 <p><code>touch new_file</code></p>
 <p>#touch还有更改时间戳，两者形式相同，通过有无文件的条件来区分</p>
 <h3 id="4-查看文件内容VS寻找文件"><a href="#4-查看文件内容VS寻找文件" class="headerlink" title="4.查看文件内容VS寻找文件"></a>4.查看文件内容VS寻找文件</h3><p>左</p>
-<p>cat one_file</p>
+<p>cat one_file#重要</p>
 <p>右</p>
 <p>find one_file</p>
-<h3 id="5-修改权限"><a href="#5-修改权限" class="headerlink" title="5.修改权限"></a>5.修改权限</h3><p><code>chmod 777 test.txt</code></p>
+<h3 id="5-修改权限"><a href="#5-修改权限" class="headerlink" title="5.修改权限#"></a>5.修改权限#</h3><p><code>chmod 777 test.txt</code></p>
 <p><code>chmod o+rwx test.txt</code></p>
 <table>
 <thead>
@@ -174,7 +174,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" data-id="cmx8tc2nl0004s8thdplodd36" data-title="Linux的基本命令行" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" data-id="cmx9r9shb0002wothb2zhd213" data-title="Linux的基本命令行" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
