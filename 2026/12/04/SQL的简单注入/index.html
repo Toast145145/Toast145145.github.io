@@ -14,11 +14,12 @@
 <meta property="og:description" content="一.SQL的less11.解题顺序：1.先找注入点 其中？是SQL中的分隔符，发现网页发生了变化，所以就是注入点 2.辨别是字符串还是数字的注入类型按照查询字段分成字符型和数字型，按照注入方式分成union注入，报错注入，布尔注入，时间注入。 区分字符和数字的方法是用and 1&#x3D;1还有1&#x3D;5 输入?id&#x3D;1and 1&#x3D;1还有?id&#x3D;1and 1&amp;#">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-04-220350.png">
+<meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-06-170012.png">
 <meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-093114.png">
 <meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-093315.png">
 <meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-094752.png">
 <meta property="article:published_time" content="2026-12-04T13:42:55.000Z">
-<meta property="article:modified_time" content="2026-12-05T07:51:25.051Z">
+<meta property="article:modified_time" content="2026-12-06T09:48:17.902Z">
 <meta property="article:author" content="Toast145145">
 <meta property="article:tag" content="SQL注入">
 <meta name="twitter:card" content="summary">
@@ -113,7 +114,10 @@
 <p>如果是字符型，则前者后者都正常#<strong>服务器把他全部装到字符里面了</strong></p>
 <p>如果是数字型，则前者正确，后者错误#<strong>因为在and1&#x3D;1为正确，1&#x3D;5为错误</strong></p>
 <p>3.if是字符，则去找闭合方法：‘   “ ’） ”）</p>
-<p>在?id&#x3D;1后面加上 ‘   “ ’） ”），看哪个出错，就是哪个闭合方式</p>
+<p>在?id&#x3D;1后面加上 ‘   “ ’） ”）</p>
+<p>如果出错了，再加上–+来注释掉后面的符号如果是正确的，就是该闭合方法</p>
+<p><strong>举例子</strong>：<img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-06-170012.png" alt="屏幕截图-2026-12-06-170012"></p>
+<p><strong>该闭合方法就是‘），通过?id&#x3D;1’)(错误)和?id&#x3D;1’)–+(正确)可以判断出来</strong></p>
 <p>4.使用union来非法访问服务器，</p>
 <p>​	（1）但是union的左右两边只允许列数相同，所以要先知道左侧?id&#x3D;1有多少列，</p>
 <p>​			用group by或soure by 来查看</p>
@@ -131,7 +135,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" data-id="cmxb9z75b0008dsthhgma8q0c" data-title="SQL的简单注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" data-id="cmxbns8x70009octh2d5b4bxb" data-title="SQL的简单注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -207,6 +211,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/06/SQL%E7%9A%84%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/">SQL的文件上传</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/06/SQL%E7%9A%84%E5%B8%83%E5%B0%94%E6%B3%A8%E5%85%A5/">SQL的盲注</a>
           </li>
         
@@ -220,10 +228,6 @@
         
           <li>
             <a href="/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/">SQL的简单注入</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/">SQL的数据库查询</a>
           </li>
         
       </ul>
