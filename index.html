@@ -107,7 +107,7 @@
 <p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-160017.png" alt="屏幕截图-2026-12-05-160017"></p>
 <h2 id="3-用法："><a href="#3-用法：" class="headerlink" title="3.用法："></a>3.用法：</h2><p>通过将查询格式的&#x2F;给写错，就会报错，所以一般在路径做文章</p>
 <p>#注意因为前面是and(连接错误报错的)，不是union(与and相反)，所以不需要查看有多少行</p>
-<p><code>?id=1 and select extractValue(dor,concat(0x7e.(select database()))) from xml;</code></p>
+<p><code>?id=1 and extractValue(dor,concat(0x7e.(select database()))) from xml;</code></p>
 <p>#看a,0x7e是等同于<del>，因为用</del>可能会出现编码问题</p>
 <h1 id="————————–实践——————————"><a href="#————————–实践——————————" class="headerlink" title="————————–实践——————————"></a>————————–实践——————————</h1><h2 id="（1）找表"><a href="#（1）找表" class="headerlink" title="（1）找表"></a>（1）找表</h2><p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-165432.png" alt="屏幕截图-2026-12-05-165432"></p>
 <h2 id="（2）找列"><a href="#（2）找列" class="headerlink" title="（2）找列"></a>（2）找列</h2><p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-165420.png" alt="屏幕截图-2026-12-05-165420"></p>
@@ -119,7 +119,10 @@
 <p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-170347.png" alt="屏幕截图-2026-12-05-170347">即可</p>
 <p><u>我在自己写时发现：extractValue中必须是select查询</u></p>
 <p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-164120.png" alt="屏幕截图-2026-12-05-164120"></p>
-<h1 id="—————————————————————"><a href="#—————————————————————" class="headerlink" title="—————————————————————-"></a>—————————————————————-</h1><h1 id="二-updateXml错误注入"><a href="#二-updateXml错误注入" class="headerlink" title="二.updateXml错误注入"></a>二.updateXml错误注入</h1><p>可以类比extractvalue(),只是表达形式不同，</p>
+<h1 id="—————————————————————"><a href="#—————————————————————" class="headerlink" title="—————————————————————-"></a>—————————————————————-</h1><p>注意括号问题</p>
+<p>除了函数自带的括号以外，带括号的就是子查询，子查询是用select语句包裹的。</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-06-095226.png" alt="屏幕截图-2026-12-06-095226"></p>
+<h1 id="二-updateXml错误注入"><a href="#二-updateXml错误注入" class="headerlink" title="二.updateXml错误注入"></a>二.updateXml错误注入</h1><p>可以类比extractvalue(),只是表达形式不同，</p>
 <p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-173008.png" alt="屏幕截图-2026-12-05-173008"></p>
 <p>前面最好用1&#x3D;这样的判断句，括号中是三个参数，中间的是报错核心（改变路径为~时会报错）</p>
 <h1 id="三-floor错误注入"><a href="#三-floor错误注入" class="headerlink" title="三.floor错误注入"></a>三.floor错误注入</h1><p>信息： </p>
@@ -134,7 +137,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" data-id="cmxagw7uf000484th3mtx7dn2" data-title="SQL的报错注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" data-id="cmxb7f8bd00056cthbiavcz17" data-title="SQL的报错注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -194,7 +197,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" data-id="cmxagw7uf000584thc7rp6mau" data-title="SQL less1 的注入讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" data-id="cmxb7f8bd00036cth9kcm2si3" data-title="SQL less1 的注入讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -254,7 +257,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" data-id="cmxagw7ug000684th9b092b62" data-title="SQL的简单注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" data-id="cmxb7f8bd00066cthb5h5ato2" data-title="SQL的简单注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -311,7 +314,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" data-id="cmxagw7ug000784th2j2964mc" data-title="SQL的数据库查询" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" data-id="cmxb7f8bd00076cth330b8lny" data-title="SQL的数据库查询" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -370,7 +373,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/03/python%E7%9A%84%E6%A8%A1%E6%9D%BF/" data-id="cmxagw7uh000984thelex5938" data-title="python的模板" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/03/python%E7%9A%84%E6%A8%A1%E6%9D%BF/" data-id="cmxb7f8bf000a6cth7w2k8nzg" data-title="python的模板" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -441,7 +444,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/02/SQL%E7%9A%84%E5%A2%9E%E5%88%A0%E6%94%B9/" data-id="cmxagw7uf000384th18ej06h0" data-title="SQL的增删改" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/02/SQL%E7%9A%84%E5%A2%9E%E5%88%A0%E6%94%B9/" data-id="cmxb7f8bd00046cth98nxhehi" data-title="SQL的增删改" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -490,7 +493,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/02/python%E7%9A%84with%E5%85%B3%E9%94%AE%E5%AD%97/" data-id="cmxagw7ui000a84thh4zd2i35" data-title="python的with关键字" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/02/python%E7%9A%84with%E5%85%B3%E9%94%AE%E5%AD%97/" data-id="cmxb7f8bf000b6cth2zzzgfj4" data-title="python的with关键字" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -572,7 +575,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/01/python%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%99%A8%E4%B8%8E%E7%94%9F%E6%88%90%E5%99%A8/" data-id="cmxagw7uj000e84th362a2pm2" data-title="python的迭代器与生成器" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/01/python%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%99%A8%E4%B8%8E%E7%94%9F%E6%88%90%E5%99%A8/" data-id="cmxb7f8bf000d6cthfn16dxym" data-title="python的迭代器与生成器" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -640,7 +643,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" data-id="cmxagw7ui000b84th5gy37lrc" data-title="python的装饰器和数据结构" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" data-id="cmxb7f8be00096cthc8lgf0ji" data-title="python的装饰器和数据结构" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -706,7 +709,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmxagw7ud000184thahc1039f" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmxb7f8bc00016cth3fp07t9z" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
