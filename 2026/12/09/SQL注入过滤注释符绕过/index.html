@@ -14,8 +14,10 @@
 <meta property="og:description" content="一.SQL注入过滤注释符绕过当然是除掉数字型的 1.原理因为防火墙，waf的防护，  最后两行是指：当遇到了#，–(&#x2F;是作为分隔符)时，删掉（用replace来代替）使#–的效果失效 2.方法1.?id&#x3D;1’’         可以   ?id&#x3D;1’ group by 4’         不可以#4后面是空字符串，但两者没有任何运算，所以语法错误   ?id&amp;#x3">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://toast145145.github.io/images/image-20261209171724323.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261209214059089.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261209214126363.png">
 <meta property="article:published_time" content="2026-12-09T08:59:35.000Z">
-<meta property="article:modified_time" content="2026-12-09T14:29:09.818Z">
+<meta property="article:modified_time" content="2026-12-09T14:34:24.380Z">
 <meta property="article:author" content="Toast145145">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://toast145145.github.io/images/image-20261209171724323.png">
@@ -116,17 +118,19 @@
 <p> ?id&#x3D;-1’ union select 1,2,3 and ‘1’&#x3D;’1             可以</p>
 <p>最好使用and语句，不会像or一样在where中将条件给覆盖了</p>
 <p>但是在union select中是要求列数相同的，如果还是，1 and’1’&#x3D;’1的话会使列数加一而报错</p>
-<img src=![image-20261209214059089](https://Toast145145.github.io/images/image-20261209214059089.png) alt="image-20261209214059089" style="zoom:50%;" />
+<img src="https://Toast145145.github.io/images/image-20261209214059089.png" alt="image-20261209214059089" style="zoom:50%;" />
 
 
 
-<p><img src=![image-20261209214126363](https://Toast145145.github.io/images/image-20261209214126363.png) alt="image-20261209214126363" style="zoom:50%;" />这样看来第三行是布尔值，#所以用and时加真条件，用or时加假条件</p>
+<img src="https://Toast145145.github.io/images/image-20261209214126363.png" alt="image-20261209214126363" style="zoom:50%;" />
+
+<p>这样看来第三行是布尔值，#所以用and时加真条件，用or时加假条件</p>
 <p>就可以在2这个地方进行注入</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" data-id="cmxg855oq0003u0th8uiacciy" data-title="SQL注入过滤注释符绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" data-id="cmxg8bslk0006a0th4vrjhg9t" data-title="SQL注入过滤注释符绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
