@@ -77,68 +77,6 @@
       <div class="outer">
         <section id="main">
   
-    <article id="post-SQL-less1-的注入讲解" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" class="article-date">
-  <time class="dt-published" datetime="2026-12-05T03:15:02.000Z" itemprop="datePublished">2026-12-05</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/">SQL less1 的注入讲解</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h1 id="一-用union注入拿到靶机中数据库里的所有用户和密码"><a href="#一-用union注入拿到靶机中数据库里的所有用户和密码" class="headerlink" title="一.用union注入拿到靶机中数据库里的所有用户和密码"></a>一.用union注入拿到靶机中数据库里的所有用户和密码</h1><p>基于前面SQL的简单注入，本章将在2，3上做文章</p>
-<p>思路：要想知道靶机中数据库里的所有用户和密码，就要想知道在什么库，怎么表，哪几列是用户和密码。</p>
-<p>了解：a.几个关键数据库，数据表。</p>
-<p>b.group_concat()是发现只能返回一个值，将所有查询的信息放在一行显示</p>
-<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-112434.png" alt="屏幕截图-2026-12-05-112434"></p>
-<p>table是找所属表的关键，columns是找所属列的关键</p>
-<p>1.查复所在的库：database（）#此为函数，是找到第几列的桥梁，可以不用单独找是什么库（具体看下面）</p>
-<p>2.找表</p>
-<p>由了解a.可打出</p>
-<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-113300.png" alt="屏幕截图-2026-12-05-113300"></p>
-<p>利用b.将所有数据输出了</p>
-<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-113921.png" alt="屏幕截图-2026-12-05-113921"></p>
-<p>发现是users这个数据表</p>
-<p>3.找列</p>
-<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-114712.png" alt="屏幕截图-2026-12-05-114712"></p>
-<p>注意user要将上双引号</p>
-<p>即可得到列名是username和password</p>
-<p>4.查询最终目标</p>
-<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-115202.png" alt="屏幕截图-2026-12-05-115202"></p>
-<p>看的不是很清楚，在username和password中间加上‘<del>’或“</del>”</p>
-<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-115726.png" alt="屏幕截图-2026-12-05-115726"></p>
-<p>即可</p>
-<h3 id="易错点："><a href="#易错点：" class="headerlink" title="易错点："></a>易错点：</h3><h3 id=""><a href="#" class="headerlink" title=""></a><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-06-162601.png" alt="屏幕截图-2026-12-06-162601"></h3><p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-06-162108.png" alt="屏幕截图-2026-12-06-162108"></p>
-<p>上个图中的（select database()）是只能返回一个值，如果出现多个值时，会报错。所以下图的表达方式更好</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" data-id="cmxfu0dmv00035oth6x012gbt" data-title="SQL less1 的注入讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
     <article id="post-SQL的简单注入" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" class="article-date">
@@ -190,7 +128,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" data-id="cmxfu0dn0000f5oth01jaem27" data-title="SQL的简单注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" data-id="cmxfwcth8000g2kth5nghgld7" data-title="SQL的简单注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -247,7 +185,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" data-id="cmxfu0dmz000c5othbkrn33mi" data-title="SQL的数据库查询" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" data-id="cmxfwcth7000d2kthayfl1jit" data-title="SQL的数据库查询" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -306,7 +244,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/03/python%E7%9A%84%E6%A8%A1%E6%9D%BF/" data-id="cmxfu0dn3000j5othhdxi571q" data-title="python的模板" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/03/python%E7%9A%84%E6%A8%A1%E6%9D%BF/" data-id="cmxfwcth9000h2kthb81d34dm" data-title="python的模板" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -377,7 +315,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/02/SQL%E7%9A%84%E5%A2%9E%E5%88%A0%E6%94%B9/" data-id="cmxfu0dmy000a5oth05ivhazi" data-title="SQL的增删改" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/02/SQL%E7%9A%84%E5%A2%9E%E5%88%A0%E6%94%B9/" data-id="cmxfwcth6000c2kthcd4xf1ix" data-title="SQL的增删改" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -426,7 +364,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/02/python%E7%9A%84with%E5%85%B3%E9%94%AE%E5%AD%97/" data-id="cmxfu0dn0000g5oth5685alzw" data-title="python的with关键字" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/02/python%E7%9A%84with%E5%85%B3%E9%94%AE%E5%AD%97/" data-id="cmxfwcth8000f2kth90d69ehd" data-title="python的with关键字" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -508,7 +446,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/01/python%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%99%A8%E4%B8%8E%E7%94%9F%E6%88%90%E5%99%A8/" data-id="cmxfu0dn4000k5oth2k3p4a2a" data-title="python的迭代器与生成器" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/01/python%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%99%A8%E4%B8%8E%E7%94%9F%E6%88%90%E5%99%A8/" data-id="cmxfwcthe000l2kth09v2ffh9" data-title="python的迭代器与生成器" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -576,7 +514,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" data-id="cmxfu0dn4000n5oth96wcf0p3" data-title="python的装饰器和数据结构" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" data-id="cmxfwcthd000j2kthfrlkc8z9" data-title="python的装饰器和数据结构" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -642,7 +580,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmxfu0dmu00015oth0sacf1s2" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmxfwcth000022kth9h1k0wes" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -751,7 +689,75 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" data-id="cmxfu0dmv00025othcf5xdxo2" data-title="Linux的基本命令行" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" data-id="cmxfwcth100032kthc8my05yh" data-title="Linux的基本命令行" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-20261126-python" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/11/26/20261126-python/" class="article-date">
+  <time class="dt-published" datetime="2026-11-26T13:30:38.000Z" itemprop="datePublished">2026-11-26</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/11/26/20261126-python/">python的函数和匿名函数</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="python有关内容"><a href="#python有关内容" class="headerlink" title="python有关内容"></a>python有关内容</h1><h2 id="1-函数"><a href="#1-函数" class="headerlink" title="1.函数"></a>1.函数</h2><p>解释：以def开头后加上变量名，<strong>再以：结尾且第二行要进行缩进</strong>****</p>
+<p>​            是因为需要多次使用相同的运算过程，为了加快速度，发明了函数</p>
+<p>注意：1.<code>def max(a,b):</code>结尾不要忘了<u>：</u></p>
+<p>​            2.第二行注意要缩进</p>
+<ol start="3">
+<li>介于：</li>
+</ol>
+<p><img src="https://toast145145.github.io/images/20261126.png" alt="函数说明"></p>
+<p>​			我用人话来讲述：return可以将函数作废，然后将自己后面的元素注入到定义的函数值里面（这比print()更厉害print是输入到桌面上，而return是输入到函数里）</p>
+<p>​			return还可以通过嵌套实现循环，来实现层级相加</p>
+<p>​        </p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">def fact(n):</span><br><span class="line">    if n == 1:</span><br><span class="line">        return 1   # 基线：返回1，停止往下递归</span><br><span class="line">    return n * fact(n - 1) # 把下层return回来的值拿来计算</span><br><span class="line"></span><br><span class="line">print(fact(5))</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>通过 return n * fact(n - 1)将fact (5) → return 5 * fact (4) fact (4) → return 4 * fact (3) fact (3) → return 3 * fact (2) fact (2) → return 2 * fact (1) fact (1) → return 1  # 递归基线，不再继续往下调用</p>
+<ol start="4">
+<li>看例题：</li>
+</ol>
+<p><img src="https://toast145145.github.io/images/20261126-2.png" alt="递归例题"></p>
+<p>​					其实递归函数就是运用循环（自己的函数）加return的终止条件让函数更加细腻</p>
+<h2 id="2-匿名函数"><a href="#2-匿名函数" class="headerlink" title="2.匿名函数"></a>2.匿名函数</h2><p>​	1.解释：就是def的简化版，通过</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">lambda arguments: expression</span><br></pre></td></tr></table></figure>
+
+<p>​	这样的格式，来临时加东西</p>
+<p>​     eg:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">x = lambda a : a + 10</span><br><span class="line">print(x(5))</span><br></pre></td></tr></table></figure>
+
+<p>​	结果是15</p>
+<p>​     2.进阶：lambda 函数通常与内置函数如 map()、filter() 和 reduce() 一起使用，以便在集合上执行操作</p>
+<p>其中reduce循环上一个到下一个，通过是用运算式子，实现逐层递减递加</p>
+<p>​      </p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/11/26/20261126-python/" data-id="cmxfwctgp00002kthc449f7zy" data-title="python的函数和匿名函数" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
