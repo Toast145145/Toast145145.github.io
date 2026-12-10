@@ -77,6 +77,82 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-SQL的报错注入" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" class="article-date">
+  <time class="dt-published" datetime="2026-12-05T07:50:07.000Z" itemprop="datePublished">2026-12-05</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/">SQL的报错注入</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-extractValue-报错注入"><a href="#一-extractValue-报错注入" class="headerlink" title="一.extractValue()报错注入"></a>一.extractValue()报错注入</h1><p>信息：a.concat函数为合并多个值,concat(1,2)会得到12</p>
+<p>​			b.</p>
+<h2 id="1-为什么能使用报错注入？"><a href="#1-为什么能使用报错注入？" class="headerlink" title="1.为什么能使用报错注入？"></a>1.为什么能使用报错注入？</h2><p>因为数据库，后台绝对忠诚的执行，且面对后台没有产生回显，使得黑客可以通过报错代码，得到想要的数据</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-155545.png" alt="屏幕截图-2026-12-05-155545"></p>
+<h2 id="2-原理："><a href="#2-原理：" class="headerlink" title="2.原理："></a>2.原理：</h2><p>了解就行，是用来查询</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-160017.png" alt="屏幕截图-2026-12-05-160017"></p>
+<h2 id="3-用法："><a href="#3-用法：" class="headerlink" title="3.用法："></a>3.用法：</h2><p>通过将查询格式的&#x2F;给写错，就会报错，所以一般在路径做文章</p>
+<p>#注意因为前面是and(连接错误报错的)，不是union(与and相反)，所以不需要查看有多少行</p>
+<p><code>?id=1 and extractValue(dor,concat(0x7e.(select database()))) from xml;</code></p>
+<p>#看a,0x7e是等同于<del>，因为用</del>可能会出现编码问题</p>
+<p><strong><u><em>这里的select database()中的select是多此一举，可以不要，因为是select本身就是一个函数</u></em></strong></p>
+<h1 id="————————–实践——————————"><a href="#————————–实践——————————" class="headerlink" title="————————–实践——————————"></a>————————–实践——————————</h1><h2 id="（1）找表"><a href="#（1）找表" class="headerlink" title="（1）找表"></a>（1）找表</h2><p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-165432.png" alt="屏幕截图-2026-12-05-165432"></p>
+<h2 id="（2）找列"><a href="#（2）找列" class="headerlink" title="（2）找列"></a>（2）找列</h2><p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-165420.png" alt="屏幕截图-2026-12-05-165420"></p>
+<h2 id="（3）查询最终目标"><a href="#（3）查询最终目标" class="headerlink" title="（3）查询最终目标"></a>（3）查询最终目标</h2><p><strong>因为报错注入一次只能返回32个字符</strong></p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-165659.png" alt="屏幕截图-2026-12-05-165659"></p>
+<p>，所以看信息b，则</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-170337.png" alt="屏幕截图-2026-12-05-170337"></p>
+<p>再将1改为31</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-170347.png" alt="屏幕截图-2026-12-05-170347">即可</p>
+<p><u>我在自己写时发现：extractValue中必须是select查询</u></p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-164120.png" alt="屏幕截图-2026-12-05-164120"></p>
+<h1 id="—————————————————————"><a href="#—————————————————————" class="headerlink" title="—————————————————————-"></a>—————————————————————-</h1><p>注意括号问题</p>
+<p>除了函数自带的括号以外，带括号的就是子查询，子查询是用select语句包裹的。</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-06-095226.png" alt="屏幕截图-2026-12-06-095226"></p>
+<h1 id="二-updateXml错误注入"><a href="#二-updateXml错误注入" class="headerlink" title="二.updateXml错误注入"></a>二.updateXml错误注入</h1><p>可以类比extractvalue(),只是表达形式不同，</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-173008.png" alt="屏幕截图-2026-12-05-173008"></p>
+<p>前面最好用1&#x3D;这样的判断句，括号中是三个参数，中间的是报错核心（改变路径为~时会报错）</p>
+<h1 id="三-floor错误注入"><a href="#三-floor错误注入" class="headerlink" title="三.floor错误注入"></a>三.floor错误注入</h1><p>信息： </p>
+<p>rand()函数:随机返回0~1间的小数</p>
+<p>floor()函数：将小数向下取整。</p>
+<p>concat_ws()函数：用第一个符号将后面两个数据连起来</p>
+<p>group by子句：将前面的结果按照子句来分类</p>
+<p>limit：是用来找表的</p>
+<p>substr:找字符串中的字符的</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-05-214553.png" alt="屏幕截图-2026-12-05-214553">看得懂就行</p>
+<p>实战错误</p>
+<p><img src="https://toast145145.github.io/images/2f18a7f7-e7cd-493f-8d52-b71532f6243b.png" alt="2f18a7f7-e7cd-493f-8d52-b71532f6243b"></p>
+<p>在concat中的1，后面一串要用括号括起来</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" data-id="cmxgwh47r000dp4th4r42ec48" data-title="SQL的报错注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-SQL-less1-的注入讲解" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" class="article-date">
@@ -127,7 +203,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" data-id="cmxg8bsli0001a0th636i0n1c" data-title="SQL less1 的注入讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" data-id="cmxgwh47p0003p4thbzp1af47" data-title="SQL less1 的注入讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -190,7 +266,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" data-id="cmxg8bslm000fa0thfc9540fn" data-title="SQL的简单注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" data-id="cmxgwh47t000lp4th796rhen8" data-title="SQL的简单注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -247,7 +323,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" data-id="cmxg8bslm000ea0th2fepeedd" data-title="SQL的数据库查询" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" data-id="cmxgwh47r000ep4th1in00vpd" data-title="SQL的数据库查询" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -306,7 +382,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/03/python%E7%9A%84%E6%A8%A1%E6%9D%BF/" data-id="cmxg8bslo000ka0th0e9keib2" data-title="python的模板" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/03/python%E7%9A%84%E6%A8%A1%E6%9D%BF/" data-id="cmxgwh47s000fp4th7qenebsx" data-title="python的模板" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -377,7 +453,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/02/SQL%E7%9A%84%E5%A2%9E%E5%88%A0%E6%94%B9/" data-id="cmxg8bsll000ba0th43af6thy" data-title="SQL的增删改" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/02/SQL%E7%9A%84%E5%A2%9E%E5%88%A0%E6%94%B9/" data-id="cmxgwh47r000cp4th2usc3gpd" data-title="SQL的增删改" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -426,7 +502,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/02/python%E7%9A%84with%E5%85%B3%E9%94%AE%E5%AD%97/" data-id="cmxg8bslo000ia0thc7cefwpa" data-title="python的with关键字" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/02/python%E7%9A%84with%E5%85%B3%E9%94%AE%E5%AD%97/" data-id="cmxgwh47s000ip4thdo3j39tg" data-title="python的with关键字" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -508,7 +584,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/01/python%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%99%A8%E4%B8%8E%E7%94%9F%E6%88%90%E5%99%A8/" data-id="cmxg8bslp000ma0th3ttmbc23" data-title="python的迭代器与生成器" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/01/python%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%99%A8%E4%B8%8E%E7%94%9F%E6%88%90%E5%99%A8/" data-id="cmxgwh47t000kp4thdunk9y4b" data-title="python的迭代器与生成器" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -576,7 +652,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" data-id="cmxg8bslo000ja0thf9355tm4" data-title="python的装饰器和数据结构" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" data-id="cmxgwh47s000jp4th6hkncpok" data-title="python的装饰器和数据结构" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -642,116 +718,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmxg8bslj0002a0th4gqe1aoi" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-Linux的基本命令行，正则运算" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" class="article-date">
-  <time class="dt-published" datetime="2026-11-28T13:22:46.000Z" itemprop="datePublished">2026-11-28</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/">Linux的基本命令行</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h1 id="1-Linux的基本运算行"><a href="#1-Linux的基本运算行" class="headerlink" title="1.Linux的基本运算行"></a>1.Linux的基本运算行</h1><h1 id="一-Linux的基本运算行"><a href="#一-Linux的基本运算行" class="headerlink" title="一.Linux的基本运算行"></a>一.Linux的基本运算行</h1><h2 id="易错点："><a href="#易错点：" class="headerlink" title="易错点："></a>易错点：</h2><h3 id="1-查看网络配置信息"><a href="#1-查看网络配置信息" class="headerlink" title="1.查看网络配置信息#"></a>1.查看网络配置信息#</h3><p><code>ip addr</code></p>
-<h3 id="2-ls的拓展使用"><a href="#2-ls的拓展使用" class="headerlink" title="2.ls的拓展使用"></a>2.ls的拓展使用</h3><p>表示查看详细信息</p>
-<p><code>ls -l</code></p>
-<p>表示查看隐藏信息</p>
-<p><code>ls -a</code></p>
-<p>表示查看详细隐藏信息 ( - 后面的可以相加)</p>
-<p><code>ls -la</code></p>
-<p>#看最后一行的开头是  <u>.</u>  就是隐藏信息</p>
-<p>表示查看根目录下文件和目录的权限</p>
-<p><code>ls -l /root</code></p>
-<h3 id="3-创建新目录VS创建新文件"><a href="#3-创建新目录VS创建新文件" class="headerlink" title="3.创建新目录VS创建新文件"></a>3.创建新目录VS创建新文件</h3><p>左</p>
-<p><code>mkdir new_file</code></p>
-<p>右</p>
-<p><code>touch new_file</code></p>
-<p>#touch还有更改时间戳，两者形式相同，通过有无文件的条件来区分</p>
-<h3 id="4-查看文件内容VS寻找文件"><a href="#4-查看文件内容VS寻找文件" class="headerlink" title="4.查看文件内容VS寻找文件"></a>4.查看文件内容VS寻找文件</h3><p>左</p>
-<p>cat one_file#重要</p>
-<p>右</p>
-<p>find one_file</p>
-<h3 id="5-修改权限"><a href="#5-修改权限" class="headerlink" title="5.修改权限#"></a>5.修改权限#</h3><p><code>chmod 777 test.txt</code></p>
-<p><code>chmod o+rwx test.txt</code></p>
-<table>
-<thead>
-<tr>
-<th align="left">字母</th>
-<th align="left">分值</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><code>r</code> 读</td>
-<td align="left">4</td>
-</tr>
-<tr>
-<td align="left"><code>w</code> 写</td>
-<td align="left">2</td>
-</tr>
-<tr>
-<td align="left"><code>x</code> 执行</td>
-<td align="left">1</td>
-</tr>
-</tbody></table>
-<p>通过可执行的权限的分值相加得到的</p>
-<p>且      7       7         7</p>
-<p>​          主      组      其他人</p>
-<h3 id="6-关于tar命令打包压缩新建文件夹"><a href="#6-关于tar命令打包压缩新建文件夹" class="headerlink" title="6.关于tar命令打包压缩新建文件夹"></a>6.关于tar命令打包压缩新建文件夹</h3><p>打包</p>
-<p>tar -cvf name.tar  name1</p>
-<p>解压</p>
-<p>tar -xzvf name1 name.gz</p>
-<p>压缩打包</p>
-<p>tar -czvf name.gz name1</p>
-<p>其中- <code>-c</code> create：创建打包</p>
-<ul>
-<li><p><code>-x</code> extract：解包解压</p>
-</li>
-<li><p><code>-t</code> list：查看包里面有什么（不解压）</p>
-</li>
-<li><p><code>-f</code> file：<strong>指定包文件名，必须放最后！</strong></p>
-</li>
-<li><p><code>-v</code> verbose：打印过程（看详情）</p>
-</li>
-<li><p><code>-z</code> gzip：<code>.tar.gz</code> &#x2F; <code>.tgz</code>（最常用）</p>
-</li>
-<li><p><code>-j</code> bzip2：<code>.tar.bz2</code></p>
-</li>
-<li><p><code>-J</code> xz：<code>.tar.xz</code></p>
-</li>
-<li><p><code>-C</code> 目录：解压到指定目录</p>
-</li>
-<li><p><code>--strip-components=1</code>：去掉一层目录（CTF 高频）</p>
-<h1 id=""><a href="#" class="headerlink" title=""></a></h1></li>
-</ul>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" data-id="cmxg8bslj0004a0thgndg5jxp" data-title="Linux的基本命令行" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmxgwh47o0001p4thdq2m4dax" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -813,6 +780,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/">SQL的and和or过滤绕过</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/">SQL注入过滤注释符绕过</a>
           </li>
         
@@ -826,10 +797,6 @@
         
           <li>
             <a href="/2026/12/08/SQL%E7%9A%84HTTP%E5%A4%B4uagent%E6%B3%A8%E5%85%A5/">SQL的HTTP头uagent注入</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/08/SQL%E7%9A%84POST-%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/">SQL的POST 报错注入</a>
           </li>
         
       </ul>
