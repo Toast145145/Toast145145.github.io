@@ -77,6 +77,61 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-SQL的布尔注入" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/06/SQL%E7%9A%84%E5%B8%83%E5%B0%94%E6%B3%A8%E5%85%A5/" class="article-date">
+  <time class="dt-published" datetime="2026-12-06T02:28:04.000Z" itemprop="datePublished">2026-12-06</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/06/SQL%E7%9A%84%E5%B8%83%E5%B0%94%E6%B3%A8%E5%85%A5/">SQL的盲注</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-布尔盲注"><a href="#一-布尔盲注" class="headerlink" title="一.布尔盲注"></a>一.布尔盲注</h1><p>页面前提条件是：无回返，无报错，只判断输入的值是真是假。</p>
+<h2 id="1-信息："><a href="#1-信息：" class="headerlink" title="1.信息："></a>1.信息：</h2><p>（1）substr(1,2,3)1为字符串，2为字符的位置，3是一次读几个字符</p>
+<p>（2）ascii()将字母转换为数字</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-06-103605.png" alt="屏幕截图-2026-12-06-103605"></p>
+<p>（3）and和union的区别：and是加条件，且必须当左右两边都是正确的，就是过滤行</p>
+<p>​											union是联合注入，要求两边列数相同，类型相匹配。</p>
+<h2 id="2-格式"><a href="#2-格式" class="headerlink" title="2.格式"></a>2.格式</h2><p>?id&#x3D;1’ and ascii(substr(1,2,3)) &gt;&#x3D;100–+        #一次只能输出一个字母，要将2这个地方的值换成2&#x2F;3&#x2F;4这样来一一比较</p>
+<p>作用原理：是通过布尔值true（正确界面）还是false（空白界面）</p>
+<p>  在1是进行找表，列，具体信息</p>
+<p>布尔盲注闭合符的判断：<img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-06-105731.png" alt="屏幕截图-2026-12-06-105731"></p>
+<p>此为单引号闭合符</p>
+<h1 id="二-时间盲注"><a href="#二-时间盲注" class="headerlink" title="二.时间盲注"></a>二.时间盲注</h1><h3 id="1-页面条件："><a href="#1-页面条件：" class="headerlink" title="1.页面条件："></a>1.页面条件：</h3><p>无回返，无报错，无判断输入的值是真是假时，就应该想到时间注入</p>
+<h3 id="2-原理："><a href="#2-原理：" class="headerlink" title="2.原理："></a>2.原理：</h3><p>通过if语句，sleep函数，利用页面加载的时间变化来判断是true还是false,(也就是进阶版的布尔注入)</p>
+<h3 id="3-信息"><a href="#3-信息" class="headerlink" title="3.信息:"></a>3.信息:</h3><p>​	a.if(1,2,3)#1为判断条件，2是当1返回的值是true时所要输出的，3是当1返回的值是false时所要输出的</p>
+<p>​	b.sleep函数：sleep（1）#1为页面要加载的时间（单位是秒）</p>
+<h3 id="4-示例"><a href="#4-示例" class="headerlink" title="4.示例"></a>4.示例</h3><p>?id&#x3D;1’ and if(ascii(substr(database()&gt;&#x3D;100,1,1)),sleep(0),sleep(5))–+    #判断database（）中的第一个字母的ASCII编码是不是大于等于100，是，页面瞬间刷新，否，页面刷新延迟5秒</p>
+<p>看第二个就将100.1.1改为100.2.1</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/06/SQL%E7%9A%84%E5%B8%83%E5%B0%94%E6%B3%A8%E5%85%A5/" data-id="cmxhnint2000bwsthfs2tfz7y" data-title="SQL的盲注" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-SQL的报错注入" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" class="article-date">
@@ -141,7 +196,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" data-id="cmxgwh47r000dp4th4r42ec48" data-title="SQL的报错注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" data-id="cmxhnint2000ewsth9byg191n" data-title="SQL的报错注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -203,7 +258,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" data-id="cmxgwh47p0003p4thbzp1af47" data-title="SQL less1 的注入讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" data-id="cmxhnint00002wsth25zkhxll" data-title="SQL less1 的注入讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -266,7 +321,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" data-id="cmxgwh47t000lp4th796rhen8" data-title="SQL的简单注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" data-id="cmxhnint3000hwsth9n4130sp" data-title="SQL的简单注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -323,7 +378,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" data-id="cmxgwh47r000ep4th1in00vpd" data-title="SQL的数据库查询" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" data-id="cmxhnint2000fwsthdey83o7d" data-title="SQL的数据库查询" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -382,7 +437,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/03/python%E7%9A%84%E6%A8%A1%E6%9D%BF/" data-id="cmxgwh47s000fp4th7qenebsx" data-title="python的模板" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/03/python%E7%9A%84%E6%A8%A1%E6%9D%BF/" data-id="cmxhnint5000lwsthbmm055wi" data-title="python的模板" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -453,7 +508,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/02/SQL%E7%9A%84%E5%A2%9E%E5%88%A0%E6%94%B9/" data-id="cmxgwh47r000cp4th2usc3gpd" data-title="SQL的增删改" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/02/SQL%E7%9A%84%E5%A2%9E%E5%88%A0%E6%94%B9/" data-id="cmxhnint2000cwsth9hbcguyl" data-title="SQL的增删改" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -502,7 +557,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/02/python%E7%9A%84with%E5%85%B3%E9%94%AE%E5%AD%97/" data-id="cmxgwh47s000ip4thdo3j39tg" data-title="python的with关键字" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/02/python%E7%9A%84with%E5%85%B3%E9%94%AE%E5%AD%97/" data-id="cmxhnint3000iwsth8lqzb5h7" data-title="python的with关键字" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -584,7 +639,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/01/python%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%99%A8%E4%B8%8E%E7%94%9F%E6%88%90%E5%99%A8/" data-id="cmxgwh47t000kp4thdunk9y4b" data-title="python的迭代器与生成器" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/01/python%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%99%A8%E4%B8%8E%E7%94%9F%E6%88%90%E5%99%A8/" data-id="cmxhnint5000mwsth7tru5fix" data-title="python的迭代器与生成器" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -652,73 +707,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" data-id="cmxgwh47s000jp4th6hkncpok" data-title="python的装饰器和数据结构" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-Linux的shell脚本" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" class="article-date">
-  <time class="dt-published" datetime="2026-11-29T13:18:18.000Z" itemprop="datePublished">2026-11-29</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/">Linux的shell脚本</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h1 id="一-Linux的shell脚本"><a href="#一-Linux的shell脚本" class="headerlink" title="一.Linux的shell脚本"></a>一.Linux的shell脚本</h1><h2 id="1-当前目下新建shell脚本，执行脚本输入1"><a href="#1-当前目下新建shell脚本，执行脚本输入1" class="headerlink" title="1.当前目下新建shell脚本，执行脚本输入1"></a>1.当前目下新建shell脚本，执行脚本输入1</h2><p><code>#使下面的内容覆盖在file.sh,再说明将以sh结尾</code></p>
-<p>&#96;&#96;cat &lt; file.sh &gt;&gt; sh&#96;</p>
-<p><code>#！记着</code></p>
-<p><code>#!/bin/bash</code></p>
-<p><code>echo 1</code></p>
-<p><code>sh</code></p>
-<p><code>chmod +x file.sh  #加权限</code></p>
-<p><code>./file.sh</code></p>
-<p>注意点：&gt;&gt;sh和&lt;&lt;sh 不相同，前者是告知后面以sh做结尾，后者是追加内容</p>
-<p><img src="https://toast145145.github.io/images/20261129-104657.png" alt="shell脚本示例"></p>
-<h2 id="2-在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file-txt"><a href="#2-在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file-txt" class="headerlink" title="2.在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file.txt"></a>2.在1的基础上定时任务cron，每分钟执行新建的shell脚本，结果加入到file.txt</h2><p><code>crontab  -e</code></p>
-<ul>
-<li><ul>
-<li><ul>
-<li><ul>
-<li><ul>
-<li><p><code>/file.sh &gt;&gt;/file.txt</code></p>
-<p>​    要改的          最终脚本</p>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmxgwh47o0001p4thdq2m4dax" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" data-id="cmxhnint5000owsthh1zsgkjh" data-title="python的装饰器和数据结构" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -780,6 +769,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/">SQL的空格过滤绕过</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/">SQL的and和or过滤绕过</a>
           </li>
         
@@ -793,10 +786,6 @@
         
           <li>
             <a href="/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/">SQL的HTTP头referer</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/08/SQL%E7%9A%84HTTP%E5%A4%B4uagent%E6%B3%A8%E5%85%A5/">SQL的HTTP头uagent注入</a>
           </li>
         
       </ul>
