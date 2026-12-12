@@ -77,6 +77,156 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-python的迭代器与生成器" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/01/python%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%99%A8%E4%B8%8E%E7%94%9F%E6%88%90%E5%99%A8/" class="article-date">
+  <time class="dt-published" datetime="2026-12-01T13:17:31.000Z" itemprop="datePublished">2026-12-01</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/01/python%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%99%A8%E4%B8%8E%E7%94%9F%E6%88%90%E5%99%A8/">python的迭代器与生成器</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-python的迭代器"><a href="#一-python的迭代器" class="headerlink" title="一.python的迭代器"></a>一.python的迭代器</h1><h2 id="1-作用："><a href="#1-作用：" class="headerlink" title="1.作用："></a>1.作用：</h2><p>将可迭代的对象按从左到右的顺序依次来取出来的<strong>规则</strong></p>
+<h2 id="2-形式："><a href="#2-形式：" class="headerlink" title="2.形式："></a>2.形式：</h2><p><em>iter_和_next</em></p>
+<p>前者用来创建迭代器对象，后者来依次取出对象的元素</p>
+<p><code>list = [1，2，3，4]</code></p>
+<p><code>a = iter(list)</code></p>
+<p><code>print(next(a))#输出1</code></p>
+<p><code>print(next(a))#输出2</code></p>
+<hr>
+<p>这样一个一个打太麻烦了，可以通过for循环来遍历</p>
+<p>遍历是指把里面的所有元素挨个过一遍</p>
+<p><code>list = [1，2，3，4]</code></p>
+<p><code>a = iter(list）</code></p>
+<p><code>for x  in a:</code></p>
+<p>​	<code>print(x,end =&quot; &quot;)#这里for语句囊括于next，还可以直接遍历</code></p>
+<p>如果用while</p>
+<p><code>system sys  #</code></p>
+<p><code>list = [1,2,3,4]</code></p>
+<p><code>a = iter(list)</code></p>
+<p><code>while True</code></p>
+<p>​		<code>try:</code></p>
+<p>​		      <code>print(next(a))</code></p>
+<p>​        <code>except StopIteration:#因为next完了之后就报错</code></p>
+<p>​					<code>sys.exit()#退出该循环</code></p>
+<h3 id="for和while的比较："><a href="#for和while的比较：" class="headerlink" title="for和while的比较："></a>for和while的比较：</h3><p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-01-215639.png" alt="屏幕截图-2026-12-01-215639"></p>
+<p>for 可以自己运行，当列表里全部列完时，不会返回报错</p>
+<h4 id="易混淆点：这个system-sys是结束整个程序的，不是迭代器的工具箱"><a href="#易混淆点：这个system-sys是结束整个程序的，不是迭代器的工具箱" class="headerlink" title="易混淆点：这个system sys是结束整个程序的，不是迭代器的工具箱"></a>易混淆点：这个system sys是结束整个程序的，不是迭代器的工具箱</h4><h2 id="3-创建一个迭代器"><a href="#3-创建一个迭代器" class="headerlink" title="3.创建一个迭代器"></a>3.创建一个迭代器</h2><p><code>class MyNumbers:</code><br>  <code>def __iter__(self):</code><br>    <code>self.a = 1</code><br>    <code>return self</code></p>
+<p>  <code>def __next__(self):</code><br>    <code>x = self.a</code><br>    <code>self.a += 1</code><br>    <code>return x</code></p>
+<p><code>myclass = MyNumbers()</code><br><code>myiter = iter(myclass)</code></p>
+<p><code>print(next(myiter))</code><br><code>print(next(myiter))</code><br><code>print(next(myiter))</code><br><code>print(next(myiter))</code><br><code>print(next(myiter))</code></p>
+<p>标题12是利用列表中有的内部规则，直接用就行</p>
+<p>这个是自己规定利用迭代器实现递增</p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-01-221342.png" alt="屏幕截图-2026-12-01-221342"></p>
+<h3 id="4-生成器"><a href="#4-生成器" class="headerlink" title="4.生成器"></a>4.生成器</h3><p>是使迭代器在使用的时候，逐步产生值</p>
+<p>原理：当出现yield，函数的运行就会暂停如果通过循环，函数就会从yield这里重新开始</p>
+<p><code>&lt;!--`` def countdown(n):--&gt;</code><br>    <code>&lt;!--while n &gt; 0:--&gt;</code><br>        <code>&lt;!--yield n--&gt;</code><br>        <code>&lt;!--n -= 1--&gt;</code></p>
+<p><code>&lt;!--generator = countdown(5)--&gt;</code></p>
+<p><code>&lt;!--print(next(generator))  # 输出: 5--&gt;</code><br><code>&lt;!--print(next(generator))  # 输出: 4--&gt;</code><br><code>&lt;!--print(next(generator))  # 输出: 3--&gt;</code></p>
+<p><code>&lt;!--for value in generator:--&gt;</code><br>    <code>&lt;!--print(value)  # 输出: 2 1--&gt;</code></p>
+<p>如果没有，就没有5这个值</p>
+<p>示例：实现斐波那契数列</p>
+<p><code>#!/usr/bin/python3</code></p>
+<p><code>import sys</code></p>
+<p><code>def fibonacci(n): # 生成器函数 - 斐波那契</code><br>    <code>a, b, counter = 0, 1, 0</code><br>    <code>while True:</code><br>        <code>if (counter &gt; n):</code><br>            <code>return</code><br>        <code>yield a</code><br>        <code>a, b = b, a + b</code><br>        <code>counter += 1</code><br><code>f = fibonacci(10) # f 是一个迭代器，由生成器返回生成</code></p>
+<p><code>while True:</code><br>    <code>try:</code><br>        <code>print (next(f), end=&quot; &quot;)</code><br>    <code>except StopIteration:</code><br>        <code>sys.exit()</code></p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/01/python%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%99%A8%E4%B8%8E%E7%94%9F%E6%88%90%E5%99%A8/" data-id="cmxjvw366000liwth0ac8bdnt" data-title="python的迭代器与生成器" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-python的装饰器和数据结构" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" class="article-date">
+  <time class="dt-published" datetime="2026-11-30T13:28:19.000Z" itemprop="datePublished">2026-11-30</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">python的装饰器和数据结构</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-python的装饰器"><a href="#一-python的装饰器" class="headerlink" title="一.python的装饰器"></a>一.python的装饰器</h1><h2 id="1-作用"><a href="#1-作用" class="headerlink" title="1.作用"></a>1.作用</h2><p>有多个项目需要相同的前缀后缀或改动时，可以通过解释器来减少编写时间让代码更简洁（<strong>在不修改原函数代码的前提下，动态扩展函数或类的功能</strong>。）</p>
+<h2 id="2-形式"><a href="#2-形式" class="headerlink" title="2.形式"></a>2.形式</h2><p>通过一个函数来包装另一个函数</p>
+<p><code>def one_function(original_function)</code></p>
+<p>​		&#96;#这个*args,**kwargs是原函数的参数</p>
+<p>​		<code>def wrapper(*args,**kwargs)</code></p>
+<p>​		       <code>#就可以开始加后缀前缀了或者改变</code></p>
+<p>​				<code>print(&quot;调试前&quot;)</code></p>
+<p>​				<code>#还要将最初的函数用变量接住</code></p>
+<p>​                 <code>result = original_function(*args,**kwargs)</code></p>
+<p>​				<code>print(&quot;调试后&quot;)</code></p>
+<p>​				<code>return result</code></p>
+<p>​	<code>return wrapper	#因为后面要用所以要用return来返回值</code></p>
+<p>目前已经将装饰器定义好，接下来用装饰糖来加在需要的函数上</p>
+<p><code>@</code>one_function</p>
+<p><strong>def</strong> target_function():</p>
+<p><code>   **print**(&quot;原函数执行&quot;)</code></p>
+<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-04-175625.png" alt="屏幕截图-2026-12-04-175625"></p>
+<p>其中第一个return是返回res的值给wrapper，第二个return是返回给调用这个函数的对象里以达到装饰的效果</p>
+<h1 id="二-python的数据结构"><a href="#二-python的数据结构" class="headerlink" title="二.python的数据结构"></a>二.python的数据结构</h1><h2 id="1-列表"><a href="#1-列表" class="headerlink" title="1.列表"></a>1.列表</h2><p>因为列表的可修改，所以可以用它来实行python没有的功能</p>
+<h3 id="1-实现栈的功能"><a href="#1-实现栈的功能" class="headerlink" title="1.实现栈的功能"></a>1.实现栈的功能</h3><p>栈：先进后出</p>
+<p>Push（压入）  &#x3D;   append</p>
+<p>pop（弹出）  &#x3D;     pop</p>
+<p>peek&#x2F;Top (查看栈顶元素)  &#x3D;   用下标</p>
+<p><strong>isEmpty（检查是否为空）</strong> &#x3D;   看列表的长度和0比较，再利用布尔值来输出正确还是错误</p>
+<p>size(<strong>获取栈的大小</strong>)  &#x3D;    len()</p>
+<p>队列：先进先出</p>
+<p>先加上<strong>from</strong> collections <strong>import</strong> deque</p>
+<p>从队首移除元素  &#x3D;    first_element &#x3D; queue.popleft()<br>查看队首元素（不移除）  &#x3D;   用下标</p>
+<p>检查队列是否为空   &#x3D;    类比栈</p>
+<p># 获取队列大小   &#x3D;     类比栈</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/11/30/python%E7%9A%84%E8%A3%85%E9%A5%B0%E5%99%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" data-id="cmxjvw367000piwth2a56gupp" data-title="python的装饰器和数据结构" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-Linux的shell脚本" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" class="article-date">
@@ -131,7 +281,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmxhnnfvy000160thhz269x1k" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/29/Linux%E7%9A%84shell%E8%84%9A%E6%9C%AC/" data-id="cmxjvw3620002iwthdv8t79e4" data-title="Linux的shell脚本" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -240,7 +390,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" data-id="cmxhnnfvz000360th1s1p4plz" data-title="Linux的基本命令行" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/28/Linux%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%8C%E6%AD%A3%E5%88%99%E8%BF%90%E7%AE%97/" data-id="cmxjvw3610001iwth2v8d3n5q" data-title="Linux的基本命令行" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -308,7 +458,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/26/20261126-python/" data-id="cmxhnnfvu000060thdjox9kvv" data-title="python的函数和匿名函数" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/26/20261126-python/" data-id="cmxjvw35y0000iwth7dwig3v5" data-title="python的函数和匿名函数" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -392,7 +542,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/11/25/python%E7%9A%84%E9%9B%86%E5%90%88%EF%BC%8C%E6%9D%A1%E4%BB%B6%E6%8E%A7%E5%88%B6%EF%BC%8C%E5%BE%AA%E7%8E%AF%E8%AF%AD%E5%8F%A5%EF%BC%8C%E7%BC%96%E7%A8%8B%E7%9A%84%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%8Cpython%E6%8E%A8%E5%AF%BC%E5%BC%8F/" data-id="cmxhnnfw4000n60thh2s17jy7" data-title="python的集合，条件控制，循环语句，编程的第一步，python推导式" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/11/25/python%E7%9A%84%E9%9B%86%E5%90%88%EF%BC%8C%E6%9D%A1%E4%BB%B6%E6%8E%A7%E5%88%B6%EF%BC%8C%E5%BE%AA%E7%8E%AF%E8%AF%AD%E5%8F%A5%EF%BC%8C%E7%BC%96%E7%A8%8B%E7%9A%84%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%8Cpython%E6%8E%A8%E5%AF%BC%E5%BC%8F/" data-id="cmxjvw366000miwth0gd2gyer" data-title="python的集合，条件控制，循环语句，编程的第一步，python推导式" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -454,6 +604,14 @@
       <ul>
         
           <li>
+            <a href="/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/">SQL的二次注入</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/12/sql%E9%A2%98%E7%9B%AE/">sql题目</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/">SQL的空格过滤绕过</a>
           </li>
         
@@ -463,14 +621,6 @@
         
           <li>
             <a href="/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/">SQL注入过滤注释符绕过</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/09/SQL%E7%9A%84cookie%E6%B3%A8%E5%85%A5/">SQL的HTTPcookie注入</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/">SQL的HTTP头referer</a>
           </li>
         
       </ul>
