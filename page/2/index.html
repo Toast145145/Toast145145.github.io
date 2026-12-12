@@ -77,6 +77,75 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-SQL的POST-union注入" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/08/SQL%E7%9A%84POST-union%E6%B3%A8%E5%85%A5/" class="article-date">
+  <time class="dt-published" datetime="2026-12-08T02:32:41.000Z" itemprop="datePublished">2026-12-08</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/08/SQL%E7%9A%84POST-union%E6%B3%A8%E5%85%A5/">SQL的POST union注入</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-SQL的POST-union注入"><a href="#一-SQL的POST-union注入" class="headerlink" title="一.SQL的POST union注入"></a>一.SQL的POST union注入</h1><h2 id="1-对比post和get"><a href="#1-对比post和get" class="headerlink" title="1.对比post和get"></a>1.对比post和get</h2><table>
+<thead>
+<tr>
+<th>对比</th>
+<th>post</th>
+<th>get</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长度</td>
+<td>无硬性指标</td>
+<td>32个字符</td>
+</tr>
+<tr>
+<td>历史记录</td>
+<td>无</td>
+<td>有</td>
+</tr>
+<tr>
+<td>位置</td>
+<td>body请求体</td>
+<td>URL</td>
+</tr>
+</tbody></table>
+<h2 id="2-万能密码加or跳过"><a href="#2-万能密码加or跳过" class="headerlink" title="2.万能密码加or跳过"></a>2.万能密码加or跳过</h2><p>当我们知道了闭合符，post的形式，就在post后面加上’（闭合符） or 1&#x3D;1</p>
+<p>#l利用抓包可知，数据库通过select查询来寻找数据库有没有uname和passwd</p>
+<p><img src="https://toast145145.github.io/images/image-20261208104817173.png" alt="image-20261208104817173"></p>
+<p>#因为or语句中只要有一方正确就行，所以用or再在最后加上#注释掉后面的密码查询</p>
+<p>uname&#x3D;123’ or 1&#x3D;1#&amp;passwd&#x3D;123&amp;Submit&#x3D;Submit</p>
+<p>3.通过2知道了用户名，将上面的用户名改掉，将后面的or语句替换成select语句查询（先要用group by查询列数）</p>
+<p><img src="https://toast145145.github.io/images/image-20261208110744108.png" alt="image-20261208110744108">然后就是老生常谈的了<img src="https://toast145145.github.io/images/image-20261208111036932.png" alt="image-20261208111036932"></p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/08/SQL%E7%9A%84POST-union%E6%B3%A8%E5%85%A5/" data-id="cmxkie9hi0009ccth6zu55wgm" data-title="SQL的POST union注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-SQL的DNSlog手动注入" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/12/07/SQL%E7%9A%84DNSlog%E6%89%8B%E5%8A%A8%E6%B3%A8%E5%85%A5/" class="article-date">
@@ -112,7 +181,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/07/SQL%E7%9A%84DNSlog%E6%89%8B%E5%8A%A8%E6%B3%A8%E5%85%A5/" data-id="cmxjvw3630005iwth8gqm2f9k" data-title="SQL的DNSlog手动注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/07/SQL%E7%9A%84DNSlog%E6%89%8B%E5%8A%A8%E6%B3%A8%E5%85%A5/" data-id="cmxkie9hh0006ccth83kl3mf2" data-title="SQL的DNSlog手动注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -160,7 +229,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/07/SQL%E7%9A%84%E6%B3%A8%E5%85%A5%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmxjvw365000giwthb0wr7ksl" data-title="SQL的注入文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/07/SQL%E7%9A%84%E6%B3%A8%E5%85%A5%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmxkie9hj000iccth77iwgzb8" data-title="SQL的注入文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -215,7 +284,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/06/SQL%E7%9A%84%E5%B8%83%E5%B0%94%E6%B3%A8%E5%85%A5/" data-id="cmxjvw365000eiwthe6fxd88z" data-title="SQL的盲注" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/06/SQL%E7%9A%84%E5%B8%83%E5%B0%94%E6%B3%A8%E5%85%A5/" data-id="cmxkie9hj000fccth5ng60g5h" data-title="SQL的盲注" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -291,7 +360,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" data-id="cmxjvw365000iiwth6s4p3r1a" data-title="SQL的报错注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" data-id="cmxkie9hj000gccth3xp0g8y7" data-title="SQL的报错注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -353,7 +422,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" data-id="cmxjvw3620003iwthbgit7feh" data-title="SQL less1 的注入讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" data-id="cmxkie9hh0003ccth82pjh8t0" data-title="SQL less1 的注入讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -416,7 +485,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" data-id="cmxjvw366000oiwth9t1v5uze" data-title="SQL的简单注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" data-id="cmxkie9hk000kccthfucl590r" data-title="SQL的简单注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -473,7 +542,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" data-id="cmxjvw365000fiwthezuv4imp" data-title="SQL的数据库查询" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" data-id="cmxkie9hj000hccthfrivfd7z" data-title="SQL的数据库查询" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -532,7 +601,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/03/python%E7%9A%84%E6%A8%A1%E6%9D%BF/" data-id="cmxjvw366000kiwth67q053ze" data-title="python的模板" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/03/python%E7%9A%84%E6%A8%A1%E6%9D%BF/" data-id="cmxkie9hl000nccth2wazbsei" data-title="python的模板" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -603,56 +672,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/02/SQL%E7%9A%84%E5%A2%9E%E5%88%A0%E6%94%B9/" data-id="cmxjvw364000ciwth487u5txu" data-title="SQL的增删改" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-python的with关键字" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/02/python%E7%9A%84with%E5%85%B3%E9%94%AE%E5%AD%97/" class="article-date">
-  <time class="dt-published" datetime="2026-12-02T01:40:13.000Z" itemprop="datePublished">2026-12-02</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/02/python%E7%9A%84with%E5%85%B3%E9%94%AE%E5%AD%97/">python的with关键字</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h1 id="一-python的with关键字"><a href="#一-python的with关键字" class="headerlink" title="一.python的with关键字"></a>一.python的with关键字</h1><p>1.使用with关键字便于方便的读取上下文语句，即使内部出现错误也不会影响到外部代码，且代码简单，无需敲返回代码。并且可读性强。</p>
-<p>2.格式：with expression  [as 变量]#expression 这个是支持</p>
-<p>上下文管理协议的对象，最终赋值到变量中</p>
-<p>上下文管理协议：拥用__enter__和__exit__</p>
-<p>3.工作原理：先用enter进入，再敲代码，再调用exit退出           </p>
-<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-02-163938.png" alt="屏幕截图-2026-12-02-163938"></p>
-<p>4.示例：将打开两个文件，将一个文件覆盖到另一个文件上</p>
-<p><code>with open(&#39;one_file&#39;,  &#39;r&#39;) as one,open(&#39;two_file&#39;,&#39;w&#39;) as two:</code></p>
-<p>​		<code>content = one.read()</code></p>
-<p>​		<code>two.write(content.upper())</code></p>
-<p>upper是将文件覆盖，append才是添加</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"></span><br></pre></td></tr></table></figure>
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/02/python%E7%9A%84with%E5%85%B3%E9%94%AE%E5%AD%97/" data-id="cmxjvw365000jiwth5ag32g3w" data-title="python的with关键字" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/02/SQL%E7%9A%84%E5%A2%9E%E5%88%A0%E6%94%B9/" data-id="cmxkie9hj000eccthaomm53ke" data-title="SQL的增删改" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -714,6 +734,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/">BUUCTF中的web</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/">SQL的二次注入</a>
           </li>
         
@@ -727,10 +751,6 @@
         
           <li>
             <a href="/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/">SQL的and和or过滤绕过</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/">SQL注入过滤注释符绕过</a>
           </li>
         
       </ul>

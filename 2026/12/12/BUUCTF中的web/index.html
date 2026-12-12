@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>BUUCTF中的web | Toast 的博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="一.[HCTF 2018]WarmUp点击F12，打开元素 发现有个source.php的文件，通过在URL上加&#x2F;source.php来访问文件 发现php代码，我是先看到hint.php,就先在URL上访问了，  则现在要找ffffllllaaaagggg这个文件，先看代码 1.前面是定义一个函数先不用看，看顶头的if：键file中的值不可空，是字符串，要符合上面的函数 2看上面的函数">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BUUCTF中的web">
+<meta property="og:url" content="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/index.html">
+<meta property="og:site_name" content="Toast 的博客">
+<meta property="og:description" content="一.[HCTF 2018]WarmUp点击F12，打开元素 发现有个source.php的文件，通过在URL上加&#x2F;source.php来访问文件 发现php代码，我是先看到hint.php,就先在URL上访问了，  则现在要找ffffllllaaaagggg这个文件，先看代码 1.前面是定义一个函数先不用看，看顶头的if：键file中的值不可空，是字符串，要符合上面的函数 2看上面的函数">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261212153710395.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261212153918802.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261212154059093.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261212161652223.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261212195030804.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261212195554513.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261212221057254.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261212221333485.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261212221931312.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261212222108789.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261212222308638.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261212222412690.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261212222510432.png">
+<meta property="article:published_time" content="2026-12-12T07:11:45.000Z">
+<meta property="article:modified_time" content="2026-12-12T14:27:16.222Z">
+<meta property="article:author" content="Toast145145">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://toast145145.github.io/images/image-20261212153710395.png">
+  
+    <link rel="alternate" href="/atom.xml" title="Toast 的博客" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Toast 的博客</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">记录学习与折腾</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://Toast145145.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-BUUCTF中的web" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" class="article-date">
+  <time class="dt-published" datetime="2026-12-12T07:11:45.000Z" itemprop="datePublished">2026-12-12</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      BUUCTF中的web
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-HCTF-2018-WarmUp"><a href="#一-HCTF-2018-WarmUp" class="headerlink" title="一.[HCTF 2018]WarmUp"></a>一.[HCTF 2018]WarmUp</h1><p>点击F12，打开元素<img src="https://toast145145.github.io/images/image-20261212153710395.png" alt="image-20261212153710395"></p>
+<p>发现有个source.php的文件，通过在URL上加&#x2F;source.php来访问文件<img src="https://toast145145.github.io/images/image-20261212153918802.png" alt="image-20261212153918802"></p>
+<p>发现php代码，我是先看到hint.php,就先在URL上访问了，</p>
+<p><img src="https://toast145145.github.io/images/image-20261212154059093.png" alt="image-20261212154059093"></p>
+<p>则现在要找ffffllllaaaagggg这个文件，先看代码</p>
+<p>1.前面是定义一个函数先不用看，看顶头的if：键file中的值不可空，是字符串，要符合上面的函数</p>
+<p>2看上面的函数：通过两遍检查：     1.先在后面加上？，再读取到第一个？的地方，看看有没有白名单的内容</p>
+<p>​        													2.先通过URL解码，再进行上面一样的操作。</p>
+<p>​															#这两步防止的二次覆盖，减少注入点的</p>
+<p>3.通过上面的要求得到<img src="https://toast145145.github.io/images/image-20261212161652223.png" alt="image-20261212161652223"></p>
+<h1 id="二-ACTF2020-新生赛-Include"><a href="#二-ACTF2020-新生赛-Include" class="headerlink" title="二.[ACTF2020 新生赛]Include"></a>二.[ACTF2020 新生赛]Include</h1><p>打开tip，看URL是flag.php这个<img src="https://toast145145.github.io/images/image-20261212195030804.png" alt="image-20261212195030804"></p>
+<p>则是服务器直接执行了flag的脚本，再结合题目是include，所以想到伪协议：:&#x2F;&#x2F;filter将文件改为base64编码就不会执行脚本<img src="https://toast145145.github.io/images/image-20261212195554513.png" alt="image-20261212195554513"></p>
+<p>将其解密即可</p>
+<h1 id="三-极客大挑战-2019-LoveSQL"><a href="#三-极客大挑战-2019-LoveSQL" class="headerlink" title="三.[极客大挑战 2019]LoveSQL"></a>三.[极客大挑战 2019]LoveSQL</h1><p>这题是将SQL基础运用到了极致（换句话说就是我太菜了….）<img src="https://toast145145.github.io/images/image-20261212221057254.png" alt="image-20261212221057254"></p>
+<p>先用万能密码的格式，发现进入了<img src="https://toast145145.github.io/images/image-20261212221333485.png" alt="image-20261212221333485"></p>
+<p>因为前面的‘#是可以的，又因为有显示的位置，所以优先考虑联合注入</p>
+<p>#要注意第一步在页面上直接输入，后面再使用hackbar,(因为此题过滤了#，所以我在这里卡壳了半天)</p>
+<p>先看是几列<img src="https://toast145145.github.io/images/image-20261212221931312.png" alt="image-20261212221931312"></p>
+<p>最终是三列，</p>
+<p><img src="https://toast145145.github.io/images/image-20261212222108789.png" alt="image-20261212222108789"></p>
+<p>再看回显，现在在3处下功夫</p>
+<p><img src="https://toast145145.github.io/images/image-20261212222308638.png" alt="image-20261212222308638"></p>
+<p>应该两个都看，但现在知道是后者</p>
+<p><img src="https://toast145145.github.io/images/image-20261212222412690.png" alt="image-20261212222412690"></p>
+<p>继续</p>
+<p><img src="https://toast145145.github.io/images/image-20261212222510432.png" alt="image-20261212222510432"></p>
+<p>这个limit15，1是事后诸葛亮，之前是将所以都列出来，鼠标长摁向右拖动就能看到flag</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmxkie9hg0001ccth66rcb3uh" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">SQL的二次注入</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/SQL%E6%B3%A8%E5%85%A5/" rel="tag">SQL注入</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签云</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/SQL%E6%B3%A8%E5%85%A5/" style="font-size: 10px;">SQL注入</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">十二月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/">BUUCTF中的web</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/">SQL的二次注入</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/12/sql%E9%A2%98%E7%9B%AE/">sql题目</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/">SQL的空格过滤绕过</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/">SQL的and和or过滤绕过</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 Toast145145<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
