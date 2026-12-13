@@ -126,11 +126,28 @@
 <p>继续</p>
 <p><img src="https://toast145145.github.io/images/image-20261212222510432.png" alt="image-20261212222510432"></p>
 <p>这个limit15，1是事后诸葛亮，之前是将所以都列出来，鼠标长摁向右拖动就能看到flag</p>
+<h1 id="四-GXYCTF2019-BabySQli"><a href="#四-GXYCTF2019-BabySQli" class="headerlink" title="四.[GXYCTF2019]BabySQli"></a>四.[GXYCTF2019]BabySQli</h1><p><img src="https://toast145145.github.io/images/image-20261213112939758.png" alt="image-20261213112939758"></p>
+<p>看到这种图一般先想到是用万能密码，那就先看闭合方式，输入admin’</p>
+<p><img src="https://toast145145.github.io/images/image-20261213113112892.png" alt="image-20261213113112892"></p>
+<p>对于’’admin’’’最外面的是输入这段话时系统加的，将其删去，’admin’’    因为我们输入了单引号，所以admin的左右两侧就是单引号闭合符，现在开始万能密码<img src=![image-20261213113515477](https://Toast145145.github.io/images/image-20261213113515477.png) alt="image-20261213113515477" style="zoom: 67%;" /></p>
+<p>还有</p>
+<p><img src="https://toast145145.github.io/images/image-20261213113556177.png" alt="image-20261213113556177"></p>
+<p>按理说，是直接可以登录进去的。显示的wrong user!和前面的：输入admin显示时密码错误得知是存在用户名admin，这时就按F12看看元素<img src="https://toast145145.github.io/images/image-20261213113854278.png" alt="image-20261213113854278"></p>
+<p>将其解码，（在F12中时无法复制的，可以CTRL+U）<img src="https://toast145145.github.io/images/image-20261213114344692.png" alt="image-20261213114344692"></p>
+<p>得知只向数据库查找name的存在，得知两个数据是分两步：先在数据库找到用户名这一行（若没有就反馈错误用户名），再将输入的密码通过md5和数据库的密码比对，对的就是通过。</p>
+<p>因此就可以使用union select 进行临时条件追加，追加一个密码（md5版），系统将你输入的密码和追加的密码作比较，发现是相同的，通过！</p>
+<p>那就先看有多少列</p>
+<p><img src="https://toast145145.github.io/images/image-20261213115532732.png" alt="image-20261213115532732"></p>
+<p>怀疑有绕过，将其大写<img src="https://toast145145.github.io/images/image-20261213115621889.png" alt="image-20261213115621889"></p>
+<p>后得知是三行，现在看位置，将admin分别放在三处，发现在中间的时候是错误的密码，则第二列是用户名，按照惯例应该是id，username，password</p>
+<p>所以</p>
+<p><img src="https://toast145145.github.io/images/image-20261213120644227.png" alt="image-20261213120644227"></p>
+<p>#记得将前面的admin改为不可执行的，就出答案了</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmxkie9hg0001ccth66rcb3uh" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmxlbptws0001ykth1umth96c" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -182,7 +199,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmxkie9hj000dccthgwvj0w3k" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmxlbptwv000cykth8q5w2wp9" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -229,7 +246,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmxkie9hm000sccth7f1bhgzf" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmxlbptx0000sykthe1v4glpr" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -282,7 +299,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmxkie9hk000jccthfi4hgrxa" data-title="SQL的空格过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmxlbptww000iykthejgl6ldo" data-title="SQL的空格过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -327,7 +344,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmxkie9hi000accth25a424rz" data-title="SQL的and和or过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmxlbptww000fykth1d40honu" data-title="SQL的and和or过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -384,7 +401,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" data-id="cmxkie9hh0005ccthcowwhmaq" data-title="SQL注入过滤注释符绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" data-id="cmxlbptwu0007ykthgi7f2s0f" data-title="SQL注入过滤注释符绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -437,7 +454,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84cookie%E6%B3%A8%E5%85%A5/" data-id="cmxkie9hi000cccth165wa862" data-title="SQL的HTTPcookie注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84cookie%E6%B3%A8%E5%85%A5/" data-id="cmxlbptwv000aykth2wga04oo" data-title="SQL的HTTPcookie注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -482,7 +499,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/" data-id="cmxkie9hi0007ccthe1c92fec" data-title="SQL的HTTP头referer" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/" data-id="cmxlbptwu0006ykth5gtofd28" data-title="SQL的HTTP头referer" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -533,7 +550,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/08/SQL%E7%9A%84HTTP%E5%A4%B4uagent%E6%B3%A8%E5%85%A5/" data-id="cmxkie9hi0008ccth7djs58sn" data-title="SQL的HTTP头uagent注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/08/SQL%E7%9A%84HTTP%E5%A4%B4uagent%E6%B3%A8%E5%85%A5/" data-id="cmxlbptwu0008ykthabdggeh1" data-title="SQL的HTTP头uagent注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -579,7 +596,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/08/SQL%E7%9A%84POST-%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" data-id="cmxkie9hi000bccthedbwa5vd" data-title="SQL的POST 报错注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/08/SQL%E7%9A%84POST-%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" data-id="cmxlbptwv000bykthdj03baj8" data-title="SQL的POST 报错注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
