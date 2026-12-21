@@ -103,13 +103,13 @@
 <p>发现checkFile()为JS函数，则确定是js前端的过滤，则使用前端绕过。</p>
 <h2 id="2-做法"><a href="#2-做法" class="headerlink" title="2.做法"></a>2.做法</h2><h3 id="（1）第一种"><a href="#（1）第一种" class="headerlink" title="（1）第一种"></a>（1）第一种</h3><p>按f12，在元素中按CTRL加F找checkFile()这个函数，将其删去即可</p>
 <h3 id="（2）第二种"><a href="#（2）第二种" class="headerlink" title="（2）第二种"></a>（2）第二种</h3><p>在F12中打开设置禁用JavaScript，即可。#不建议选择这个，怕对网页有影响。</p>
-<h1 id="二-PASS2"><a href="#二-PASS2" class="headerlink" title="二.PASS2"></a>二.PASS2</h1><h2 id="1-解析代码"><a href="#1-解析代码" class="headerlink" title="1.解析代码"></a>1.解析代码</h2><figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$is_upload</span> = <span class="literal">false</span>;</span><br><span class="line"><span class="variable">$msg</span> = <span class="literal">null</span>;</span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">isset</span>(<span class="variable">$_POST</span>[<span class="string">&#x27;submit&#x27;</span>])) &#123;</span><br><span class="line">    <span class="keyword">if</span> (<span class="title function_ invoke__">file_exists</span>(UPLOAD_PATH)) &#123;</span><br><span class="line">        <span class="keyword">if</span> ((<span class="variable">$_FILES</span>[<span class="string">&#x27;upload_file&#x27;</span>][<span class="string">&#x27;type&#x27;</span>] == <span class="string">&#x27;image/jpeg&#x27;</span>) || (<span class="variable">$_FILES</span>[<span class="string">&#x27;upload_file&#x27;</span>][<span class="string">&#x27;type&#x27;</span>] == <span class="string">&#x27;image/png&#x27;</span>) || (<span class="variable">$_FILES</span>[<span class="string">&#x27;upload_file&#x27;</span>][<span class="string">&#x27;type&#x27;</span>] == <span class="string">&#x27;image/png&#x27;</span>)) &#123;<span class="comment">#这是只能使用这些后缀的文件，突破口在$_FILES[&#x27;upload_file&#x27;][&#x27;type&#x27;]（详细见后）</span></span><br><span class="line">            <span class="variable">$temp_file</span> = <span class="variable">$_FILES</span>[<span class="string">&#x27;upload_file&#x27;</span>][<span class="string">&#x27;tmp_name&#x27;</span>];</span><br><span class="line">            <span class="variable">$img_path</span> = UPLOAD_PATH . <span class="string">&#x27;/&#x27;</span> . <span class="variable">$_FILES</span>[<span class="string">&#x27;upload_file&#x27;</span>][<span class="string">&#x27;name&#x27;</span>]            <span class="comment">#上面这两步是上传文件地址，</span></span><br><span class="line">                </span><br><span class="line">            <span class="keyword">if</span> (<span class="title function_ invoke__">move_uploaded_file</span>(<span class="variable">$temp_file</span>, <span class="variable">$img_path</span>)) &#123;<span class="comment">#将temp_file移动保存到img——path</span></span><br><span class="line">                <span class="variable">$is_upload</span> = <span class="literal">true</span>;</span><br><span class="line">            &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">                <span class="variable">$msg</span> = <span class="string">&#x27;上传出错！&#x27;</span>;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            <span class="variable">$msg</span> = <span class="string">&#x27;文件类型不正确，请重新上传！&#x27;</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="variable">$msg</span> = UPLOAD_PATH.<span class="string">&#x27;文件夹不存在,请手工创建！&#x27;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h1 id="二-PASS2"><a href="#二-PASS2" class="headerlink" title="二.PASS2"></a>二.PASS2</h1><h2 id="1-解析代码"><a href="#1-解析代码" class="headerlink" title="1.解析代码"></a>1.解析代码</h2><figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$is_upload</span> = <span class="literal">false</span>;</span><br><span class="line"><span class="variable">$msg</span> = <span class="literal">null</span>;</span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">isset</span>(<span class="variable">$_POST</span>[<span class="string">&#x27;submit&#x27;</span>])) &#123;</span><br><span class="line">    <span class="keyword">if</span> (<span class="title function_ invoke__">file_exists</span>(UPLOAD_PATH)) &#123;</span><br><span class="line">        <span class="keyword">if</span> ((<span class="variable">$_FILES</span>[<span class="string">&#x27;upload_file&#x27;</span>][<span class="string">&#x27;type&#x27;</span>] == <span class="string">&#x27;image/jpeg&#x27;</span>) || (<span class="variable">$_FILES</span>[<span class="string">&#x27;upload_file&#x27;</span>][<span class="string">&#x27;type&#x27;</span>] == <span class="string">&#x27;image/png&#x27;</span>) || (<span class="variable">$_FILES</span>[<span class="string">&#x27;upload_file&#x27;</span>][<span class="string">&#x27;type&#x27;</span>] == <span class="string">&#x27;image/png&#x27;</span>)) &#123; <span class="comment">//这是只能使用这些后缀的文件，突破口在$_FILES[&#x27;upload_file&#x27;][&#x27;type&#x27;]（详细见后）</span></span><br><span class="line">            <span class="variable">$temp_file</span> = <span class="variable">$_FILES</span>[<span class="string">&#x27;upload_file&#x27;</span>][<span class="string">&#x27;tmp_name&#x27;</span>];</span><br><span class="line">            <span class="variable">$img_path</span> = UPLOAD_PATH . <span class="string">&#x27;/&#x27;</span> . <span class="variable">$_FILES</span>[<span class="string">&#x27;upload_file&#x27;</span>][<span class="string">&#x27;name&#x27;</span>]            <span class="comment">#上面这两步是上传文件地址，</span></span><br><span class="line">                </span><br><span class="line">            <span class="keyword">if</span> (<span class="title function_ invoke__">move_uploaded_file</span>(<span class="variable">$temp_file</span>, <span class="variable">$img_path</span>)) &#123; <span class="comment">//将temp_file移动保存到img——path</span></span><br><span class="line">                <span class="variable">$is_upload</span> = <span class="literal">true</span>;</span><br><span class="line">            &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">                <span class="variable">$msg</span> = <span class="string">&#x27;上传出错！&#x27;</span>;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            <span class="variable">$msg</span> = <span class="string">&#x27;文件类型不正确，请重新上传！&#x27;</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="variable">$msg</span> = UPLOAD_PATH.<span class="string">&#x27;文件夹不存在,请手工创建！&#x27;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <h2 id="2-操作"><a href="#2-操作" class="headerlink" title="2.操作"></a>2.操作</h2><p>其中看<code>if (($_FILES[&#39;upload_file&#39;][&#39;type&#39;] == &#39;image/jpeg&#39;) || ($_FILES[&#39;upload_file&#39;][&#39;type&#39;] == &#39;image/png&#39;) || ($_FILES[&#39;upload_file&#39;][&#39;type&#39;] == &#39;image/gif&#39;))</code></p>
 <p>首先，服务器会识别这个文件，写HTTP，其中在content-Type中加上类型，而服务器是将http中的content-Type赋值到<code>$_FILES[&#39;upload_file&#39;][&#39;type&#39;]</code></p>
 <p>再进行上面的php代码。</p>
 <p>所以可以通过抓包将content-Type中的内容改为image&#x2F;jpeg或image&#x2F;png或image&#x2F;png，这样绕过过滤。将一句话木马上传到服务器 ，再用蚁剑。</p>
-<h1 id="三-PASS3"><a href="#三-PASS3" class="headerlink" title="三.PASS3"></a>三.PASS3</h1><h2 id="1-读代码"><a href="#1-读代码" class="headerlink" title="1.读代码"></a>1.读代码</h2><figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$is_upload</span> = <span class="literal">false</span>;</span><br><span class="line"><span class="variable">$msg</span> = <span class="literal">null</span>;</span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">isset</span>(<span class="variable">$_POST</span>[<span class="string">&#x27;submit&#x27;</span>])) &#123;<span class="comment">#isset是判断后面的变量存在（true）还是null(false)</span></span><br><span class="line">    <span class="keyword">if</span> (<span class="title function_ invoke__">file_exists</span>(UPLOAD_PATH)) &#123;</span><br><span class="line">        <span class="variable">$deny_ext</span> = <span class="keyword">array</span>(<span class="string">&#x27;.asp&#x27;</span>,<span class="string">&#x27;.aspx&#x27;</span>,<span class="string">&#x27;.php&#x27;</span>,<span class="string">&#x27;.jsp&#x27;</span>);<span class="comment">#array后面是数组，这就是黑名单</span></span><br><span class="line">        <span class="variable">$file_name</span> = <span class="title function_ invoke__">trim</span>(<span class="variable">$_FILES</span>[<span class="string">&#x27;upload_file&#x27;</span>][<span class="string">&#x27;name&#x27;</span>]);<span class="comment">#trim：去掉字符串两边空格，具体见后（1)</span></span><br><span class="line">        <span class="variable">$file_name</span> = <span class="title function_ invoke__">deldot</span>(<span class="variable">$file_name</span>);<span class="comment">//删除文件名末尾的点</span></span><br><span class="line">        <span class="variable">$file_ext</span> = <span class="title function_ invoke__">strrchr</span>(<span class="variable">$file_name</span>, <span class="string">&#x27;.&#x27;</span>);</span><br><span class="line">        <span class="variable">$file_ext</span> = <span class="title function_ invoke__">strtolower</span>(<span class="variable">$file_ext</span>); <span class="comment">//转换为小写（2）</span></span><br><span class="line">        <span class="variable">$file_ext</span> = <span class="title function_ invoke__">str_ireplace</span>(<span class="string">&#x27;::$DATA&#x27;</span>, <span class="string">&#x27;&#x27;</span>, <span class="variable">$file_ext</span>);<span class="comment">//去除字符串::$DATA(3)</span></span><br><span class="line">        <span class="variable">$file_ext</span> = <span class="title function_ invoke__">trim</span>(<span class="variable">$file_ext</span>); <span class="comment">//收尾去空#防止上面的指令出现空格等使代码异常</span></span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span>(!<span class="title function_ invoke__">in_array</span>(<span class="variable">$file_ext</span>, <span class="variable">$deny_ext</span>)) &#123;<span class="comment">#如果不在黑名单里的，就可以通过</span></span><br><span class="line">            <span class="variable">$temp_file</span> = <span class="variable">$_FILES</span>[<span class="string">&#x27;upload_file&#x27;</span>][<span class="string">&#x27;tmp_name&#x27;</span>];</span><br><span class="line">            <span class="variable">$img_path</span> = UPLOAD_PATH.<span class="string">&#x27;/&#x27;</span>.<span class="title function_ invoke__">date</span>(<span class="string">&quot;YmdHis&quot;</span>).<span class="title function_ invoke__">rand</span>(<span class="number">1000</span>,<span class="number">9999</span>).<span class="variable">$file_ext</span>;<span class="comment">#通过加随机数，加上面改好的后缀以防止文件重名          </span></span><br><span class="line">            <span class="keyword">if</span> (<span class="title function_ invoke__">move_uploaded_file</span>(<span class="variable">$temp_file</span>,<span class="variable">$img_path</span>)) &#123;</span><br><span class="line">                 <span class="variable">$is_upload</span> = <span class="literal">true</span>;</span><br><span class="line">            &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">                <span class="variable">$msg</span> = <span class="string">&#x27;上传出错！&#x27;</span>;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            <span class="variable">$msg</span> = <span class="string">&#x27;不允许上传.asp,.aspx,.php,.jsp后缀文件！&#x27;</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="variable">$msg</span> = UPLOAD_PATH . <span class="string">&#x27;文件夹不存在,请手工创建！&#x27;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h1 id="三-PASS3"><a href="#三-PASS3" class="headerlink" title="三.PASS3"></a>三.PASS3</h1><h2 id="1-读代码"><a href="#1-读代码" class="headerlink" title="1.读代码"></a>1.读代码</h2><figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$is_upload</span> = <span class="literal">false</span>;</span><br><span class="line"><span class="variable">$msg</span> = <span class="literal">null</span>;</span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">isset</span>(<span class="variable">$_POST</span>[<span class="string">&#x27;submit&#x27;</span>])) &#123; <span class="comment">//isset是判断后面的变量存在（true）还是null(false)</span></span><br><span class="line">    <span class="keyword">if</span> (<span class="title function_ invoke__">file_exists</span>(UPLOAD_PATH)) &#123;</span><br><span class="line">        <span class="variable">$deny_ext</span> = <span class="keyword">array</span>(<span class="string">&#x27;.asp&#x27;</span>,<span class="string">&#x27;.aspx&#x27;</span>,<span class="string">&#x27;.php&#x27;</span>,<span class="string">&#x27;.jsp&#x27;</span>);<span class="comment">#array后面是数组，这就是黑名单</span></span><br><span class="line">        <span class="variable">$file_name</span> = <span class="title function_ invoke__">trim</span>(<span class="variable">$_FILES</span>[<span class="string">&#x27;upload_file&#x27;</span>][<span class="string">&#x27;name&#x27;</span>]);<span class="comment">#trim：去掉字符串两边空格，具体见后（1)</span></span><br><span class="line">        <span class="variable">$file_name</span> = <span class="title function_ invoke__">deldot</span>(<span class="variable">$file_name</span>);<span class="comment">//删除文件名末尾的点</span></span><br><span class="line">        <span class="variable">$file_ext</span> = <span class="title function_ invoke__">strrchr</span>(<span class="variable">$file_name</span>, <span class="string">&#x27;.&#x27;</span>);</span><br><span class="line">        <span class="variable">$file_ext</span> = <span class="title function_ invoke__">strtolower</span>(<span class="variable">$file_ext</span>); <span class="comment">//转换为小写（2）</span></span><br><span class="line">        <span class="variable">$file_ext</span> = <span class="title function_ invoke__">str_ireplace</span>(<span class="string">&#x27;::$DATA&#x27;</span>, <span class="string">&#x27;&#x27;</span>, <span class="variable">$file_ext</span>);<span class="comment">//去除字符串::$DATA(3)</span></span><br><span class="line">        <span class="variable">$file_ext</span> = <span class="title function_ invoke__">trim</span>(<span class="variable">$file_ext</span>); <span class="comment">//收尾去空#防止上面的指令出现空格等使代码异常</span></span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span>(!<span class="title function_ invoke__">in_array</span>(<span class="variable">$file_ext</span>, <span class="variable">$deny_ext</span>)) &#123; <span class="comment">//如果不在黑名单里的，就可以通过</span></span><br><span class="line">            <span class="variable">$temp_file</span> = <span class="variable">$_FILES</span>[<span class="string">&#x27;upload_file&#x27;</span>][<span class="string">&#x27;tmp_name&#x27;</span>];</span><br><span class="line">            <span class="variable">$img_path</span> = UPLOAD_PATH.<span class="string">&#x27;/&#x27;</span>.<span class="title function_ invoke__">date</span>(<span class="string">&quot;YmdHis&quot;</span>).<span class="title function_ invoke__">rand</span>(<span class="number">1000</span>,<span class="number">9999</span>).<span class="variable">$file_ext</span>;<span class="comment">#通过加随机数，加上面改好的后缀以防止文件重名          </span></span><br><span class="line">            <span class="keyword">if</span> (<span class="title function_ invoke__">move_uploaded_file</span>(<span class="variable">$temp_file</span>,<span class="variable">$img_path</span>)) &#123;</span><br><span class="line">                 <span class="variable">$is_upload</span> = <span class="literal">true</span>;</span><br><span class="line">            &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">                <span class="variable">$msg</span> = <span class="string">&#x27;上传出错！&#x27;</span>;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            <span class="variable">$msg</span> = <span class="string">&#x27;不允许上传.asp,.aspx,.php,.jsp后缀文件！&#x27;</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="variable">$msg</span> = UPLOAD_PATH . <span class="string">&#x27;文件夹不存在,请手工创建！&#x27;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>(1)trim()函数通过删去两头空白字符过滤了.php （后面加上空格来绕过）</p>
 <p>(2)strtolower()过滤掉大小写绕过</p>
@@ -152,11 +152,79 @@
 <h1 id="十二-PASS12"><a href="#十二-PASS12" class="headerlink" title="十二.PASS12"></a>十二.PASS12</h1><p>对标十一题，就是 $_GET[‘save_path’]换成了POST提交的，所以要在重放器中右键%00使用<img src="https://toast145145.github.io/images/image-20261220223818274.png" alt="image-20261220223818274"></p>
 <p>点转换选中内容，URL<img src="https://toast145145.github.io/images/image-20261220223912644.png" alt="image-20261220223912644"></p>
 <p>在发送即可</p>
+<h1 id="十三-PASS13"><a href="#十三-PASS13" class="headerlink" title="十三.PASS13"></a>十三.PASS13</h1><h2 id="1-解析代码-2"><a href="#1-解析代码-2" class="headerlink" title="1.解析代码"></a>1.解析代码</h2><p>function getReailFileType($filename){<br>    $file &#x3D; fopen($filename, “rb”);<br>    $bin &#x3D; fread($file, 2); &#x2F;&#x2F;只读2字节<br>    fclose($file);<br>    $strInfo &#x3D; @unpack(“C2chars”, $bin);<br>    $typeCode &#x3D; intval($strInfo[‘chars1’].$strInfo[‘chars2’]);<br>    $fileType &#x3D; ‘’;<br>    switch($typeCode){<br>        case 255216:<br>            $fileType &#x3D; ‘jpg’;<br>            break;<br>        case 13780:<br>            $fileType &#x3D; ‘png’;<br>            break;<br>        case 7173:<br>            $fileType &#x3D; ‘gif’;<br>            break;<br>        default:<br>            $fileType &#x3D; ‘unknown’;<br>        }<br>        return $fileType;<br>}</p>
+<p>$is_upload &#x3D; false;<br>$msg &#x3D; null;<br>if(isset($_POST[‘submit’])){<br>    $temp_file &#x3D; $_FILES[‘upload_file’][‘tmp_name’];<br>    $file_type &#x3D; getReailFileType($temp_file);</p>
+<pre><code>if($file_type == &#39;unknown&#39;)&#123;
+    $msg = &quot;文件未知，上传失败！&quot;;
+&#125;else&#123;
+    $img_path = UPLOAD_PATH.&quot;/&quot;.rand(10, 99).date(&quot;YmdHis&quot;).&quot;.&quot;.$file_type;
+    if(move_uploaded_file($temp_file,$img_path))&#123;
+        $is_upload = true;
+    &#125; else &#123;
+        $msg = &quot;上传出错！&quot;;
+    &#125;
+&#125;
+</code></pre>
+<p>}</p>
+<p>这个fread是直接将文件内部的前两个字节拿出来检查，通过图片固定的字节头排除掉异常文件。</p>
+<p><img src="https://toast145145.github.io/images/image-20261221113708409.png" alt="image-20261221113708409"></p>
+<p>借助include() &#x2F; require() &#x2F; include_once()函数可以实现文件包含漏洞——使内部内容当成是php代码执行</p>
+<h2 id="2-方法-2"><a href="#2-方法-2" class="headerlink" title="2.方法"></a>2.方法</h2><h2 id="由上面得，可以在恶意代码前面套上png等的前面字节，也可以直接将一个照片和一句话木马合成再发送，一劳永逸。"><a href="#由上面得，可以在恶意代码前面套上png等的前面字节，也可以直接将一个照片和一句话木马合成再发送，一劳永逸。" class="headerlink" title="由上面得，可以在恶意代码前面套上png等的前面字节，也可以直接将一个照片和一句话木马合成再发送，一劳永逸。"></a>由上面得，可以在恶意代码前面套上png等的前面字节，也可以直接将一个照片和一句话木马合成再发送，一劳永逸。</h2><h3 id="（1）"><a href="#（1）" class="headerlink" title="（1）"></a>（1）</h3><p>提前找到一个图片和写好一串代码通过命令行使用copy &#x2F;b one.png + one.php  new.png#记得要加上&#x2F;b是通过二进制形式来整合（不然会出错）</p>
+<h3 id="（2）"><a href="#（2）" class="headerlink" title="（2）"></a>（2）</h3><p>将图片上传再通过文件包含漏洞，读取代码，得知只有在file被赋值的情况下才能使用include,所以直接在URL上加上？file&#x3D;upload&#x2F;      后面加上先时复制的图像地址再将以删除，即可</p>
+<h1 id="十四-PASS14"><a href="#十四-PASS14" class="headerlink" title="十四.PASS14"></a>十四.PASS14</h1><p>if(stripos($types,$ext)&gt;&#x3D;0){  #需要在字符串里面找后缀，所以和第十三题相同</p>
+<h1 id="十五-PASS15"><a href="#十五-PASS15" class="headerlink" title="十五.PASS15"></a>十五.PASS15</h1><p>通过exif_imagetype看图片标识，与十三题相同</p>
+<h1 id="十六-PASS16"><a href="#十六-PASS16" class="headerlink" title="十六.PASS16"></a>十六.PASS16</h1><p><img src="https://toast145145.github.io/images/image-20261221115237055.png" alt="image-20261221115237055"></p>
+<p>在前面题的基础上还用过二次渲染。所以最好使用gif因为相对更容易找到不变字节块。多次在不同地方加上一句话木马尝试找到没有改动的地方即可</p>
+<h1 id="十七-PASS17"><a href="#十七-PASS17" class="headerlink" title="十七.PASS17"></a>十七.PASS17</h1><h2 id="1-解析代码-3"><a href="#1-解析代码-3" class="headerlink" title="1.解析代码"></a>1.解析代码</h2><p><img src="https://toast145145.github.io/images/image-20261221170355964.png" alt="image-20261221170355964"></p>
+<p>if(move_uploaded_file($temp_file, $upload_file)){ &#x2F;&#x2F;先上传到目录</p>
+<p>if(in_array($file_ext,$ext_arr)){再判断是否合规</p>
+<h2 id="2-方法-3"><a href="#2-方法-3" class="headerlink" title="2.方法"></a>2.方法</h2><p>这个顺序是先上传再看后缀，所以中间就有时间差，可以通过爆破空字符加上在URL上访问下载地址和时间赛跑</p>
+<h1 id="十八-PASS18"><a href="#十八-PASS18" class="headerlink" title="十八.PASS18"></a>十八.PASS18</h1><p>与17差不多，但是在代码中<img src="https://toast145145.github.io/images/image-20261221172958646.png" alt="image-20261221172958646"></p>
+<p>是先检查后移动，所以在这里无法使用竞争，再往后看，发现<img src="https://toast145145.github.io/images/image-20261221173155001.png" alt="image-20261221173155001"></p>
+<p>在这里是先移动再重命名，所以思路就清晰了，先过前面的白名单的检查，再在后面使用竞争进行绕过因为在Apache老版中是读不懂7z格式的，就会继续往后读取，又因为7z是在白名单里面的，所以通过1.php.7z来绕过白名单，在通过类似与17的竞争即可</p>
+<h1 id="十九-PASS19"><a href="#十九-PASS19" class="headerlink" title="十九.PASS19"></a>十九.PASS19</h1><h2 id="1-看封面"><a href="#1-看封面" class="headerlink" title="1.看封面"></a>1.看封面</h2><p><img src="https://toast145145.github.io/images/image-20261221174730465.png" alt="image-20261221174730465"></p>
+<p>出现了一个保存名称，可以得知我们可以修改图片的文件名</p>
+<p>2.解析代码</p>
+<p><img src="https://toast145145.github.io/images/image-20261221194257727.png" alt="image-20261221194257727"></p>
+<p>这里没有大小写的限制，没有首位空格的限制，没有::$data,对尾部的点的删除，所以和前面的一样，只是改的地方是在保存名称里面。</p>
+<p>还有就是通过$temp_file &#x3D; $_FILES[‘upload_file’][‘tmp_name’];，得知有我们可以抓包改变的upload_file，通过%00隔断即可</p>
+<h1 id="二十-PASS20"><a href="#二十-PASS20" class="headerlink" title="二十.PASS20"></a>二十.PASS20</h1><h2 id="1-分析代码-2"><a href="#1-分析代码-2" class="headerlink" title="1.分析代码"></a>1.分析代码</h2><p><code>$is_upload = false;</code><br><code>$msg = null;</code><br><code>if(!empty($_FILES[&#39;upload_file&#39;]))&#123;     //检查MIME     $allow_type = array(&#39;image/jpeg&#39;,&#39;image/png&#39;,&#39;image/gif&#39;);     if(!in_array($_FILES[&#39;upload_file&#39;][&#39;type&#39;],$allow_type))&#123;</code><br>        <code>$msg = &quot;禁止上传该类型文件!&quot;;</code><br>    <code>&#125;else&#123;</code><br>        <code>//检查文件名</code><br>        <code>$file = empty($_POST[&#39;save_name&#39;]) ? $_FILES[&#39;upload_file&#39;][&#39;name&#39;] : $_POST[&#39;save_name&#39;];</code><br>        <code>if (!is_array($file)) &#123;</code>#如果不是数组<br>            <code>$file = explode(&#39;.&#39;, strtolower($file));</code>#就要用点分开<br>        <code>&#125;</code></p>
+<pre><code>    $ext = end($file);
+    $allow_suffix = array(&#39;jpg&#39;,&#39;png&#39;,&#39;gif&#39;);
+    if (!in_array($ext, $allow_suffix)) &#123;
+        $msg = &quot;禁止上传该后缀文件!&quot;;
+    &#125;else&#123;
+        $file_name = reset($file) . &#39;.&#39; . $file[count($file) - 1];#要最前面的和最后面的
+        $temp_file = $_FILES[&#39;upload_file&#39;][&#39;tmp_name&#39;];
+        $img_path = UPLOAD_PATH . &#39;/&#39; .$file_name;
+        if (move_uploaded_file($temp_file, $img_path)) &#123;
+            $msg = &quot;文件上传成功！&quot;;
+            $is_upload = true;
+        &#125; else &#123;
+            $msg = &quot;文件上传失败！&quot;;
+        &#125;
+    &#125;
+&#125;
+</code></pre>
+<p><code>&#125;else&#123;</code><br>    <code>$msg = &quot;请选择要上传的文件！&quot;;</code><br><code>&#125;</code></p>
+<p>上面检查了MIME是通过upload_file来实现的 ，在代码中已给注释</p>
+<h2 id="2-方法-4"><a href="#2-方法-4" class="headerlink" title="2.方法"></a>2.方法</h2><p>在改完’upload_file‘为image&#x2F;png的前提下</p>
+<p>通过下标规则和count（）来找到漏洞。</p>
+<p>下标规则：第一个下标是0，所以最后一个是个数减一</p>
+<p>count（）是只有前面赋值过的才算一个值</p>
+<p>所以通过save_name[0]和save_name[2]一个赋值为1.php,一个赋值为jpg,因为对于count只有两个值，所以$file[count($file) - 1]是$file[1]没有赋值，所以就是null.所以重命名后就是1.php.null,就是1.php.</p>
+<p>实战</p>
+<p><img src="https://toast145145.github.io/images/image-20261221202249459.png" alt="image-20261221202249459"></p>
+<p>改’upload_file‘为image&#x2F;png还有加【0】，改.php<img src="https://toast145145.github.io/images/image-20261221202420085.png" alt="image-20261221202420085"></p>
+<p>再将——geckoformboundary1a71ccf51fcaf9c45c3e55899e581<br>Content-Disposition: form-data; name&#x3D;”save_name[0]”</p>
+<p>upload-20.php</p>
+<p>复制，粘贴到后面，再改如下</p>
+<p><img src="https://toast145145.github.io/images/image-20261221202555526.png" alt="image-20261221202555526"></p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmxvydofk000tb4thf5ja41jz" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmxx9pvjg000thoth27i28fmn" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -238,7 +306,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmxvydofd0001b4th2va6et1q" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmxx9pvj90001hoth4gfrbrht" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -290,7 +358,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmxvydofg000bb4th7gymbrbq" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmxx9pvjd000ghotha71z8x40" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -337,7 +405,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmxvydofk000rb4thce3g7kmx" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmxx9pvjg000shothds3851fy" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -390,7 +458,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmxvydofk000sb4th0fzjawrm" data-title="SQL的空格过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmxx9pvjd000ihothch5l5umy" data-title="SQL的空格过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -435,7 +503,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmxvydofg000db4th701064dz" data-title="SQL的and和or过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmxx9pvjc000chothdk141u9o" data-title="SQL的and和or过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -492,7 +560,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" data-id="cmxvydoff0005b4thhvkxd82x" data-title="SQL注入过滤注释符绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" data-id="cmxx9pvjb0005hothe6if4v4p" data-title="SQL注入过滤注释符绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -545,7 +613,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84cookie%E6%B3%A8%E5%85%A5/" data-id="cmxvydofg000cb4th7jm87r47" data-title="SQL的HTTPcookie注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84cookie%E6%B3%A8%E5%85%A5/" data-id="cmxx9pvjc000bhotheoe2bvpb" data-title="SQL的HTTPcookie注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -590,7 +658,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/" data-id="cmxvydoff0007b4thev0f3er7" data-title="SQL的HTTP头referer" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/" data-id="cmxx9pvjb0007hothd3h9bo9x" data-title="SQL的HTTP头referer" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -641,7 +709,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/08/SQL%E7%9A%84HTTP%E5%A4%B4uagent%E6%B3%A8%E5%85%A5/" data-id="cmxvydoff0008b4thhkowd6nl" data-title="SQL的HTTP头uagent注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/08/SQL%E7%9A%84HTTP%E5%A4%B4uagent%E6%B3%A8%E5%85%A5/" data-id="cmxx9pvjb0008hoth7zz475a0" data-title="SQL的HTTP头uagent注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
