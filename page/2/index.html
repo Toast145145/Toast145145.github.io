@@ -77,6 +77,51 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-SQL的HTTP头referer" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/" class="article-date">
+  <time class="dt-published" datetime="2026-12-09T01:14:17.000Z" itemprop="datePublished">2026-12-09</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/">SQL的HTTP头referer</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-SQL的HTTP头referer"><a href="#一-SQL的HTTP头referer" class="headerlink" title="一. SQL的HTTP头referer"></a>一. SQL的HTTP头referer</h1><p>1.和前面的uagent注入基本相同，只是在referer后面改代码</p>
+<p>因为前台对数据库进行值的增加的限制不多<img src=![image-20261209142126185](https://Toast145145.github.io/images/image-20261209142126185.png) alt="image-20261209142126185"  /></p>
+<p>#1这个地方其实是referer值</p>
+<p><img src="https://toast145145.github.io/images/image-20261209142255391.png" alt="image-20261209142255391"></p>
+<p>通过or语句和报错注入在select database（）这里进行注入</p>
+<p><img src="https://toast145145.github.io/images/image-20261209142816435.png" alt="image-20261209142816435"></p>
+<p>再将select database（）进行替换</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/" data-id="cmxysu4ue0008z8th1r873qha" data-title="SQL的HTTP头referer" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-SQL的HTTP头uagent注入" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/12/08/SQL%E7%9A%84HTTP%E5%A4%B4uagent%E6%B3%A8%E5%85%A5/" class="article-date">
@@ -116,7 +161,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/08/SQL%E7%9A%84HTTP%E5%A4%B4uagent%E6%B3%A8%E5%85%A5/" data-id="cmxxdpe7o0008voth20o9e7a7" data-title="SQL的HTTP头uagent注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/08/SQL%E7%9A%84HTTP%E5%A4%B4uagent%E6%B3%A8%E5%85%A5/" data-id="cmxysu4ue0007z8thf6wh4yxs" data-title="SQL的HTTP头uagent注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -162,7 +207,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/08/SQL%E7%9A%84POST-%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" data-id="cmxxdpe7p000cvothe9uv2yfm" data-title="SQL的POST 报错注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/08/SQL%E7%9A%84POST-%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" data-id="cmxysu4uf0009z8thckfd8pnx" data-title="SQL的POST 报错注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -231,7 +276,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/08/SQL%E7%9A%84POST-union%E6%B3%A8%E5%85%A5/" data-id="cmxxdpe7o0009voth3euod6wc" data-title="SQL的POST union注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/08/SQL%E7%9A%84POST-union%E6%B3%A8%E5%85%A5/" data-id="cmxysu4uf000bz8thbv9i7pki" data-title="SQL的POST union注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -278,7 +323,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/07/SQL%E7%9A%84DNSlog%E6%89%8B%E5%8A%A8%E6%B3%A8%E5%85%A5/" data-id="cmxxdpe7o0006voth6zzmgr2w" data-title="SQL的DNSlog手动注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/07/SQL%E7%9A%84DNSlog%E6%89%8B%E5%8A%A8%E6%B3%A8%E5%85%A5/" data-id="cmxysu4ue0006z8thcps8ci2z" data-title="SQL的DNSlog手动注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -326,7 +371,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/07/SQL%E7%9A%84%E6%B3%A8%E5%85%A5%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmxxdpe7q000jvoth41k1ardx" data-title="SQL的注入文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/07/SQL%E7%9A%84%E6%B3%A8%E5%85%A5%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmxysu4uh000hz8th3dfl5nsj" data-title="SQL的注入文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -381,7 +426,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/06/SQL%E7%9A%84%E5%B8%83%E5%B0%94%E6%B3%A8%E5%85%A5/" data-id="cmxxdpe7p000evoth3uhq3skc" data-title="SQL的盲注" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/06/SQL%E7%9A%84%E5%B8%83%E5%B0%94%E6%B3%A8%E5%85%A5/" data-id="cmxysu4ug000fz8thb27q9w2n" data-title="SQL的盲注" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -457,7 +502,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" data-id="cmxxdpe7q000gvoth9r26czea" data-title="SQL的报错注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/05/SQL%E7%9A%84%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" data-id="cmxysu4ug000gz8thdtvw85ye" data-title="SQL的报错注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -519,7 +564,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" data-id="cmxxdpe7n0003voth2vlw8ce6" data-title="SQL less1 的注入讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/05/SQL-less1-%E7%9A%84%E6%B3%A8%E5%85%A5%E8%AE%B2%E8%A7%A3/" data-id="cmxysu4uc0002z8thg4q25i85" data-title="SQL less1 的注入讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -582,67 +627,12 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" data-id="cmxxdpe7r000nvothg7eqexgb" data-title="SQL的简单注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/04/SQL%E7%9A%84%E7%AE%80%E5%8D%95%E6%B3%A8%E5%85%A5/" data-id="cmxysu4ui000jz8thdn1p10lw" data-title="SQL的简单注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
   <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/SQL%E6%B3%A8%E5%85%A5/" rel="tag">SQL注入</a></li></ul>
 
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-SQL的数据库查询" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" class="article-date">
-  <time class="dt-published" datetime="2026-12-03T13:48:30.000Z" itemprop="datePublished">2026-12-03</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/">SQL的数据库查询</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h1 id="一-SQL的数据库查询"><a href="#一-SQL的数据库查询" class="headerlink" title="一.SQL的数据库查询"></a>一.SQL的数据库查询</h1><p>1.查找数据</p>
-<p>select * from user where id&#x3D;3;</p>
-<p>*时所有列数</p>
-<p>2.还可以写成</p>
-<p>select * from user where id in ( ‘3’)#记得要加in哦</p>
-<p>3.子查询：括号优先，所以</p>
-<p>select * from user where id &#x3D; (select id from user where username &#x3D; ‘yu)</p>
-<p>适用于寻找一行数据，通过间接条件来寻找这一行</p>
-<p>注意：使用&#x3D;时只能返回单个值，若想返回多个值时，使用in</p>
-<p>4.union的使用</p>
-<p>union指合并数据</p>
-<p>​	1.合并行</p>
-<p>​	select * from user union select email,id from emails;</p>
-<p>​	2.合并行</p>
-<p>​	select * from users where id&#x3D;6 union select * from emails where id&#x3D;6；</p>
-<p>注意：合并时要确保列数相同，如果不相同时要加列</p>
-<p>select * from users where id&#x3D;6 union select *,3 from emails where id&#x3D;6;</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/03/SQL%E7%9A%84%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2/" data-id="cmxxdpe7q000hvothaayj6fdz" data-title="SQL的数据库查询" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
     </footer>
   </div>
   
@@ -701,6 +691,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/">php的反序列化</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/">文件上传漏洞的题</a>
           </li>
         
@@ -714,10 +708,6 @@
         
           <li>
             <a href="/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/">SQL的二次注入</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/12/sql%E9%A2%98%E7%9B%AE/">sql题目</a>
           </li>
         
       </ul>

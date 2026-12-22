@@ -77,6 +77,100 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-php的反序列化" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/" class="article-date">
+  <time class="dt-published" datetime="2026-12-22T13:31:43.000Z" itemprop="datePublished">2026-12-22</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/">php的反序列化</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-php面向对象基本概念"><a href="#一-php面向对象基本概念" class="headerlink" title="一.php面向对象基本概念"></a>一.php面向对象基本概念</h1><p>面向过程：注重过程，将函数，步骤一步步列出来（类比番茄炒蛋的过程）</p>
+<p>面向对象：注重结果，通过事先准备好的对象（已将功能设置好）直接得到结果（类比为到饭店吃番茄炒蛋，是不会在乎过程的）</p>
+<p>类的定义：一件事独有的特点（类比为水果）</p>
+<p>对象的定义：是类中的变量</p>
+<p>类的内部构造：成员变量（属性）+成员函数（方法）</p>
+<p>​                         变量通过private和protected，使变量不对外，但是public是可以的</p>
+<p>这就要讲到php的属性的三种访问控制：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>外部</th>
+<th>子集（派生类）</th>
+<th>类内部</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>public</td>
+<td>可以</td>
+<td>可以</td>
+<td>可以</td>
+</tr>
+<tr>
+<td>protected</td>
+<td>不可以</td>
+<td>可以</td>
+<td>可以</td>
+</tr>
+<tr>
+<td>private</td>
+<td>不可以</td>
+<td>不可以</td>
+<td>可以</td>
+</tr>
+</tbody></table>
+<h1 id="二-类与对象"><a href="#二-类与对象" class="headerlink" title="二.类与对象"></a>二.类与对象</h1><?php
+highlight_file(__FILE__);
+class hero{
+ var $name;
+ var $sex;
+ function jineng($var1) {
+  echo $this->name;
+  echo $var1;
+  }
+}
+?>
+
+<p>这是类，要想使用他，要用实例化：new  hero()(通过new激活，可以用变量接住)</p>
+<p><img src="https://toast145145.github.io/images/image-20261222221452632.png" alt="image-20261222221452632"></p>
+<p>在反序列化中只将字符串改为对象所以不会触发类的成员方法，只有在$f –&gt;jineng时才可以调用</p>
+<h1 id="三-魔术方法"><a href="#三-魔术方法" class="headerlink" title="三.魔术方法"></a>三.魔术方法</h1><p>检验标准：<img src="https://toast145145.github.io/images/image-20261222221906014.png" alt="image-20261222221906014"></p>
+<p>#除去功能</p>
+<h2 id="1-construct"><a href="#1-construct" class="headerlink" title="1._construct()"></a>1._construct()</h2><p>触发时机：在类中构造函数时</p>
+<h2 id="2-destruct"><a href="#2-destruct" class="headerlink" title="2._destruct()"></a>2._destruct()</h2><p>触发时机:在析构函数时，就是先时构造的函数最终是要消除（为了整体不出错）</p>
+<h2 id="3-sleep"><a href="#3-sleep" class="headerlink" title="3._sleep()"></a>3._sleep()</h2><p>触发时机:在执行serialize()函数之前，先调用这个函数</p>
+<h2 id="4-wakeup"><a href="#4-wakeup" class="headerlink" title="4._wakeup()"></a>4._wakeup()</h2><p>触发时机:在执行unserialize()函数时，会先调用这个函数</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/" data-id="cmxysu4uk000mz8th8jktdhgc" data-title="php的反序列化" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-文件上传漏洞的题" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" class="article-date">
@@ -104,11 +198,14 @@
 <p>这种直接在网页出现的就是前端校验，所以第一步关闭JavaScript或上传png后缀的，再抓包分析后端的过滤情况<img src="https://toast145145.github.io/images/image-20261221221453434.png" alt="image-20261221221453434"></p>
 <p>先后试过了大小写，加空格（不行，应该是系统版本的问题），最终是phtml,然后得到了地址，在蚁剑上操作就行</p>
 <p><img src="https://toast145145.github.io/images/image-20261221223521037.png" alt="image-20261221223521037"></p>
+<h1 id="二-极客大挑战-2019-Upload"><a href="#二-极客大挑战-2019-Upload" class="headerlink" title="二.[极客大挑战 2019]Upload"></a>二.[极客大挑战 2019]Upload</h1><p>1.思路</p>
+<p>交php页面变成了No image,那就上传一个真正的图片，结果png也不行，考虑到是不是后端检验文件内部是不是图片的格式，就看一下gif,jpg，发现gif可以通过上传，所以就考虑在gif下面加上一句话木马（用命令行copy &#x2F;b one.gif + one.txt  new.gif）再通过抓包改为php,发现还有检验，就试大小写等，最终是phtml可以绕过。</p>
+<p>再通过蚁剑找flag</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" data-id="cmxxdpe7t000uvothhyq449d7" data-title="文件上传漏洞的题" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" data-id="cmxysu4un000vz8thee8ecnnp" data-title="文件上传漏洞的题" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -267,7 +364,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmxxdpe7t000svoth98be6hnq" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmxysu4um000uz8th3swdgnyl" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -349,7 +446,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmxxdpe7m0001vothgt6m0i9h" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmxysu4ub0001z8theuqf6xm0" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -401,7 +498,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmxxdpe7p000bvothg1u5egst" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmxysu4ug000dz8tha7s0dn3o" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -448,7 +545,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmxxdpe7t000rvothe56e59xr" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmxysu4um000rz8thgq0n3kde" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -501,7 +598,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmxxdpe7q000ivoth1y357ods" data-title="SQL的空格过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmxysu4ui000kz8th9gov66li" data-title="SQL的空格过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -546,7 +643,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmxxdpe7p000avoth41mzh6ax" data-title="SQL的and和or过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmxysu4uf000az8th4g8ffi05" data-title="SQL的and和or过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -603,7 +700,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" data-id="cmxxdpe7n0005voth1ckkc92p" data-title="SQL注入过滤注释符绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" data-id="cmxysu4ud0005z8thcu4h1641" data-title="SQL注入过滤注释符绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -656,52 +753,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84cookie%E6%B3%A8%E5%85%A5/" data-id="cmxxdpe7p000dvothhrvqa893" data-title="SQL的HTTPcookie注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-SQL的HTTP头referer" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/" class="article-date">
-  <time class="dt-published" datetime="2026-12-09T01:14:17.000Z" itemprop="datePublished">2026-12-09</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/">SQL的HTTP头referer</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h1 id="一-SQL的HTTP头referer"><a href="#一-SQL的HTTP头referer" class="headerlink" title="一. SQL的HTTP头referer"></a>一. SQL的HTTP头referer</h1><p>1.和前面的uagent注入基本相同，只是在referer后面改代码</p>
-<p>因为前台对数据库进行值的增加的限制不多<img src=![image-20261209142126185](https://Toast145145.github.io/images/image-20261209142126185.png) alt="image-20261209142126185"  /></p>
-<p>#1这个地方其实是referer值</p>
-<p><img src="https://toast145145.github.io/images/image-20261209142255391.png" alt="image-20261209142255391"></p>
-<p>通过or语句和报错注入在select database（）这里进行注入</p>
-<p><img src="https://toast145145.github.io/images/image-20261209142816435.png" alt="image-20261209142816435"></p>
-<p>再将select database（）进行替换</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/" data-id="cmxxdpe7o0007vothb3pqfxab" data-title="SQL的HTTP头referer" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84cookie%E6%B3%A8%E5%85%A5/" data-id="cmxysu4uf000cz8th14t2czir" data-title="SQL的HTTPcookie注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -763,6 +815,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/">php的反序列化</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/">文件上传漏洞的题</a>
           </li>
         
@@ -776,10 +832,6 @@
         
           <li>
             <a href="/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/">SQL的二次注入</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/12/sql%E9%A2%98%E7%9B%AE/">sql题目</a>
           </li>
         
       </ul>
