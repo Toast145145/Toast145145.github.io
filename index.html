@@ -77,6 +77,171 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-phar反序列化漏洞讲解" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/" class="article-date">
+  <time class="dt-published" datetime="2026-12-24T14:08:11.000Z" itemprop="datePublished">2026-12-24</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/">phar反序列化漏洞讲解</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-phar反序列化漏洞讲解"><a href="#一-phar反序列化漏洞讲解" class="headerlink" title="一.phar反序列化漏洞讲解"></a>一.phar反序列化漏洞讲解</h1><h2 id="1-原理"><a href="#1-原理" class="headerlink" title="1.原理"></a>1.原理</h2><p>phar是打包文件，是将所有可执行的文件打包在phar</p>
+<p>系统在使用phar的文件时，遇到序列化的就反序列化进行解析文件。（（关键的时反序列化，这时就可以触发一些魔术方法。</p>
+<p>phar文件不吃后缀，就是只要可以上传成功就可以以phar来操作</p>
+<h2 id="2-前提"><a href="#2-前提" class="headerlink" title="2.前提"></a>2.前提</h2><p>1.phar文件能上传到服务器</p>
+<p>2.代码中有相应的魔术方法（渗入点）</p>
+<p>3.代码中存在文件操作函数（就是调用文件的内容）</p>
+<p>4.文件操作函数参数可控（就是可以调用）</p>
+<h2 id="3-例题"><a href="#3-例题" class="headerlink" title="3.例题"></a>3.例题</h2><?php
+highlight_file(__FILE__);
+error_reporting(0);
+class TestObject {
+  public function __destruct() {
+    include('flag.php');
+    echo $flag;
+  }
+}
+$filename = $_POST['file'];
+if (isset($filename)){
+  echo md5_file($filename);
+}
+//upload.php
+?>
+
+<p>目标  echo $flag;</p>
+<p>（1）先在hackbar中将file赋值<img src="https://toast145145.github.io/images/image-20261224222403198.png" alt="image-20261224222403198"></p>
+<p>得到这一串，可以得知可以读取路径，函数可以被执行</p>
+<p>（2）由&#x2F;&#x2F;upload.php这是上传路径<img src="https://toast145145.github.io/images/image-20261224222700369.png" alt="image-20261224222700369"></p>
+<p>（3）上传phar文件</p>
+<p>要提前准备，只改一点代码<img src="https://toast145145.github.io/images/image-20261224222834290.png" alt="image-20261224222834290"></p>
+<p>先在页面上看是可以上传什么属性的文件（可能有限制，可能要改文件后缀），先上传图片看那个后缀可以，再改后缀就行</p>
+<p>（4）在hackbar中读取文件，即可</p>
+<p><img src="https://toast145145.github.io/images/image-20261224223306701.png" alt="image-20261224223306701"></p>
+<p>phar：&#x2F;&#x2F;后面的路径是在前面上传成功时会给的</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/" data-id="cmy1nxj6p000jrwthex767y8o" data-title="phar反序列化漏洞讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-php反序列化的引用绕过" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/" class="article-date">
+  <time class="dt-published" datetime="2026-12-24T12:24:47.000Z" itemprop="datePublished">2026-12-24</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/">php反序列化的引用绕过</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-php反序列化的引用绕过"><a href="#一-php反序列化的引用绕过" class="headerlink" title="一.php反序列化的引用绕过"></a>一.php反序列化的引用绕过</h1><h2 id="1-原理"><a href="#1-原理" class="headerlink" title="1.原理"></a>1.原理</h2><p>与其说是引用，不如说是一种快捷方式。比如说我要让$a的值等于$b的值，当$a&#x3D;1,我可以通过给b赋值1来解决。但是$a是一个随机的数呢，这时就使用$a&#x3D;$b即可，一劳永逸。</p>
+<h2 id="2-示例"><a href="#2-示例" class="headerlink" title="2.示例"></a>2.示例</h2><p>&#96;&lt;?php<br>highlight_file(<strong>FILE</strong>);<br>error_reporting(0);<br>include(“flag.php”);<br>class just4fun {<br>  var $enter;<br>  var $secret;<br>}</p>
+<p>if (isset($_GET[‘pass’])) {<br>  $pass &#x3D; $_GET[‘pass’];<br>  $pass&#x3D;str_replace(‘*’,’(这里有个反斜杠)*‘,$pass);<br>}</p>
+<p>$o &#x3D; unserialize($pass);</p>
+<p>if ($o) {<br>  $o-&gt;secret &#x3D; “*”;<br>  if ($o-&gt;secret &#x3D;&#x3D;&#x3D; $o-&gt;enter)<br>    echo “Congratulation! Here is my secret: “.$flag;<br>  else<br>    echo “Oh no… You can’t fool me”;<br>}<br>else echo “are you trolling?”;<br>?&gt;&#96;</p>
+<p>在这里面要两个值相等，已知secret&#x3D;*，但是在get传参中是将星号实例化，所以不可以直接赋值</p>
+<p><img src="https://toast145145.github.io/images/image-20261224204107128.png" alt="image-20261224204107128"></p>
+<p>其中<img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-09-153000.png" alt="屏幕截图-2026-12-09-153000">R是引用（<strong>Reference</strong>）2是引用第二个已经出现的值</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/" data-id="cmy1nxj6q000orwthhoqj0g6e" data-title="php反序列化的引用绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-php反序列化的weakup魔术方法绕过" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84weakup%E9%AD%94%E6%9C%AF%E6%96%B9%E6%B3%95%E7%BB%95%E8%BF%87/" class="article-date">
+  <time class="dt-published" datetime="2026-12-24T11:32:04.000Z" itemprop="datePublished">2026-12-24</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84weakup%E9%AD%94%E6%9C%AF%E6%96%B9%E6%B3%95%E7%BB%95%E8%BF%87/">php反序列化的weakup魔术方法绕过</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-php反序列化的weakup魔术方法绕过"><a href="#一-php反序列化的weakup魔术方法绕过" class="headerlink" title="一. php反序列化的weakup魔术方法绕过"></a>一. php反序列化的weakup魔术方法绕过</h1><h2 id="1-原理"><a href="#1-原理" class="headerlink" title="1.原理"></a>1.原理</h2><p>首先，weakup是在unserilize（）前面调用的，其次，在php有些版本中，如果是序列化的对象属性个数大于实际对象个数时，系统就不会执行weakup()</p>
+<h2 id="2-例题"><a href="#2-例题" class="headerlink" title="2.例题"></a>2.例题</h2><p>&#96;&lt;?php<br>error_reporting(0);<br>class secret{<br>  var $file&#x3D;’index.php’;</p>
+<p>  public function __construct($file){<br>    $this-&gt;file&#x3D;$file;<br>  }</p>
+<p>  function __destruct(){<br>    include_once($this-&gt;file);<br>    echo $flag;<br>  }</p>
+<p>  function __wakeup(){<br>    $this-&gt;file&#x3D;’index.php’;<br>  }<br>}<br>$cmd&#x3D;$_GET[‘cmd’];<br>if (!isset($cmd)){<br>  highlight_file(<strong>FILE</strong>);<br>}<br>else{<br>  if (preg_match(‘&#x2F;[oc]:\d+:&#x2F;i’,$cmd)){<br>    echo “Are you daydreaming?”;<br>  }<br>  else{<br>    unserialize($cmd);<br>  }<br>}<br>&#x2F;&#x2F;sercet in flag.php<br>?&gt;&#96;</p>
+<p>（还有正则表达式，就是不允许o:后面带数字，可以在数字前面加上+，但为防止出现错误，再urlencode一下）</p>
+<p>#目标是执行echo拿到flag，但是在使用_destruct()之前会使用_weakup</p>
+<p>,而_weakup中将file赋值给了index.php (这里面没有flag变量)使echo没用了。所以目前要解决的是将weakup的作用给删掉。所以将序列化终端对象属性改大一点就行了。</p>
+<h4 id="———————————————代码解释————————————"><a href="#———————————————代码解释————————————" class="headerlink" title="———————————————代码解释————————————"></a>———————————————代码解释————————————</h4><p><img src="https://toast145145.github.io/images/image-20261224193302622.png" alt="image-20261224193302622"></p>
+<p>对_destruct()进行解释：当触发该魔术方法，将secret类中的file加在触发魔术方法的对象上，如果里面有flag的变量就输出，没有就显示null或报错</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84weakup%E9%AD%94%E6%9C%AF%E6%96%B9%E6%B3%95%E7%BB%95%E8%BF%87/" data-id="cmy1nxj6p000lrwthdsc45fy4" data-title="php反序列化的weakup魔术方法绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-php反序列化的字符串逃逸" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/12/23/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%80%83%E9%80%B8/" class="article-date">
@@ -125,7 +290,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/23/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%80%83%E9%80%B8/" data-id="cmy1g64hq000le8th839e5s4r" data-title="php反序列化的字符串逃逸" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/23/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%80%83%E9%80%B8/" data-id="cmy1nxj6p000mrwthaca480pb" data-title="php反序列化的字符串逃逸" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -238,7 +403,7 @@ class hero{
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/" data-id="cmy1g64hr000ne8th98pi5yrf" data-title="php的反序列化" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/" data-id="cmy1nxj6r000rrwth9z846wd3" data-title="php的反序列化" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -285,7 +450,7 @@ class hero{
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" data-id="cmy1g64hs000we8thbds5etyb" data-title="文件上传漏洞的题" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" data-id="cmy1nxj6s000yrwth3s1fdh8t" data-title="文件上传漏洞的题" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -444,7 +609,7 @@ class hero{
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmy1g64hs000ve8thcw1v1bfk" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmy1nxj6t000zrwth80re5fdz" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -526,7 +691,7 @@ class hero{
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmy1g64hm0001e8th4yoa9at5" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmy1nxj6l0001rwthcf9j1pe6" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -578,7 +743,7 @@ class hero{
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmy1g64ho000de8th64foc258" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmy1nxj6n000brwth8756996z" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -625,162 +790,7 @@ class hero{
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmy1g64hs000ue8thfz11bayr" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-SQL的空格过滤绕过" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" class="article-date">
-  <time class="dt-published" datetime="2026-12-10T12:56:09.000Z" itemprop="datePublished">2026-12-10</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/">SQL的空格过滤绕过</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h1 id="一-SQL的空格过滤绕过"><a href="#一-SQL的空格过滤绕过" class="headerlink" title="一.SQL的空格过滤绕过"></a>一.SQL的空格过滤绕过</h1><h2 id="1-源代码"><a href="#1-源代码" class="headerlink" title="1.源代码"></a>1.源代码</h2><p><img src="https://toast145145.github.io/images/image-20261210205740672.png" alt="image-20261210205740672"></p>
-<p>还有空格也被过滤了</p>
-<h2 id="2-方法"><a href="#2-方法" class="headerlink" title="2.方法"></a>2.方法</h2><p>1）+</p>
-<p>2）<img src="https://toast145145.github.io/images/image-20261210223104938.png" alt="image-20261210223104938"></p>
-<p>3）&#x2F;* *&#x2F;（多行注释）</p>
-<p>4）||（or语句将其过滤）</p>
-<p>5）报错注入（实在要空格时，使用||）</p>
-<p>?id&#x3D;1’||extractxml(1,concat(‘~’,database()))||’1’&#x3D;’1</p>
-<p><img src="https://toast145145.github.io/images/image-20261210221714571.png" alt="image-20261210221714571"></p>
-<p>#写的时候注意有没有漏写’</p>
-<p>?id&#x3D;1’||extractvalue(1,concat(‘~’,(select(group_concat(table_name))from(infoorrmation_schema.tables)where(table_schema&#x3D;database()) )))||’1’&#x3D;’1                              （是不能写空格的，是用括号来代替）</p>
-<p><img src="https://toast145145.github.io/images/image-20261210222558409.png" alt="image-20261210222558409"></p>
-<h2 id="————————————–实践————————————"><a href="#————————————–实践————————————" class="headerlink" title="————————————–实践————————————"></a>————————————–实践————————————</h2><p><img src="https://toast145145.github.io/images/image-20261210214729572.png" alt="image-20261210214729572"></p>
-<p><img src="https://toast145145.github.io/images/image-20261210214803994.png" alt="image-20261210214803994"></p>
-<p>这两张图表明即使已经判断 ’ 闭合符是对的了，有可能闭合符不是‘，而是’）（不过知不知道无所谓，都可以注入）</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmy1g64hp000ie8thapsh9twy" data-title="SQL的空格过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-SQL的and和or过滤绕过" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" class="article-date">
-  <time class="dt-published" datetime="2026-12-10T01:17:00.000Z" itemprop="datePublished">2026-12-10</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/">SQL的and和or过滤绕过</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h1 id="一-SQL的and和or过滤绕过"><a href="#一-SQL的and和or过滤绕过" class="headerlink" title="一.SQL的and和or过滤绕过"></a>一.SQL的and和or过滤绕过</h1><h2 id="1-源代码"><a href="#1-源代码" class="headerlink" title="1.源代码"></a>1.源代码</h2><p><img src="https://toast145145.github.io/images/image-20261210092244003.png" alt="image-20261210092244003"></p>
-<p>其中的i是忽略大小写，源代码的意思是如果识别到or和and的无论大小写将其删除</p>
-<h1 id="2-绕过"><a href="#2-绕过" class="headerlink" title="2.绕过"></a>2.绕过</h1><p>1.aNd           Or     大小写绕过（本题有i不行）</p>
-<p>2.anandd    oorr   再写一遍</p>
-<p>3.&amp;&amp; (and)          ||（or）</p>
-<p>4.%26%26 (and)         %7C%7C(or)</p>
-<p>​           </p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmy1g64ho000ce8thgzvkci20" data-title="SQL的and和or过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-SQL注入过滤注释符绕过" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" class="article-date">
-  <time class="dt-published" datetime="2026-12-09T08:59:35.000Z" itemprop="datePublished">2026-12-09</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/">SQL注入过滤注释符绕过</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h1 id="一-SQL注入过滤注释符绕过"><a href="#一-SQL注入过滤注释符绕过" class="headerlink" title="一.SQL注入过滤注释符绕过"></a>一.SQL注入过滤注释符绕过</h1><p>当然是除掉数字型的</p>
-<h1 id="1-原理"><a href="#1-原理" class="headerlink" title="1.原理"></a>1.原理</h1><p>因为防火墙，waf的防护，</p>
-<p><img src="https://toast145145.github.io/images/image-20261209171724323.png" alt="image-20261209171724323"></p>
-<p>最后两行是指：当遇到了#，–(&#x2F;是作为分隔符)时，删掉（用replace来代替）使#–的效果失效</p>
-<h1 id="2-方法"><a href="#2-方法" class="headerlink" title="2.方法"></a>2.方法</h1><h3 id="1"><a href="#1" class="headerlink" title="1."></a>1.</h3><p>?id&#x3D;1’’         可以</p>
-<p>  ?id&#x3D;1’ group by 4’         不可以#4后面是空字符串，但两者没有任何运算，所以语法错误</p>
-<p>  ?id&#x3D;-1’union select 1,2,3’         可以</p>
-<h3 id="2"><a href="#2" class="headerlink" title="2."></a>2.</h3><p>?id&#x3D;1’ and ‘1’&#x3D;’1                 可以</p>
-<p> ?id&#x3D;1’ ,1 and ‘1’&#x3D;’1                不可以#where后面只能是布尔值，不可以有逗号</p>
-<p> ?id&#x3D;1’ group by 4 and ‘1’&#x3D;’1      #不可以#被and给覆盖了，且还有后面的limit0,1</p>
-<p> ?id&#x3D;1’ group by 4,1 and ‘1’&#x3D;’1  可以</p>
-<p> ?id&#x3D;-1’ union select 1,2,3,1 and ‘1’&#x3D;’1      不可以#,1系统看成了有四列，就报错</p>
-<p> ?id&#x3D;-1’ union select 1,2,3 and ‘1’&#x3D;’1             可以</p>
-<p>最好使用and语句，不会像or一样在where中将条件给覆盖了</p>
-<p>但是在union select中是要求列数相同的，如果还是，1 and’1’&#x3D;’1的话会使列数加一而报错</p>
-<p>&lt;img src&#x3D;”http<img src="https://toast145145.github.io/images/image-20261209214059089.png" alt="image-20261209214059089"> alt&#x3D;”image-20261209214059089” style&#x3D;”zoom:50%;” &#x2F;&gt;</p>
-<p>&lt;img src&#x3D;”http<img src="https://toast145145.github.io/images/image-20261209214126363.png" alt="image-20261209214126363"> alt&#x3D;”image-20261209214126363” style&#x3D;”zoom:50%;” &#x2F;&gt;</p>
-<p>这样看来第三行是布尔值，#所以用and时加真条件，用or时加假条件</p>
-<p>就可以在2这个地方进行注入</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" data-id="cmy1g64hn0004e8th6pmy9188" data-title="SQL注入过滤注释符绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmy1nxj6s000vrwth2x981odo" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -842,23 +852,23 @@ class hero{
       <ul>
         
           <li>
+            <a href="/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/">phar反序列化漏洞讲解</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/">php反序列化的引用绕过</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84weakup%E9%AD%94%E6%9C%AF%E6%96%B9%E6%B3%95%E7%BB%95%E8%BF%87/">php反序列化的weakup魔术方法绕过</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/23/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%80%83%E9%80%B8/">php反序列化的字符串逃逸</a>
           </li>
         
           <li>
             <a href="/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/">php的反序列化</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/">文件上传漏洞的题</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/">文件上传</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/">BUUCTF中的web</a>
           </li>
         
       </ul>

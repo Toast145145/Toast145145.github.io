@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>phar反序列化漏洞讲解 | Toast 的博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="一.phar反序列化漏洞讲解1.原理phar是打包文件，是将所有可执行的文件打包在phar 系统在使用phar的文件时，遇到序列化的就反序列化进行解析文件。（（关键的时反序列化，这时就可以触发一些魔术方法。 phar文件不吃后缀，就是只要可以上传成功就可以以phar来操作 2.前提1.phar文件能上传到服务器 2.代码中有相应的魔术方法（渗入点） 3.代码中存在文件操作函数（就是调用文件的内容）">
+<meta property="og:type" content="article">
+<meta property="og:title" content="phar反序列化漏洞讲解">
+<meta property="og:url" content="https://toast145145.github.io/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/index.html">
+<meta property="og:site_name" content="Toast 的博客">
+<meta property="og:description" content="一.phar反序列化漏洞讲解1.原理phar是打包文件，是将所有可执行的文件打包在phar 系统在使用phar的文件时，遇到序列化的就反序列化进行解析文件。（（关键的时反序列化，这时就可以触发一些魔术方法。 phar文件不吃后缀，就是只要可以上传成功就可以以phar来操作 2.前提1.phar文件能上传到服务器 2.代码中有相应的魔术方法（渗入点） 3.代码中存在文件操作函数（就是调用文件的内容）">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261224222403198.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261224222700369.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261224222834290.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261224223306701.png">
+<meta property="article:published_time" content="2026-12-24T14:08:11.000Z">
+<meta property="article:modified_time" content="2026-12-24T14:34:26.617Z">
+<meta property="article:author" content="Toast145145">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://toast145145.github.io/images/image-20261224222403198.png">
+  
+    <link rel="alternate" href="/atom.xml" title="Toast 的博客" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Toast 的博客</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">记录学习与折腾</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://Toast145145.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-phar反序列化漏洞讲解" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/" class="article-date">
+  <time class="dt-published" datetime="2026-12-24T14:08:11.000Z" itemprop="datePublished">2026-12-24</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      phar反序列化漏洞讲解
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-phar反序列化漏洞讲解"><a href="#一-phar反序列化漏洞讲解" class="headerlink" title="一.phar反序列化漏洞讲解"></a>一.phar反序列化漏洞讲解</h1><h2 id="1-原理"><a href="#1-原理" class="headerlink" title="1.原理"></a>1.原理</h2><p>phar是打包文件，是将所有可执行的文件打包在phar</p>
+<p>系统在使用phar的文件时，遇到序列化的就反序列化进行解析文件。（（关键的时反序列化，这时就可以触发一些魔术方法。</p>
+<p>phar文件不吃后缀，就是只要可以上传成功就可以以phar来操作</p>
+<h2 id="2-前提"><a href="#2-前提" class="headerlink" title="2.前提"></a>2.前提</h2><p>1.phar文件能上传到服务器</p>
+<p>2.代码中有相应的魔术方法（渗入点）</p>
+<p>3.代码中存在文件操作函数（就是调用文件的内容）</p>
+<p>4.文件操作函数参数可控（就是可以调用）</p>
+<h2 id="3-例题"><a href="#3-例题" class="headerlink" title="3.例题"></a>3.例题</h2><?php
+highlight_file(__FILE__);
+error_reporting(0);
+class TestObject {
+  public function __destruct() {
+    include('flag.php');
+    echo $flag;
+  }
+}
+$filename = $_POST['file'];
+if (isset($filename)){
+  echo md5_file($filename);
+}
+//upload.php
+?>
+
+<p>目标  echo $flag;</p>
+<p>（1）先在hackbar中将file赋值<img src="https://toast145145.github.io/images/image-20261224222403198.png" alt="image-20261224222403198"></p>
+<p>得到这一串，可以得知可以读取路径，函数可以被执行</p>
+<p>（2）由&#x2F;&#x2F;upload.php这是上传路径<img src="https://toast145145.github.io/images/image-20261224222700369.png" alt="image-20261224222700369"></p>
+<p>（3）上传phar文件</p>
+<p>要提前准备，只改一点代码<img src="https://toast145145.github.io/images/image-20261224222834290.png" alt="image-20261224222834290"></p>
+<p>先在页面上看是可以上传什么属性的文件（可能有限制，可能要改文件后缀），先上传图片看那个后缀可以，再改后缀就行</p>
+<p>（4）在hackbar中读取文件，即可</p>
+<p><img src="https://toast145145.github.io/images/image-20261224223306701.png" alt="image-20261224223306701"></p>
+<p>phar：&#x2F;&#x2F;后面的路径是在前面上传成功时会给的</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/" data-id="cmy1nxj6p000jrwthex767y8o" data-title="phar反序列化漏洞讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">php反序列化的引用绕过</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/SQL%E6%B3%A8%E5%85%A5/" rel="tag">SQL注入</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签云</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/SQL%E6%B3%A8%E5%85%A5/" style="font-size: 10px;">SQL注入</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">十二月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/">phar反序列化漏洞讲解</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/">php反序列化的引用绕过</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84weakup%E9%AD%94%E6%9C%AF%E6%96%B9%E6%B3%95%E7%BB%95%E8%BF%87/">php反序列化的weakup魔术方法绕过</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/23/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%80%83%E9%80%B8/">php反序列化的字符串逃逸</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/">php的反序列化</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 Toast145145<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
