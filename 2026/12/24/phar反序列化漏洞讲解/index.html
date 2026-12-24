@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://toast145145.github.io/images/image-20261224222834290.png">
 <meta property="og:image" content="https://toast145145.github.io/images/image-20261224223306701.png">
 <meta property="article:published_time" content="2026-12-24T14:08:11.000Z">
-<meta property="article:modified_time" content="2026-12-24T14:34:26.617Z">
+<meta property="article:modified_time" content="2026-12-24T14:38:36.012Z">
 <meta property="article:author" content="Toast145145">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://toast145145.github.io/images/image-20261224222403198.png">
@@ -111,21 +111,7 @@
 <p>2.代码中有相应的魔术方法（渗入点）</p>
 <p>3.代码中存在文件操作函数（就是调用文件的内容）</p>
 <p>4.文件操作函数参数可控（就是可以调用）</p>
-<h2 id="3-例题"><a href="#3-例题" class="headerlink" title="3.例题"></a>3.例题</h2><?php
-highlight_file(__FILE__);
-error_reporting(0);
-class TestObject {
-  public function __destruct() {
-    include('flag.php');
-    echo $flag;
-  }
-}
-$filename = $_POST['file'];
-if (isset($filename)){
-  echo md5_file($filename);
-}
-//upload.php
-?>
+<h2 id="3-例题"><a href="#3-例题" class="headerlink" title="3.例题"></a>3.例题</h2><figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br><span class="line"><span class="title function_ invoke__">error_reporting</span>(<span class="number">0</span>);</span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">TestObject</span> </span>&#123;</span><br><span class="line">  <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__destruct</span>(<span class="params"></span>) </span>&#123;</span><br><span class="line">    <span class="keyword">include</span>(<span class="string">&#x27;flag.php&#x27;</span>);</span><br><span class="line">    <span class="keyword">echo</span> <span class="variable">$flag</span>;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="variable">$filename</span> = <span class="variable">$_POST</span>[<span class="string">&#x27;file&#x27;</span>];</span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">isset</span>(<span class="variable">$filename</span>))&#123;</span><br><span class="line">  <span class="keyword">echo</span> <span class="title function_ invoke__">md5_file</span>(<span class="variable">$filename</span>);</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">//upload.php</span></span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
 
 <p>目标  echo $flag;</p>
 <p>（1）先在hackbar中将file赋值<img src="https://toast145145.github.io/images/image-20261224222403198.png" alt="image-20261224222403198"></p>
@@ -141,7 +127,7 @@ if (isset($filename)){
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/" data-id="cmy1nxj6p000jrwthex767y8o" data-title="phar反序列化漏洞讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/" data-id="cmy1o3e6x000o9sth89zb5igx" data-title="phar反序列化漏洞讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       

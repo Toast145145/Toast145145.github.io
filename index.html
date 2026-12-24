@@ -106,21 +106,7 @@
 <p>2.代码中有相应的魔术方法（渗入点）</p>
 <p>3.代码中存在文件操作函数（就是调用文件的内容）</p>
 <p>4.文件操作函数参数可控（就是可以调用）</p>
-<h2 id="3-例题"><a href="#3-例题" class="headerlink" title="3.例题"></a>3.例题</h2><?php
-highlight_file(__FILE__);
-error_reporting(0);
-class TestObject {
-  public function __destruct() {
-    include('flag.php');
-    echo $flag;
-  }
-}
-$filename = $_POST['file'];
-if (isset($filename)){
-  echo md5_file($filename);
-}
-//upload.php
-?>
+<h2 id="3-例题"><a href="#3-例题" class="headerlink" title="3.例题"></a>3.例题</h2><figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br><span class="line"><span class="title function_ invoke__">error_reporting</span>(<span class="number">0</span>);</span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">TestObject</span> </span>&#123;</span><br><span class="line">  <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__destruct</span>(<span class="params"></span>) </span>&#123;</span><br><span class="line">    <span class="keyword">include</span>(<span class="string">&#x27;flag.php&#x27;</span>);</span><br><span class="line">    <span class="keyword">echo</span> <span class="variable">$flag</span>;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="variable">$filename</span> = <span class="variable">$_POST</span>[<span class="string">&#x27;file&#x27;</span>];</span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">isset</span>(<span class="variable">$filename</span>))&#123;</span><br><span class="line">  <span class="keyword">echo</span> <span class="title function_ invoke__">md5_file</span>(<span class="variable">$filename</span>);</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">//upload.php</span></span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
 
 <p>目标  echo $flag;</p>
 <p>（1）先在hackbar中将file赋值<img src="https://toast145145.github.io/images/image-20261224222403198.png" alt="image-20261224222403198"></p>
@@ -136,7 +122,7 @@ if (isset($filename)){
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/" data-id="cmy1nxj6p000jrwthex767y8o" data-title="phar反序列化漏洞讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/" data-id="cmy1o3e6x000o9sth89zb5igx" data-title="phar反序列化漏洞讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -171,10 +157,8 @@ if (isset($filename)){
     <div class="e-content article-entry" itemprop="articleBody">
       
         <h1 id="一-php反序列化的引用绕过"><a href="#一-php反序列化的引用绕过" class="headerlink" title="一.php反序列化的引用绕过"></a>一.php反序列化的引用绕过</h1><h2 id="1-原理"><a href="#1-原理" class="headerlink" title="1.原理"></a>1.原理</h2><p>与其说是引用，不如说是一种快捷方式。比如说我要让$a的值等于$b的值，当$a&#x3D;1,我可以通过给b赋值1来解决。但是$a是一个随机的数呢，这时就使用$a&#x3D;$b即可，一劳永逸。</p>
-<h2 id="2-示例"><a href="#2-示例" class="headerlink" title="2.示例"></a>2.示例</h2><p>&#96;&lt;?php<br>highlight_file(<strong>FILE</strong>);<br>error_reporting(0);<br>include(“flag.php”);<br>class just4fun {<br>  var $enter;<br>  var $secret;<br>}</p>
-<p>if (isset($_GET[‘pass’])) {<br>  $pass &#x3D; $_GET[‘pass’];<br>  $pass&#x3D;str_replace(‘*’,’(这里有个反斜杠)*‘,$pass);<br>}</p>
-<p>$o &#x3D; unserialize($pass);</p>
-<p>if ($o) {<br>  $o-&gt;secret &#x3D; “*”;<br>  if ($o-&gt;secret &#x3D;&#x3D;&#x3D; $o-&gt;enter)<br>    echo “Congratulation! Here is my secret: “.$flag;<br>  else<br>    echo “Oh no… You can’t fool me”;<br>}<br>else echo “are you trolling?”;<br>?&gt;&#96;</p>
+<h2 id="2-示例"><a href="#2-示例" class="headerlink" title="2.示例"></a>2.示例</h2><figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br><span class="line"><span class="title function_ invoke__">error_reporting</span>(<span class="number">0</span>);</span><br><span class="line"><span class="keyword">include</span>(<span class="string">&quot;flag.php&quot;</span>);</span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">just4fun</span> </span>&#123;</span><br><span class="line">  <span class="keyword">var</span> <span class="variable">$enter</span>;</span><br><span class="line">  <span class="keyword">var</span> <span class="variable">$secret</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">isset</span>(<span class="variable">$_GET</span>[<span class="string">&#x27;pass&#x27;</span>])) &#123;</span><br><span class="line">  <span class="variable">$pass</span> = <span class="variable">$_GET</span>[<span class="string">&#x27;pass&#x27;</span>];</span><br><span class="line">  <span class="variable">$pass</span>=<span class="title function_ invoke__">str_replace</span>(<span class="string">&#x27;*&#x27;</span>,<span class="string">&#x27;(这里有个反斜杠)\*&#x27;</span>,<span class="variable">$pass</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable">$o</span> = <span class="title function_ invoke__">unserialize</span>(<span class="variable">$pass</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$o</span>) &#123;</span><br><span class="line">  <span class="variable">$o</span>-&gt;secret = <span class="string">&quot;*&quot;</span>;</span><br><span class="line">  <span class="keyword">if</span> (<span class="variable">$o</span>-&gt;secret === <span class="variable">$o</span>-&gt;enter)</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;Congratulation! Here is my secret: &quot;</span>.<span class="variable">$flag</span>;</span><br><span class="line">  <span class="keyword">else</span></span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;Oh no... You can&#x27;t fool me&quot;</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">else</span> <span class="keyword">echo</span> <span class="string">&quot;are you trolling?&quot;</span>;</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+
 <p>在这里面要两个值相等，已知secret&#x3D;*，但是在get传参中是将星号实例化，所以不可以直接赋值</p>
 <p><img src="https://toast145145.github.io/images/image-20261224204107128.png" alt="image-20261224204107128"></p>
 <p>其中<img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-09-153000.png" alt="屏幕截图-2026-12-09-153000">R是引用（<strong>Reference</strong>）2是引用第二个已经出现的值</p>
@@ -182,7 +166,7 @@ if (isset($filename)){
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/" data-id="cmy1nxj6q000orwthhoqj0g6e" data-title="php反序列化的引用绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/" data-id="cmy1o3e6x000q9sth0otf3zqe" data-title="php反序列化的引用绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -217,10 +201,8 @@ if (isset($filename)){
     <div class="e-content article-entry" itemprop="articleBody">
       
         <h1 id="一-php反序列化的weakup魔术方法绕过"><a href="#一-php反序列化的weakup魔术方法绕过" class="headerlink" title="一. php反序列化的weakup魔术方法绕过"></a>一. php反序列化的weakup魔术方法绕过</h1><h2 id="1-原理"><a href="#1-原理" class="headerlink" title="1.原理"></a>1.原理</h2><p>首先，weakup是在unserilize（）前面调用的，其次，在php有些版本中，如果是序列化的对象属性个数大于实际对象个数时，系统就不会执行weakup()</p>
-<h2 id="2-例题"><a href="#2-例题" class="headerlink" title="2.例题"></a>2.例题</h2><p>&#96;&lt;?php<br>error_reporting(0);<br>class secret{<br>  var $file&#x3D;’index.php’;</p>
-<p>  public function __construct($file){<br>    $this-&gt;file&#x3D;$file;<br>  }</p>
-<p>  function __destruct(){<br>    include_once($this-&gt;file);<br>    echo $flag;<br>  }</p>
-<p>  function __wakeup(){<br>    $this-&gt;file&#x3D;’index.php’;<br>  }<br>}<br>$cmd&#x3D;$_GET[‘cmd’];<br>if (!isset($cmd)){<br>  highlight_file(<strong>FILE</strong>);<br>}<br>else{<br>  if (preg_match(‘&#x2F;[oc]:\d+:&#x2F;i’,$cmd)){<br>    echo “Are you daydreaming?”;<br>  }<br>  else{<br>    unserialize($cmd);<br>  }<br>}<br>&#x2F;&#x2F;sercet in flag.php<br>?&gt;&#96;</p>
+<h2 id="2-例题"><a href="#2-例题" class="headerlink" title="2.例题"></a>2.例题</h2><figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="title function_ invoke__">error_reporting</span>(<span class="number">0</span>);</span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">secret</span></span>&#123;</span><br><span class="line">  <span class="keyword">var</span> <span class="variable">$file</span>=<span class="string">&#x27;index.php&#x27;</span>;</span><br><span class="line"></span><br><span class="line">  <span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">__construct</span>(<span class="params"><span class="variable">$file</span></span>)</span>&#123;</span><br><span class="line">    <span class="variable language_">$this</span>-&gt;file=<span class="variable">$file</span>;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="function"><span class="keyword">function</span> <span class="title">__destruct</span>(<span class="params"></span>)</span>&#123;</span><br><span class="line">    <span class="keyword">include_once</span>(<span class="variable language_">$this</span>-&gt;file);</span><br><span class="line">    <span class="keyword">echo</span> <span class="variable">$flag</span>;</span><br><span class="line">  &#125;</span><br><span class="line"></span><br><span class="line">  <span class="function"><span class="keyword">function</span> <span class="title">__wakeup</span>(<span class="params"></span>)</span>&#123;</span><br><span class="line">    <span class="variable language_">$this</span>-&gt;file=<span class="string">&#x27;index.php&#x27;</span>;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="variable">$cmd</span>=<span class="variable">$_GET</span>[<span class="string">&#x27;cmd&#x27;</span>];</span><br><span class="line"><span class="keyword">if</span> (!<span class="keyword">isset</span>(<span class="variable">$cmd</span>))&#123;</span><br><span class="line">  <span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">else</span>&#123;</span><br><span class="line">  <span class="keyword">if</span> (<span class="title function_ invoke__">preg_match</span>(<span class="string">&#x27;/[oc]:\d+:/i&#x27;</span>,<span class="variable">$cmd</span>))&#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;Are you daydreaming?&quot;</span>;</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">else</span>&#123;</span><br><span class="line">    <span class="title function_ invoke__">unserialize</span>(<span class="variable">$cmd</span>);</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">//sercet in flag.php</span></span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+
 <p>（还有正则表达式，就是不允许o:后面带数字，可以在数字前面加上+，但为防止出现错误，再urlencode一下）</p>
 <p>#目标是执行echo拿到flag，但是在使用_destruct()之前会使用_weakup</p>
 <p>,而_weakup中将file赋值给了index.php (这里面没有flag变量)使echo没用了。所以目前要解决的是将weakup的作用给删掉。所以将序列化终端对象属性改大一点就行了。</p>
@@ -230,7 +212,7 @@ if (isset($filename)){
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84weakup%E9%AD%94%E6%9C%AF%E6%96%B9%E6%B3%95%E7%BB%95%E8%BF%87/" data-id="cmy1nxj6p000lrwthdsc45fy4" data-title="php反序列化的weakup魔术方法绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84weakup%E9%AD%94%E6%9C%AF%E6%96%B9%E6%B3%95%E7%BB%95%E8%BF%87/" data-id="cmy1o3e6w000m9sthhldbecer" data-title="php反序列化的weakup魔术方法绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -267,8 +249,8 @@ if (isset($filename)){
         <h1 id="一-字符串逃逸——减少"><a href="#一-字符串逃逸——减少" class="headerlink" title="一.字符串逃逸——减少"></a>一.字符串逃逸——减少</h1><h2 id="1-原理"><a href="#1-原理" class="headerlink" title="1.原理"></a>1.原理</h2><p>（1）序列化中O:4:”User”:1:{s:4:”name”;s:2:”ab”;}中系统对name,ab的读取不是通过双引号内部，而是通过前面的4，2（就是这个名，值所要的字符长度）</p>
 <p>（2）通过str_replace(“a”, “”, $str);实现指定的字符的删去，实现减少。</p>
 <h2 id="2-用法"><a href="#2-用法" class="headerlink" title="2.用法"></a>2.用法</h2><p><u>对于要几个指定字符是看要多少个字符才到第二个元素属性（通过减少到第二个元素属性通过改写第二个的元素属性将前面吞掉的序列化字符再写上再加上自己想要的东西）</u></p>
-<h2 id="3-实战"><a href="#3-实战" class="headerlink" title="3.实战"></a>3.实战</h2><p><code>&lt;?php</code><br><code>highlight_file(__FILE__);</code><br><code>error_reporting(0);</code><br><code>function filter($name)&#123;</code><br>  <code>$safe=array(&quot;flag&quot;,&quot;php&quot;);</code><br>  <code>$name=str_replace($safe,&quot;hk&quot;,$name);</code><br>  <code>return $name;</code><br><code>&#125;</code><br><code>class test&#123;</code><br>  <code>var $user;</code><br>  <code>var $pass;</code><br>  <code>var $vip = false ;</code><br>  <code>function __construct($user,$pass)&#123;     $this-&gt;user=$user;   $this-&gt;pass=$pass;   &#125; &#125; $param=$_GET[&#39;user&#39;];</code><br><code>$pass=$_GET[&#39;pass&#39;];</code><br><code>$param=serialize(new test($param,$pass));</code><br><code>$profile=unserialize(filter($param));</code></p>
-<p><code>if ($profile-&gt;vip)&#123;</code><br>  <code>echo file_get_contents(&quot;flag.php&quot;);</code><br><code>&#125;</code></p>
+<h2 id="3-实战"><a href="#3-实战" class="headerlink" title="3.实战"></a>3.实战</h2><figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br><span class="line"><span class="title function_ invoke__">error_reporting</span>(<span class="number">0</span>);</span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">filter</span>(<span class="params"><span class="variable">$name</span></span>)</span>&#123;</span><br><span class="line">  <span class="variable">$safe</span>=<span class="keyword">array</span>(<span class="string">&quot;flag&quot;</span>,<span class="string">&quot;php&quot;</span>);</span><br><span class="line">  <span class="variable">$name</span>=<span class="title function_ invoke__">str_replace</span>(<span class="variable">$safe</span>,<span class="string">&quot;hk&quot;</span>,<span class="variable">$name</span>);</span><br><span class="line">  <span class="keyword">return</span> <span class="variable">$name</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">test</span></span>&#123;</span><br><span class="line">  <span class="keyword">var</span> <span class="variable">$user</span>;</span><br><span class="line">  <span class="keyword">var</span> <span class="variable">$pass</span>;</span><br><span class="line">  <span class="keyword">var</span> <span class="variable">$vip</span> = <span class="literal">false</span> ;</span><br><span class="line">  <span class="function"><span class="keyword">function</span> <span class="title">__construct</span>(<span class="params"><span class="variable">$user</span>,<span class="variable">$pass</span></span>)</span>&#123;</span><br><span class="line">    <span class="variable language_">$this</span>-&gt;user=<span class="variable">$user</span>;</span><br><span class="line">  <span class="variable language_">$this</span>-&gt;pass=<span class="variable">$pass</span>;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="variable">$param</span>=<span class="variable">$_GET</span>[<span class="string">&#x27;user&#x27;</span>];</span><br><span class="line"><span class="variable">$pass</span>=<span class="variable">$_GET</span>[<span class="string">&#x27;pass&#x27;</span>];</span><br><span class="line"><span class="variable">$param</span>=<span class="title function_ invoke__">serialize</span>(<span class="keyword">new</span> <span class="title function_ invoke__">test</span>(<span class="variable">$param</span>,<span class="variable">$pass</span>));</span><br><span class="line"><span class="variable">$profile</span>=<span class="title function_ invoke__">unserialize</span>(<span class="title function_ invoke__">filter</span>(<span class="variable">$param</span>));</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$profile</span>-&gt;vip)&#123;</span><br><span class="line">  <span class="keyword">echo</span> <span class="title function_ invoke__">file_get_contents</span>(<span class="string">&quot;flag.php&quot;</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <p>目标：使echo执行</p>
 <p>思路：使echo执行–&gt;vip&#x3D;ture–&gt;但是vip&#x3D;false,看到str_replace，还有将flag，php改为hk,显然是字符串减少，就看test类，考虑到可以赋值user，pass，就通过user来吞后面的字符，用pass来续写后面的字符（因为”}是可以注释掉后面的字符）</p>
 <p>所以另起一文件<img src="https://toast145145.github.io/images/image-20261224172528633.png" alt="image-20261224172528633"></p>
@@ -290,7 +272,7 @@ if (isset($filename)){
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/23/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%80%83%E9%80%B8/" data-id="cmy1nxj6p000mrwthaca480pb" data-title="php反序列化的字符串逃逸" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/23/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%80%83%E9%80%B8/" data-id="cmy1o3e6w000n9sthc6904qh7" data-title="php反序列化的字符串逃逸" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -359,17 +341,7 @@ if (isset($filename)){
 <td>可以</td>
 </tr>
 </tbody></table>
-<h1 id="二-类与对象"><a href="#二-类与对象" class="headerlink" title="二.类与对象"></a>二.类与对象</h1><?php
-highlight_file(__FILE__);
-class hero{
- var $name;
- var $sex;
- function jineng($var1) {
-  echo $this->name;
-  echo $var1;
-  }
-}
-?>
+<h1 id="二-类与对象"><a href="#二-类与对象" class="headerlink" title="二.类与对象"></a>二.类与对象</h1><figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">hero</span></span>&#123;</span><br><span class="line"> <span class="keyword">var</span> <span class="variable">$name</span>;</span><br><span class="line"> <span class="keyword">var</span> <span class="variable">$sex</span>;</span><br><span class="line"> <span class="function"><span class="keyword">function</span> <span class="title">jineng</span>(<span class="params"><span class="variable">$var1</span></span>) </span>&#123;</span><br><span class="line">  <span class="keyword">echo</span> <span class="variable language_">$this</span>-&gt;name;</span><br><span class="line">  <span class="keyword">echo</span> <span class="variable">$var1</span>;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
 
 <p>这是类，要想使用他，要用实例化：new  hero()(通过new激活，可以用变量接住)</p>
 <p><img src="https://toast145145.github.io/images/image-20261222221452632.png" alt="image-20261222221452632"></p>
@@ -403,7 +375,7 @@ class hero{
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/" data-id="cmy1nxj6r000rrwth9z846wd3" data-title="php的反序列化" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/" data-id="cmy1o3e6y000t9sthgttr9xms" data-title="php的反序列化" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -450,7 +422,7 @@ class hero{
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" data-id="cmy1nxj6s000yrwth3s1fdh8t" data-title="文件上传漏洞的题" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" data-id="cmy1o3e6z000z9sth1hdrf1m3" data-title="文件上传漏洞的题" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -609,7 +581,7 @@ class hero{
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmy1nxj6t000zrwth80re5fdz" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmy1o3e6z000x9sth9mh5dk2x" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -691,7 +663,7 @@ class hero{
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmy1nxj6l0001rwthcf9j1pe6" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmy1o3e6o00019sth4v33hxk6" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -743,7 +715,7 @@ class hero{
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmy1nxj6n000brwth8756996z" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmy1o3e6r000b9sthgkpn71j9" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -790,7 +762,7 @@ class hero{
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmy1nxj6s000vrwth2x981odo" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmy1o3e6z000y9sth6hfa7tj0" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       

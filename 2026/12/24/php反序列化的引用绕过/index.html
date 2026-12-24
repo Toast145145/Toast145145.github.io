@@ -6,17 +6,17 @@
   
   <title>php反序列化的引用绕过 | Toast 的博客</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="一.php反序列化的引用绕过1.原理与其说是引用，不如说是一种快捷方式。比如说我要让$a的值等于$b的值，当$a&#x3D;1,我可以通过给b赋值1来解决。但是$a是一个随机的数呢，这时就使用$a&#x3D;$b即可，一劳永逸。 2.示例&#96;&lt;?phphighlight_file(FILE);error_reporting(0);include(“flag.php”);class ju">
+  <meta name="description" content="一.php反序列化的引用绕过1.原理与其说是引用，不如说是一种快捷方式。比如说我要让$a的值等于$b的值，当$a&#x3D;1,我可以通过给b赋值1来解决。但是$a是一个随机的数呢，这时就使用$a&#x3D;$b即可，一劳永逸。 2.示例12345678910111213141516171819202122232425&lt;?phphighlight_file(__FILE__);error_r">
 <meta property="og:type" content="article">
 <meta property="og:title" content="php反序列化的引用绕过">
 <meta property="og:url" content="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/index.html">
 <meta property="og:site_name" content="Toast 的博客">
-<meta property="og:description" content="一.php反序列化的引用绕过1.原理与其说是引用，不如说是一种快捷方式。比如说我要让$a的值等于$b的值，当$a&#x3D;1,我可以通过给b赋值1来解决。但是$a是一个随机的数呢，这时就使用$a&#x3D;$b即可，一劳永逸。 2.示例&#96;&lt;?phphighlight_file(FILE);error_reporting(0);include(“flag.php”);class ju">
+<meta property="og:description" content="一.php反序列化的引用绕过1.原理与其说是引用，不如说是一种快捷方式。比如说我要让$a的值等于$b的值，当$a&#x3D;1,我可以通过给b赋值1来解决。但是$a是一个随机的数呢，这时就使用$a&#x3D;$b即可，一劳永逸。 2.示例12345678910111213141516171819202122232425&lt;?phphighlight_file(__FILE__);error_r">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://toast145145.github.io/images/image-20261224204107128.png">
 <meta property="og:image" content="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-09-153000.png">
 <meta property="article:published_time" content="2026-12-24T12:24:47.000Z">
-<meta property="article:modified_time" content="2026-12-24T14:34:26.650Z">
+<meta property="article:modified_time" content="2026-12-24T14:38:36.011Z">
 <meta property="article:author" content="Toast145145">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://toast145145.github.io/images/image-20261224204107128.png">
@@ -103,10 +103,8 @@
     <div class="e-content article-entry" itemprop="articleBody">
       
         <h1 id="一-php反序列化的引用绕过"><a href="#一-php反序列化的引用绕过" class="headerlink" title="一.php反序列化的引用绕过"></a>一.php反序列化的引用绕过</h1><h2 id="1-原理"><a href="#1-原理" class="headerlink" title="1.原理"></a>1.原理</h2><p>与其说是引用，不如说是一种快捷方式。比如说我要让$a的值等于$b的值，当$a&#x3D;1,我可以通过给b赋值1来解决。但是$a是一个随机的数呢，这时就使用$a&#x3D;$b即可，一劳永逸。</p>
-<h2 id="2-示例"><a href="#2-示例" class="headerlink" title="2.示例"></a>2.示例</h2><p>&#96;&lt;?php<br>highlight_file(<strong>FILE</strong>);<br>error_reporting(0);<br>include(“flag.php”);<br>class just4fun {<br>  var $enter;<br>  var $secret;<br>}</p>
-<p>if (isset($_GET[‘pass’])) {<br>  $pass &#x3D; $_GET[‘pass’];<br>  $pass&#x3D;str_replace(‘*’,’(这里有个反斜杠)*‘,$pass);<br>}</p>
-<p>$o &#x3D; unserialize($pass);</p>
-<p>if ($o) {<br>  $o-&gt;secret &#x3D; “*”;<br>  if ($o-&gt;secret &#x3D;&#x3D;&#x3D; $o-&gt;enter)<br>    echo “Congratulation! Here is my secret: “.$flag;<br>  else<br>    echo “Oh no… You can’t fool me”;<br>}<br>else echo “are you trolling?”;<br>?&gt;&#96;</p>
+<h2 id="2-示例"><a href="#2-示例" class="headerlink" title="2.示例"></a>2.示例</h2><figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br><span class="line"><span class="title function_ invoke__">error_reporting</span>(<span class="number">0</span>);</span><br><span class="line"><span class="keyword">include</span>(<span class="string">&quot;flag.php&quot;</span>);</span><br><span class="line"><span class="class"><span class="keyword">class</span> <span class="title">just4fun</span> </span>&#123;</span><br><span class="line">  <span class="keyword">var</span> <span class="variable">$enter</span>;</span><br><span class="line">  <span class="keyword">var</span> <span class="variable">$secret</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="keyword">isset</span>(<span class="variable">$_GET</span>[<span class="string">&#x27;pass&#x27;</span>])) &#123;</span><br><span class="line">  <span class="variable">$pass</span> = <span class="variable">$_GET</span>[<span class="string">&#x27;pass&#x27;</span>];</span><br><span class="line">  <span class="variable">$pass</span>=<span class="title function_ invoke__">str_replace</span>(<span class="string">&#x27;*&#x27;</span>,<span class="string">&#x27;(这里有个反斜杠)\*&#x27;</span>,<span class="variable">$pass</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable">$o</span> = <span class="title function_ invoke__">unserialize</span>(<span class="variable">$pass</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$o</span>) &#123;</span><br><span class="line">  <span class="variable">$o</span>-&gt;secret = <span class="string">&quot;*&quot;</span>;</span><br><span class="line">  <span class="keyword">if</span> (<span class="variable">$o</span>-&gt;secret === <span class="variable">$o</span>-&gt;enter)</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;Congratulation! Here is my secret: &quot;</span>.<span class="variable">$flag</span>;</span><br><span class="line">  <span class="keyword">else</span></span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;Oh no... You can&#x27;t fool me&quot;</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">else</span> <span class="keyword">echo</span> <span class="string">&quot;are you trolling?&quot;</span>;</span><br><span class="line"><span class="meta">?&gt;</span></span><br></pre></td></tr></table></figure>
+
 <p>在这里面要两个值相等，已知secret&#x3D;*，但是在get传参中是将星号实例化，所以不可以直接赋值</p>
 <p><img src="https://toast145145.github.io/images/image-20261224204107128.png" alt="image-20261224204107128"></p>
 <p>其中<img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-09-153000.png" alt="屏幕截图-2026-12-09-153000">R是引用（<strong>Reference</strong>）2是引用第二个已经出现的值</p>
@@ -114,7 +112,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/" data-id="cmy1nxj6q000orwthhoqj0g6e" data-title="php反序列化的引用绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/" data-id="cmy1o3e6x000q9sth0otf3zqe" data-title="php反序列化的引用绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
