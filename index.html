@@ -77,6 +77,59 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-php反序列化的题目" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/25/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E9%A2%98%E7%9B%AE/" class="article-date">
+  <time class="dt-published" datetime="2026-12-25T11:09:21.000Z" itemprop="datePublished">2026-12-25</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/25/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E9%A2%98%E7%9B%AE/">php反序列化的题目</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-php反序列化的题目"><a href="#一-php反序列化的题目" class="headerlink" title="一.php反序列化的题目"></a>一.php反序列化的题目</h1><h2 id="1-极客大挑战-2019-PHP"><a href="#1-极客大挑战-2019-PHP" class="headerlink" title="1.[极客大挑战 2019]PHP"></a>1.[极客大挑战 2019]PHP</h2><p><img src="https://toast145145.github.io/images/image-20261225191412579.png" alt="image-20261225191412579"></p>
+<p>得知是有备份网站，所以使用<img src="https://toast145145.github.io/images/image-20261225191541379.png" alt="image-20261225191541379"></p>
+<p>直接在URL后面加上后缀，最终是在<a href="http://www.zip下载到文件![image-20261225191845840](https://Toast145145.github.io/images/image-20261225191845840.png)">www.zip下载到文件![image-20261225191845840](https://Toast145145.github.io/images/image-20261225191845840.png)</a></p>
+<p>先看看index.php（这是网页都有的）（flag.php中的flag是假的）<img src="https://toast145145.github.io/images/image-20261225192648276.png" alt="image-20261225192648276"></p>
+<p>引入了class.php，再看class.php<img src="https://toast145145.github.io/images/image-20261225192739004.png" alt="image-20261225192739004"></p>
+<p>在魔术方法_destruct()中有输出flag的，所以触发_destruct(),且达到相应条件就是目标。</p>
+<p>得知password要等于100（不然就die（）），username值为admin。</p>
+<p>再理思路，当new时会先触发_construct,将参数赋值给两个变量。再unserialize()的时候会触发_wakeup()就会将username&#x3D;guest是下面的条件失效，所以要将wakeup的作用给绕过。可以通过对象属性大于真正对象属性将wakeup绕过，最后是要通过url编码再在url上面给select赋值（因为在序列化字符串会包含空格等，直接放在URL上会被截断，转义或解析错误）</p>
+<h3 id="实战"><a href="#实战" class="headerlink" title="实战"></a>实战</h3><p>1.先写序列化：将所要的类复制下来，通过new（在里面写上100和admin注意加上双引号），再echo序列化<img src="https://toast145145.github.io/images/image-20261225194615442.png" alt="image-20261225194615442"></p>
+<p>最好直接先url编码再在上面改变量属性（因为直接在序列化上面改的会出错）</p>
+<p>run一下<img src="https://toast145145.github.io/images/image-20261225194855499.png" alt="image-20261225194855499"></p>
+<p>可以先看一下序列化的样子，使改对象属性更简单。<img src="https://toast145145.github.io/images/image-20261225195025056.png" alt="image-20261225195025056"></p>
+<p>将2改3，在再复制。到网页的URL上面加上?select&#x3D;复制即可</p>
+<p><strong>对于我在b站上看是直接将class中的private后面的值改掉了，这样做是可以的，因为写php代码的目的就是要序列化的内容，直接改是可以的。</strong></p>
+<p><strong>如果提交了get后没反应就按F12看看前端会输出什么。</strong></p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/25/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E9%A2%98%E7%9B%AE/" data-id="cmy2xlz1w000rnwthfg7m29hh" data-title="php反序列化的题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-phar反序列化漏洞讲解" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/" class="article-date">
@@ -122,7 +175,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/" data-id="cmy1o3e6x000o9sth89zb5igx" data-title="phar反序列化漏洞讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/" data-id="cmy2xlz1u000lnwthhdvi74hh" data-title="phar反序列化漏洞讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -166,7 +219,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/" data-id="cmy1o3e6x000q9sth0otf3zqe" data-title="php反序列化的引用绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/" data-id="cmy2xlz1v000pnwth1bt0256i" data-title="php反序列化的引用绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -212,7 +265,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84weakup%E9%AD%94%E6%9C%AF%E6%96%B9%E6%B3%95%E7%BB%95%E8%BF%87/" data-id="cmy1o3e6w000m9sthhldbecer" data-title="php反序列化的weakup魔术方法绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84weakup%E9%AD%94%E6%9C%AF%E6%96%B9%E6%B3%95%E7%BB%95%E8%BF%87/" data-id="cmy2xlz1v000onwthbbyzdn3a" data-title="php反序列化的weakup魔术方法绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -272,7 +325,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/23/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%80%83%E9%80%B8/" data-id="cmy1o3e6w000n9sthc6904qh7" data-title="php反序列化的字符串逃逸" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/23/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%80%83%E9%80%B8/" data-id="cmy2xlz1v000nnwthdh63gly7" data-title="php反序列化的字符串逃逸" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -375,7 +428,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/" data-id="cmy1o3e6y000t9sthgttr9xms" data-title="php的反序列化" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/" data-id="cmy2xlz1w000vnwthh8yk3a51" data-title="php的反序列化" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -422,7 +475,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" data-id="cmy1o3e6z000z9sth1hdrf1m3" data-title="文件上传漏洞的题" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" data-id="cmy2xlz1x000znwthgfnuggkc" data-title="文件上传漏洞的题" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -581,7 +634,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmy1o3e6z000x9sth9mh5dk2x" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmy2xlz1x0010nwth1xetdyl4" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -663,7 +716,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmy1o3e6o00019sth4v33hxk6" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmy2xlz1q0001nwthfbw78kem" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -715,54 +768,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmy1o3e6r000b9sthgkpn71j9" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-sql题目" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/12/sql%E9%A2%98%E7%9B%AE/" class="article-date">
-  <time class="dt-published" datetime="2026-12-12T01:50:30.000Z" itemprop="datePublished">2026-12-12</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/12/sql%E9%A2%98%E7%9B%AE/">sql题目</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h1 id="一-less18"><a href="#一-less18" class="headerlink" title="一.less18"></a>一.less18</h1><p><img src="https://toast145145.github.io/images/image-20261212095117448.png" alt="image-20261212095117448"></p>
-<p>通过报错来看是什么闭合是什么符号#通过’10.42.58.103‘,’admin’)’看出是<img src="https://toast145145.github.io/images/image-20261212095350536.png" alt="image-20261212095350536"></p>
-<p>即可</p>
-<p><img src="https://toast145145.github.io/images/image-20261212095727308.png" alt="image-20261212095727308"></p>
-<p>#在使用报错注入时要将单引号删去，不如无法识别</p>
-<p><img src="https://toast145145.github.io/images/image-20261212100651706.png" alt="image-20261212100651706"></p>
-<p>#注意括号是右括号比左括号少一个</p>
-<h1 id="2-less19"><a href="#2-less19" class="headerlink" title="2.less19"></a>2.less19</h1><p><img src="https://toast145145.github.io/images/image-20261212101839368.png" alt="image-20261212101839368"></p>
-<p>看报错要专门找最外面的是什么符号，比如说这题是单引号，就要将最后面的单引号给删掉</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmy1o3e6z000y9sth6hfa7tj0" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmy2xlz1s000cnwthf4ashayr" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -824,6 +830,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/25/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E9%A2%98%E7%9B%AE/">php反序列化的题目</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/">phar反序列化漏洞讲解</a>
           </li>
         
@@ -837,10 +847,6 @@
         
           <li>
             <a href="/2026/12/23/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%80%83%E9%80%B8/">php反序列化的字符串逃逸</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/">php的反序列化</a>
           </li>
         
       </ul>
