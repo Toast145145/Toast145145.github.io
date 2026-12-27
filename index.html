@@ -77,6 +77,167 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-文件包含的伪代码使用" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E7%9A%84%E4%BC%AA%E4%BB%A3%E7%A0%81%E4%BD%BF%E7%94%A8/" class="article-date">
+  <time class="dt-published" datetime="2026-12-27T11:21:45.000Z" itemprop="datePublished">2026-12-27</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E7%9A%84%E4%BC%AA%E4%BB%A3%E7%A0%81%E4%BD%BF%E7%94%A8/">文件包含的伪代码使用</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-文件包含的伪代码使用"><a href="#一-文件包含的伪代码使用" class="headerlink" title="一.文件包含的伪代码使用"></a>一.文件包含的伪代码使用</h1><h1 id="1-包含文件过滤获取webshell"><a href="#1-包含文件过滤获取webshell" class="headerlink" title="1.包含文件过滤获取webshell"></a>1.包含文件过滤获取webshell</h1><p><strong>条件：</strong>1.是有文件包含漏洞</p>
+<p>​			2.了解靶机的记录日志的路径</p>
+<p>常见默认路径：<img src="https://toast145145.github.io/images/image-20261227192815061.png" alt="image-20261227192815061"></p>
+<p><strong>原理</strong>：日志文件是我们访问服务器的记录，里面会将内容都记录下来</p>
+<p><strong>方法</strong>：先在URL上面输出随便几句话,再通过抓包将几句话改为一句话木马（这样可以避免URL上对特殊字符的拜编码使代码不能当成php），这使日志文件就包含了，再通过访问日志文件的地址就可以被 PHP 引擎当成代码解析了即可</p>
+<h1 id="2-通过php-filter过滤获取flag"><a href="#2-通过php-filter过滤获取flag" class="headerlink" title="2.通过php_filter过滤获取flag"></a>2.通过php_filter过滤获取flag</h1><p><strong>原理</strong>：php_filter是对文件的过滤，是对字节做变化，例如是编码</p>
+<p><strong>形式</strong>：php:&#x2F;&#x2F;filter&#x2F;[read&#x3D;过滤器链&#x2F;] [write&#x3D;过滤器链&#x2F;]resource&#x3D;目标文件</p>
+<p>read是读取文件的时候进行过滤，write是写的时候进行过滤</p>
+<p><strong>题目</strong>：<img src=![image-20261227202507644](https://Toast145145.github.io/images/image-20261227202507644.png) alt="image-20261227202507644" style="zoom:50%;" /></p>
+<img src=![image-20261227202555954](https://Toast145145.github.io/images/image-20261227202555954.png) alt="image-20261227202555954" style="zoom:50%;" />
+
+<p>一般flag.php中是有flag的，但是这里只有come on baby，推断是通过if或其他语句是flag不能显现，所以考虑使用php_filter查看代码 。所以直接输入?file&#x3D;php:&#x2F;&#x2F;filter&#x2F;read&#x3D;convert.base64-encode&#x2F;resource&#x3D;php_filter.php</p>
+<p>(先看php_filter.php，再看flag.php),将得到的进行base64解码就得到了flag（flag在flag.php中）</p>
+<h1 id="3-通过php-input过滤获取webshell"><a href="#3-通过php-input过滤获取webshell" class="headerlink" title="3.通过php_input过滤获取webshell"></a>3.通过php_input过滤获取webshell</h1><p><strong>原理</strong>：将POST中的代码当成临时文件，读取文件</p>
+<p><strong>形式</strong>：?file&#x3D;php:&#x2F;&#x2F;input(这是在get中进行的)而在POST中加上一句话木马的文件：<code>&lt;?php fputs(fopen(&quot;shell.php&quot;,&quot;w&quot;),&#39;&lt;?php eval($_POST[passwd]);?&gt;&#39;)?&gt;</code></p>
+<p><strong>注意</strong>：上面的一长串是不能缩短为只有一句话木马，因为在php_input和include中只是一次请求，不是持久文件，而蚁剑是需要长时间的连接，所以就一定要将一句话木马保存在文件中，之后再进行访问shell.php，使服务器读取一句话木马即可</p>
+<h1 id="4-通过php解压缩过滤获取webshell"><a href="#4-通过php解压缩过滤获取webshell" class="headerlink" title="4.通过php解压缩过滤获取webshell"></a>4.通过php解压缩过滤获取webshell</h1><p><strong>原理</strong>：通过上传压缩文件，躲避系统对后缀的过滤，在通过**zip:&#x2F;&#x2F;****phar:&#x2F;&#x2F;****bzip2:&#x2F;&#x2F;****zlib:&#x2F;&#x2F;**这样的伪协议<u>解压文件</u>，进行读取</p>
+<p><strong>形式</strong>：?file&#x3D;zip:&#x2F;&#x2F;(加上绝对路径)%23(加上要看的webshell)</p>
+<p><strong>注意</strong>：使用%23（#）如果写#后面会被服务器当成注释。</p>
+<p><strong>步骤</strong>：先上传zip的文件，复制其地址，再在get中写上面的形式，即可</p>
+<h1 id="5-通过php-data协议绕过获取webhell"><a href="#5-通过php-data协议绕过获取webhell" class="headerlink" title="5.通过php_data协议绕过获取webhell"></a>5.通过php_data协议绕过获取webhell</h1><p><strong>原理</strong>：和php_input基本相同，只是直接在get后面加上一句话木马和创造永久文件</p>
+<p><strong>形式</strong>：?file&#x3D;data:&#x2F;&#x2F;text&#x2F;plain，(这个地方是后面文件的形式，这是纯文本)<?php fputs(fopen("shell.php","w"),'<?php eval($_POST[passwd]);?>‘)?&gt;&#96;</p>
+<p>当系统检查<??>,就将后面的文件改为base64编码来绕过。?file&#x3D;data:&#x2F;&#x2F;text&#x2F;plain;base64,(加上base64编码后)</p>
+<h1 id="6-通过window，Linux特性绕过获取webhell"><a href="#6-通过window，Linux特性绕过获取webhell" class="headerlink" title="6.通过window，Linux特性绕过获取webhell"></a>6.通过window，Linux特性绕过获取webhell</h1><p><strong>原理</strong>：window对文件名是只能有256个字符，linux是4096个window对文件名最后的.的删去。</p>
+<p>题目是会直接在后面加上.php</p>
+<p><strong>步骤</strong>：先上传正常的文件，再抓包改文件名后面加上256以上个.，系统会将256后面的删去，所以将php后缀删去，再系统将.删掉，即可</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E7%9A%84%E4%BC%AA%E4%BB%A3%E7%A0%81%E4%BD%BF%E7%94%A8/" data-id="cmy5yf9wl0011hgth5v9r2rwr" data-title="文件包含的伪代码使用" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-文件包含漏洞简单介绍加简单绕过" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E6%BC%8F%E6%B4%9E%E7%AE%80%E5%8D%95%E4%BB%8B%E7%BB%8D%E5%8A%A0%E7%AE%80%E5%8D%95%E7%BB%95%E8%BF%87/" class="article-date">
+  <time class="dt-published" datetime="2026-12-27T06:16:20.000Z" itemprop="datePublished">2026-12-27</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E6%BC%8F%E6%B4%9E%E7%AE%80%E5%8D%95%E4%BB%8B%E7%BB%8D%E5%8A%A0%E7%AE%80%E5%8D%95%E7%BB%95%E8%BF%87/">文件包含漏洞简单介绍加简单绕过</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-文件包含漏洞简单介绍"><a href="#一-文件包含漏洞简单介绍" class="headerlink" title="一.文件包含漏洞简单介绍"></a>一.文件包含漏洞简单介绍</h1><p>攻击者通过系统现有的include，require等和支持的get传参进行使系统读取路径的php代码以实现攻击</p>
+<p><img src="https://toast145145.github.io/images/image-20261227143433544.png" alt="image-20261227143433544"></p>
+<h3 id="介绍文件包含的关键字"><a href="#介绍文件包含的关键字" class="headerlink" title="介绍文件包含的关键字"></a>介绍文件包含的关键字</h3><table>
+<thead>
+<tr>
+<th></th>
+<th>重复包含</th>
+<th></th>
+<th>出错后继续执行</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>include_once</td>
+<td>不</td>
+<td></td>
+<td>是</td>
+</tr>
+<tr>
+<td>include</td>
+<td>是</td>
+<td></td>
+<td>是</td>
+</tr>
+<tr>
+<td>require</td>
+<td>是</td>
+<td></td>
+<td>不</td>
+</tr>
+<tr>
+<td>require_once</td>
+<td>不</td>
+<td></td>
+<td>不</td>
+</tr>
+</tbody></table>
+<h1 id="二-文件包含的简单绕过"><a href="#二-文件包含的简单绕过" class="headerlink" title="二.文件包含的简单绕过"></a>二.文件包含的简单绕过</h1><h2 id="一-简单无阻碍的过程"><a href="#一-简单无阻碍的过程" class="headerlink" title="一.简单无阻碍的过程"></a>一.简单无阻碍的过程</h2><p><img src="https://toast145145.github.io/images/image-20261227143715054.png" alt="image-20261227143715054"></p>
+<p>这就是动态变量，我们可以在url上直接给page赋值</p>
+<p>值是分为绝对路径和相对路径，先一般选择相对路径，因为知道的东西较少</p>
+<p>..&#x2F;..&#x2F;phpinfo.txt</p>
+<p>D:\web\config.php</p>
+<p>即可</p>
+<h2 id="二-00绕过"><a href="#二-00绕过" class="headerlink" title="二.%00绕过"></a>二.%00绕过</h2><h3 id="1-原理"><a href="#1-原理" class="headerlink" title="1.原理"></a>1.原理</h3><p>在C语言，汇编语言时，%00是代表字符串结束的标志，所以通过这个使后面的代码失效，以达到绕过的效果</p>
+<h3 id="2-代码"><a href="#2-代码" class="headerlink" title="2.代码"></a>2.代码<img src="https://toast145145.github.io/images/image-20261227151720470.png" alt="image-20261227151720470"></h3><p><img src="https://toast145145.github.io/images/image-20261227145019973.png" alt="image-20261227145019973"></p>
+<p>图一是看后面四个，加上%00，就不是.php即可</p>
+<p>图二通过在前面加上includes&#x2F;文件夹和最后面的.php,使原来看passwd的，去寻找passwd.php。</p>
+<h3 id="3-方法"><a href="#3-方法" class="headerlink" title="3.方法"></a>3.方法</h3><p>前面是目录，所以通过相对路径（在include文件夹前后寻找）</p>
+<h2 id="三-双写绕过"><a href="#三-双写绕过" class="headerlink" title="三.双写绕过"></a>三.双写绕过</h2><h3 id="1-代码"><a href="#1-代码" class="headerlink" title="1.代码"></a>1.代码</h3><p><img src="https://toast145145.github.io/images/image-20261227145903028.png" alt="image-20261227145903028"></p>
+<h3 id="2-解析"><a href="#2-解析" class="headerlink" title="2.解析"></a>2.解析</h3><p>由图得：删掉..&#x2F;，那我写两个..&#x2F;就行了。</p>
+<h2 id="四-addslashes-绕过"><a href="#四-addslashes-绕过" class="headerlink" title="四.addslashes()绕过"></a>四.addslashes()绕过</h2><h3 id="1-代码-1"><a href="#1-代码-1" class="headerlink" title="1.代码"></a>1.代码</h3><p><img src="https://toast145145.github.io/images/image-20261227150545478.png" alt="image-20261227150545478"></p>
+<h3 id="2-解析-1"><a href="#2-解析-1" class="headerlink" title="2.解析"></a>2.解析</h3><p>addslashes（）是将’ “ \ \0   这四个加上\反斜杠，进行转义。所以不能使用@%00，因为会被识别成\0被转义。</p>
+<p>视频中的答案是错的</p>
+<h2 id="五-POST中进行拿取"><a href="#五-POST中进行拿取" class="headerlink" title="五.POST中进行拿取"></a>五.POST中进行拿取</h2><h3 id="1-代码-2"><a href="#1-代码-2" class="headerlink" title="1.代码"></a>1.代码</h3><p><img src="https://toast145145.github.io/images/image-20261227174905107.png" alt="image-20261227174905107"></p>
+<p>是在POST中发送。</p>
+<h3 id="2-方法（1）"><a href="#2-方法（1）" class="headerlink" title="2.方法（1）"></a>2.方法（1）</h3><p>在hackbar中，打开Use POST method</p>
+<p><img src="https://toast145145.github.io/images/image-20261227180500426.png" alt="image-20261227180500426"></p>
+<p>注意：在LIF-6后面要&#x2F;，因为可以使LFI-6当成是文件夹，再在POST下面来找信息</p>
+<h3 id="2-方法（2）"><a href="#2-方法（2）" class="headerlink" title="2.方法（2）"></a>2.方法（2）</h3><p>对标ctf中的拿flag,就是要先在目标靶场中新建一个文件<img src="https://toast145145.github.io/images/image-20261227180948190.png" alt="image-20261227180948190"></p>
+<p><code>&lt;?php fputs(fopen(&#39;shell.php&#39;,&#39;w&#39;),&#39;&lt;?php eval($_POST[shell]);?&gt;&#39;);</code>就是在读取这个文件的时候，会创造一个shell.php（后面是内容），在通过URL上进行访问就可以执行一句话木马，再用蚁剑，从而控制靶机</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E6%BC%8F%E6%B4%9E%E7%AE%80%E5%8D%95%E4%BB%8B%E7%BB%8D%E5%8A%A0%E7%AE%80%E5%8D%95%E7%BB%95%E8%BF%87/" data-id="cmy5yf9wl0010hgthf0pyccr4" data-title="文件包含漏洞简单介绍加简单绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-php反序列化的题目" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/12/25/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E9%A2%98%E7%9B%AE/" class="article-date">
@@ -151,7 +312,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/25/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E9%A2%98%E7%9B%AE/" data-id="cmy4etv0f000qrsth2h9o10pg" data-title="php反序列化的题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/25/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E9%A2%98%E7%9B%AE/" data-id="cmy5yf9wj000rhgthbo01byjm" data-title="php反序列化的题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -208,7 +369,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/" data-id="cmy4etv0c000krsth51cm1c5t" data-title="phar反序列化漏洞讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/" data-id="cmy5yf9wg000lhgth729f7zdg" data-title="phar反序列化漏洞讲解" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -252,7 +413,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/" data-id="cmy4etv0f000orsth3nlnhru2" data-title="php反序列化的引用绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/" data-id="cmy5yf9wi000phgthhh7a8x3t" data-title="php反序列化的引用绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -298,7 +459,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84weakup%E9%AD%94%E6%9C%AF%E6%96%B9%E6%B3%95%E7%BB%95%E8%BF%87/" data-id="cmy4etv0d000mrsth8sjxfpcf" data-title="php反序列化的weakup魔术方法绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84weakup%E9%AD%94%E6%9C%AF%E6%96%B9%E6%B3%95%E7%BB%95%E8%BF%87/" data-id="cmy5yf9wi000nhgthhvp12wy4" data-title="php反序列化的weakup魔术方法绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -358,7 +519,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/23/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%80%83%E9%80%B8/" data-id="cmy4etv0f000prsthas4cghm2" data-title="php反序列化的字符串逃逸" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/23/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%80%83%E9%80%B8/" data-id="cmy5yf9wi000ohgth32nm4zsp" data-title="php反序列化的字符串逃逸" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -461,7 +622,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/" data-id="cmy4etv0f000srsthfrzp0p69" data-title="php的反序列化" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/22/php%E7%9A%84%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/" data-id="cmy5yf9wj000shgthbvfahit9" data-title="php的反序列化" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -508,7 +669,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" data-id="cmy4etv0h0010rsth5n6f8r15" data-title="文件上传漏洞的题" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" data-id="cmy5yf9wl0012hgth0fag04y2" data-title="文件上传漏洞的题" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -667,141 +828,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmy4etv0h000yrsth8kpkho0t" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-BUUCTF中的web" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" class="article-date">
-  <time class="dt-published" datetime="2026-12-12T07:11:45.000Z" itemprop="datePublished">2026-12-12</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/">BUUCTF中的web</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h1 id="一-HCTF-2018-WarmUp"><a href="#一-HCTF-2018-WarmUp" class="headerlink" title="一.[HCTF 2018]WarmUp"></a>一.[HCTF 2018]WarmUp</h1><p>点击F12，打开元素<img src="https://toast145145.github.io/images/image-20261212153710395.png" alt="image-20261212153710395"></p>
-<p>发现有个source.php的文件，通过在URL上加&#x2F;source.php来访问文件<img src="https://toast145145.github.io/images/image-20261212153918802.png" alt="image-20261212153918802"></p>
-<p>发现php代码，我是先看到hint.php,就先在URL上访问了，</p>
-<p><img src="https://toast145145.github.io/images/image-20261212154059093.png" alt="image-20261212154059093"></p>
-<p>则现在要找ffffllllaaaagggg这个文件，先看代码</p>
-<p>1.前面是定义一个函数先不用看，看顶头的if：键file中的值不可空，是字符串，要符合上面的函数</p>
-<p>2看上面的函数：通过两遍检查：     1.先在后面加上？，再读取到第一个？的地方，看看有没有白名单的内容</p>
-<p>​        													2.先通过URL解码，再进行上面一样的操作。</p>
-<p>​															#这两步防止的二次覆盖，减少注入点的</p>
-<p>3.通过上面的要求得到<img src="https://toast145145.github.io/images/image-20261212161652223.png" alt="image-20261212161652223"></p>
-<h1 id="二-ACTF2020-新生赛-Include"><a href="#二-ACTF2020-新生赛-Include" class="headerlink" title="二.[ACTF2020 新生赛]Include"></a>二.[ACTF2020 新生赛]Include</h1><p>打开tip，看URL是flag.php这个<img src="https://toast145145.github.io/images/image-20261212195030804.png" alt="image-20261212195030804"></p>
-<p>则是服务器直接执行了flag的脚本，再结合题目是include，所以想到伪协议：:&#x2F;&#x2F;filter将文件改为base64编码就不会执行脚本<img src="https://toast145145.github.io/images/image-20261212195554513.png" alt="image-20261212195554513"></p>
-<p>将其解密即可</p>
-<h1 id="三-极客大挑战-2019-LoveSQL"><a href="#三-极客大挑战-2019-LoveSQL" class="headerlink" title="三.[极客大挑战 2019]LoveSQL"></a>三.[极客大挑战 2019]LoveSQL</h1><p>这题是将SQL基础运用到了极致（换句话说就是我太菜了….）<img src="https://toast145145.github.io/images/image-20261212221057254.png" alt="image-20261212221057254"></p>
-<p>先用万能密码的格式，发现进入了<img src="https://toast145145.github.io/images/image-20261212221333485.png" alt="image-20261212221333485"></p>
-<p>因为前面的‘#是可以的，又因为有显示的位置，所以优先考虑联合注入</p>
-<p>#要注意第一步在页面上直接输入，后面再使用hackbar,(因为此题过滤了#，所以我在这里卡壳了半天)</p>
-<p>先看是几列<img src="https://toast145145.github.io/images/image-20261212221931312.png" alt="image-20261212221931312"></p>
-<p>最终是三列，</p>
-<p><img src="https://toast145145.github.io/images/image-20261212222108789.png" alt="image-20261212222108789"></p>
-<p>再看回显，现在在3处下功夫</p>
-<p><img src="https://toast145145.github.io/images/image-20261212222308638.png" alt="image-20261212222308638"></p>
-<p>应该两个都看，但现在知道是后者</p>
-<p><img src="https://toast145145.github.io/images/image-20261212222412690.png" alt="image-20261212222412690"></p>
-<p>继续</p>
-<p><img src="https://toast145145.github.io/images/image-20261212222510432.png" alt="image-20261212222510432"></p>
-<p>这个limit15，1是事后诸葛亮，之前是将所以都列出来，鼠标长摁向右拖动就能看到flag</p>
-<h1 id="四-GXYCTF2019-BabySQli"><a href="#四-GXYCTF2019-BabySQli" class="headerlink" title="四.[GXYCTF2019]BabySQli"></a>四.[GXYCTF2019]BabySQli</h1><p><img src="https://toast145145.github.io/images/image-20261213112939758.png" alt="image-20261213112939758"></p>
-<p>看到这种图一般先想到是用万能密码，那就先看闭合方式，输入admin’</p>
-<p><img src="https://toast145145.github.io/images/image-20261213113112892.png" alt="image-20261213113112892"></p>
-<p>对于’’admin’’’最外面的是输入这段话时系统加的，将其删去，’admin’’    因为我们输入了单引号，所以admin的左右两侧就是单引号闭合符，现在开始万能密码<img src=![image-20261213113515477](https://Toast145145.github.io/images/image-20261213113515477.png) alt="image-20261213113515477" style="zoom: 67%;" /></p>
-<p>还有</p>
-<p><img src="https://toast145145.github.io/images/image-20261213113556177.png" alt="image-20261213113556177"></p>
-<p>按理说，是直接可以登录进去的。显示的wrong user!和前面的：输入admin显示时密码错误得知是存在用户名admin，这时就按F12看看元素<img src="https://toast145145.github.io/images/image-20261213113854278.png" alt="image-20261213113854278"></p>
-<p>将其解码，（在F12中时无法复制的，可以CTRL+U）<img src="https://toast145145.github.io/images/image-20261213114344692.png" alt="image-20261213114344692"></p>
-<p>得知只向数据库查找name的存在，得知两个数据是分两步：先在数据库找到用户名这一行（若没有就反馈错误用户名），再将输入的密码通过md5和数据库的密码比对，对的就是通过。</p>
-<p>因此就可以使用union select 进行临时条件追加，追加一个密码（md5版），系统将你输入的密码和追加的密码作比较，发现是相同的，通过！</p>
-<p>那就先看有多少列</p>
-<p><img src="https://toast145145.github.io/images/image-20261213115532732.png" alt="image-20261213115532732"></p>
-<p>怀疑有绕过，将其大写<img src="https://toast145145.github.io/images/image-20261213115621889.png" alt="image-20261213115621889"></p>
-<p>后得知是三行，现在看位置，将admin分别放在三处，发现在中间的时候是错误的密码，则第二列是用户名，按照惯例应该是id，username，password</p>
-<p>所以</p>
-<p><img src="https://toast145145.github.io/images/image-20261213120644227.png" alt="image-20261213120644227"></p>
-<p>#记得将前面的admin改为不可执行的，就出答案了</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmy4etv070001rsth2tvi0d2y" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-SQL的二次注入" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" class="article-date">
-  <time class="dt-published" datetime="2026-12-12T03:30:03.000Z" itemprop="datePublished">2026-12-12</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/">SQL的二次注入</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h1 id="一-SQL的二次注入"><a href="#一-SQL的二次注入" class="headerlink" title="一.SQL的二次注入"></a>一.SQL的二次注入</h1><h2 id="1-原理"><a href="#1-原理" class="headerlink" title="1.原理"></a>1.原理</h2><p>对于第一次登录时</p>
-<p><img src="https://toast145145.github.io/images/image-20261212113739247.png" alt="image-20261212113739247"></p>
-<p>系统通过使用mysql_escape_string，来将单引号、双引号、反斜杠、空字符转义掉，使注册的地方没有注入点</p>
-<p><img src="https://toast145145.github.io/images/image-20261212114225727.png" alt="image-20261212114225727"></p>
-<p>但是在改密码时，对敏感字符没有进行转义</p>
-<p>则注入点产生在改密码这里</p>
-<h2 id="2-less24实操"><a href="#2-less24实操" class="headerlink" title="2.less24实操"></a>2.less24实操</h2><p><img src="https://toast145145.github.io/images/image-20261212114410327.png" alt="image-20261212114410327"></p>
-<p>1.新建一个用户，用一个想渗透的用户名在后面加上‘#，在写上密码，上交。此时在数据库里时已经转义的用户名（埋雷）</p>
-<p>2.返回桌面，登录新账号</p>
-<p><img src="https://toast145145.github.io/images/image-20261212115301754.png" alt="image-20261212115301754"></p>
-<p>第一行随便填，后面两行就是改成新的密码</p>
-<p><img src="https://toast145145.github.io/images/image-20261212115509708.png" alt="image-20261212115509708"></p>
-<p>再返回桌面上，将要渗透的用户名填上，再加上刚改的密码就进入了</p>
-<p><img src="https://toast145145.github.io/images/image-20261212115706842.png" alt="image-20261212115706842"></p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmy4etv0b000frsthgiqvesa8" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmy5yf9wk000zhgth8vlmfxoo" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -863,6 +890,14 @@
       <ul>
         
           <li>
+            <a href="/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E7%9A%84%E4%BC%AA%E4%BB%A3%E7%A0%81%E4%BD%BF%E7%94%A8/">文件包含的伪代码使用</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E6%BC%8F%E6%B4%9E%E7%AE%80%E5%8D%95%E4%BB%8B%E7%BB%8D%E5%8A%A0%E7%AE%80%E5%8D%95%E7%BB%95%E8%BF%87/">文件包含漏洞简单介绍加简单绕过</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/25/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E9%A2%98%E7%9B%AE/">php反序列化的题目</a>
           </li>
         
@@ -872,14 +907,6 @@
         
           <li>
             <a href="/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/">php反序列化的引用绕过</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84weakup%E9%AD%94%E6%9C%AF%E6%96%B9%E6%B3%95%E7%BB%95%E8%BF%87/">php反序列化的weakup魔术方法绕过</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/23/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%E9%80%83%E9%80%B8/">php反序列化的字符串逃逸</a>
           </li>
         
       </ul>

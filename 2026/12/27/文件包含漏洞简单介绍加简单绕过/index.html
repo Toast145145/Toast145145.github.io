@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>文件包含漏洞简单介绍加简单绕过 | Toast 的博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="一.文件包含漏洞简单介绍攻击者通过系统现有的include，require等和支持的get传参进行使系统读取路径的php代码以实现攻击  介绍文件包含的关键字    重复包含  出错后继续执行    include_once 不  是   include 是  是   require 是  不   require_once 不  不   二.文件包含的简单绕过一.简单无阻碍的过程 这就是动态变量，">
+<meta property="og:type" content="article">
+<meta property="og:title" content="文件包含漏洞简单介绍加简单绕过">
+<meta property="og:url" content="https://toast145145.github.io/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E6%BC%8F%E6%B4%9E%E7%AE%80%E5%8D%95%E4%BB%8B%E7%BB%8D%E5%8A%A0%E7%AE%80%E5%8D%95%E7%BB%95%E8%BF%87/index.html">
+<meta property="og:site_name" content="Toast 的博客">
+<meta property="og:description" content="一.文件包含漏洞简单介绍攻击者通过系统现有的include，require等和支持的get传参进行使系统读取路径的php代码以实现攻击  介绍文件包含的关键字    重复包含  出错后继续执行    include_once 不  是   include 是  是   require 是  不   require_once 不  不   二.文件包含的简单绕过一.简单无阻碍的过程 这就是动态变量，">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261227143433544.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261227143715054.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261227151720470.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261227145019973.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261227145903028.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261227150545478.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261227174905107.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261227180500426.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261227180948190.png">
+<meta property="article:published_time" content="2026-12-27T06:16:20.000Z">
+<meta property="article:modified_time" content="2026-12-27T14:39:15.942Z">
+<meta property="article:author" content="Toast145145">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://toast145145.github.io/images/image-20261227143433544.png">
+  
+    <link rel="alternate" href="/atom.xml" title="Toast 的博客" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Toast 的博客</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">记录学习与折腾</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://Toast145145.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-文件包含漏洞简单介绍加简单绕过" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E6%BC%8F%E6%B4%9E%E7%AE%80%E5%8D%95%E4%BB%8B%E7%BB%8D%E5%8A%A0%E7%AE%80%E5%8D%95%E7%BB%95%E8%BF%87/" class="article-date">
+  <time class="dt-published" datetime="2026-12-27T06:16:20.000Z" itemprop="datePublished">2026-12-27</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      文件包含漏洞简单介绍加简单绕过
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-文件包含漏洞简单介绍"><a href="#一-文件包含漏洞简单介绍" class="headerlink" title="一.文件包含漏洞简单介绍"></a>一.文件包含漏洞简单介绍</h1><p>攻击者通过系统现有的include，require等和支持的get传参进行使系统读取路径的php代码以实现攻击</p>
+<p><img src="https://toast145145.github.io/images/image-20261227143433544.png" alt="image-20261227143433544"></p>
+<h3 id="介绍文件包含的关键字"><a href="#介绍文件包含的关键字" class="headerlink" title="介绍文件包含的关键字"></a>介绍文件包含的关键字</h3><table>
+<thead>
+<tr>
+<th></th>
+<th>重复包含</th>
+<th></th>
+<th>出错后继续执行</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>include_once</td>
+<td>不</td>
+<td></td>
+<td>是</td>
+</tr>
+<tr>
+<td>include</td>
+<td>是</td>
+<td></td>
+<td>是</td>
+</tr>
+<tr>
+<td>require</td>
+<td>是</td>
+<td></td>
+<td>不</td>
+</tr>
+<tr>
+<td>require_once</td>
+<td>不</td>
+<td></td>
+<td>不</td>
+</tr>
+</tbody></table>
+<h1 id="二-文件包含的简单绕过"><a href="#二-文件包含的简单绕过" class="headerlink" title="二.文件包含的简单绕过"></a>二.文件包含的简单绕过</h1><h2 id="一-简单无阻碍的过程"><a href="#一-简单无阻碍的过程" class="headerlink" title="一.简单无阻碍的过程"></a>一.简单无阻碍的过程</h2><p><img src="https://toast145145.github.io/images/image-20261227143715054.png" alt="image-20261227143715054"></p>
+<p>这就是动态变量，我们可以在url上直接给page赋值</p>
+<p>值是分为绝对路径和相对路径，先一般选择相对路径，因为知道的东西较少</p>
+<p>..&#x2F;..&#x2F;phpinfo.txt</p>
+<p>D:\web\config.php</p>
+<p>即可</p>
+<h2 id="二-00绕过"><a href="#二-00绕过" class="headerlink" title="二.%00绕过"></a>二.%00绕过</h2><h3 id="1-原理"><a href="#1-原理" class="headerlink" title="1.原理"></a>1.原理</h3><p>在C语言，汇编语言时，%00是代表字符串结束的标志，所以通过这个使后面的代码失效，以达到绕过的效果</p>
+<h3 id="2-代码"><a href="#2-代码" class="headerlink" title="2.代码"></a>2.代码<img src="https://toast145145.github.io/images/image-20261227151720470.png" alt="image-20261227151720470"></h3><p><img src="https://toast145145.github.io/images/image-20261227145019973.png" alt="image-20261227145019973"></p>
+<p>图一是看后面四个，加上%00，就不是.php即可</p>
+<p>图二通过在前面加上includes&#x2F;文件夹和最后面的.php,使原来看passwd的，去寻找passwd.php。</p>
+<h3 id="3-方法"><a href="#3-方法" class="headerlink" title="3.方法"></a>3.方法</h3><p>前面是目录，所以通过相对路径（在include文件夹前后寻找）</p>
+<h2 id="三-双写绕过"><a href="#三-双写绕过" class="headerlink" title="三.双写绕过"></a>三.双写绕过</h2><h3 id="1-代码"><a href="#1-代码" class="headerlink" title="1.代码"></a>1.代码</h3><p><img src="https://toast145145.github.io/images/image-20261227145903028.png" alt="image-20261227145903028"></p>
+<h3 id="2-解析"><a href="#2-解析" class="headerlink" title="2.解析"></a>2.解析</h3><p>由图得：删掉..&#x2F;，那我写两个..&#x2F;就行了。</p>
+<h2 id="四-addslashes-绕过"><a href="#四-addslashes-绕过" class="headerlink" title="四.addslashes()绕过"></a>四.addslashes()绕过</h2><h3 id="1-代码-1"><a href="#1-代码-1" class="headerlink" title="1.代码"></a>1.代码</h3><p><img src="https://toast145145.github.io/images/image-20261227150545478.png" alt="image-20261227150545478"></p>
+<h3 id="2-解析-1"><a href="#2-解析-1" class="headerlink" title="2.解析"></a>2.解析</h3><p>addslashes（）是将’ “ \ \0   这四个加上\反斜杠，进行转义。所以不能使用@%00，因为会被识别成\0被转义。</p>
+<p>视频中的答案是错的</p>
+<h2 id="五-POST中进行拿取"><a href="#五-POST中进行拿取" class="headerlink" title="五.POST中进行拿取"></a>五.POST中进行拿取</h2><h3 id="1-代码-2"><a href="#1-代码-2" class="headerlink" title="1.代码"></a>1.代码</h3><p><img src="https://toast145145.github.io/images/image-20261227174905107.png" alt="image-20261227174905107"></p>
+<p>是在POST中发送。</p>
+<h3 id="2-方法（1）"><a href="#2-方法（1）" class="headerlink" title="2.方法（1）"></a>2.方法（1）</h3><p>在hackbar中，打开Use POST method</p>
+<p><img src="https://toast145145.github.io/images/image-20261227180500426.png" alt="image-20261227180500426"></p>
+<p>注意：在LIF-6后面要&#x2F;，因为可以使LFI-6当成是文件夹，再在POST下面来找信息</p>
+<h3 id="2-方法（2）"><a href="#2-方法（2）" class="headerlink" title="2.方法（2）"></a>2.方法（2）</h3><p>对标ctf中的拿flag,就是要先在目标靶场中新建一个文件<img src="https://toast145145.github.io/images/image-20261227180948190.png" alt="image-20261227180948190"></p>
+<p><code>&lt;?php fputs(fopen(&#39;shell.php&#39;,&#39;w&#39;),&#39;&lt;?php eval($_POST[shell]);?&gt;&#39;);</code>就是在读取这个文件的时候，会创造一个shell.php（后面是内容），在通过URL上进行访问就可以执行一句话木马，再用蚁剑，从而控制靶机</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E6%BC%8F%E6%B4%9E%E7%AE%80%E5%8D%95%E4%BB%8B%E7%BB%8D%E5%8A%A0%E7%AE%80%E5%8D%95%E7%BB%95%E8%BF%87/" data-id="cmy5yf9wl0010hgthf0pyccr4" data-title="文件包含漏洞简单介绍加简单绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E7%9A%84%E4%BC%AA%E4%BB%A3%E7%A0%81%E4%BD%BF%E7%94%A8/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">前一篇</strong>
+      <div class="article-nav-title">
+        
+          文件包含的伪代码使用
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2026/12/25/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E9%A2%98%E7%9B%AE/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">php反序列化的题目</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/SQL%E6%B3%A8%E5%85%A5/" rel="tag">SQL注入</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签云</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/SQL%E6%B3%A8%E5%85%A5/" style="font-size: 10px;">SQL注入</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">十二月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E7%9A%84%E4%BC%AA%E4%BB%A3%E7%A0%81%E4%BD%BF%E7%94%A8/">文件包含的伪代码使用</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E6%BC%8F%E6%B4%9E%E7%AE%80%E5%8D%95%E4%BB%8B%E7%BB%8D%E5%8A%A0%E7%AE%80%E5%8D%95%E7%BB%95%E8%BF%87/">文件包含漏洞简单介绍加简单绕过</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/25/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E9%A2%98%E7%9B%AE/">php反序列化的题目</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/">phar反序列化漏洞讲解</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/24/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E5%BC%95%E7%94%A8%E7%BB%95%E8%BF%87/">php反序列化的引用绕过</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 Toast145145<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
