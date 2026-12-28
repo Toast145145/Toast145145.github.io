@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>文件包含题目 | Toast 的博客</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="一.[极客大挑战 2019]Secret File 开头没信息，CTRL+U看源码，找到网址点击跳转  点击按钮， 刚刚有一闪而过的白色页面，直接在火狐F12，看网络，重新加载 发现action.php这个是302，火狐也给了是重定向， 重定向：当服务器返回一条指令，让客户端跳转地址去访问，覆盖掉前面的网址。 解决办法：通过抓包重放器实现从不跟随重定向。使网页停留。 所以抓secret包，放到重放">
+<meta property="og:type" content="article">
+<meta property="og:title" content="文件包含题目">
+<meta property="og:url" content="https://toast145145.github.io/2026/12/28/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E9%A2%98%E7%9B%AE/index.html">
+<meta property="og:site_name" content="Toast 的博客">
+<meta property="og:description" content="一.[极客大挑战 2019]Secret File 开头没信息，CTRL+U看源码，找到网址点击跳转  点击按钮， 刚刚有一闪而过的白色页面，直接在火狐F12，看网络，重新加载 发现action.php这个是302，火狐也给了是重定向， 重定向：当服务器返回一条指令，让客户端跳转地址去访问，覆盖掉前面的网址。 解决办法：通过抓包重放器实现从不跟随重定向。使网页停留。 所以抓secret包，放到重放">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261228102804577.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261228102919068.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261228103001919.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261228103321833.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261228103931975.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261228104012596.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261228104635729.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261228160138331.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261228161917297.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261228162612615.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261228163156684.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261228163402910.png">
+<meta property="article:published_time" content="2026-12-28T02:26:47.000Z">
+<meta property="article:modified_time" content="2026-12-28T14:19:41.950Z">
+<meta property="article:author" content="Toast145145">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://toast145145.github.io/images/image-20261228102804577.png">
+  
+    <link rel="alternate" href="/atom.xml" title="Toast 的博客" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Toast 的博客</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">记录学习与折腾</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS 订阅"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="搜索"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="搜索"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://Toast145145.github.io"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-文件包含题目" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/28/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E9%A2%98%E7%9B%AE/" class="article-date">
+  <time class="dt-published" datetime="2026-12-28T02:26:47.000Z" itemprop="datePublished">2026-12-28</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      文件包含题目
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-极客大挑战-2019-Secret-File"><a href="#一-极客大挑战-2019-Secret-File" class="headerlink" title="一.[极客大挑战 2019]Secret File"></a>一.[极客大挑战 2019]Secret File</h1><p><img src="https://toast145145.github.io/images/image-20261228102804577.png" alt="image-20261228102804577"></p>
+<p>开头没信息，CTRL+U看源码，找到网址点击跳转</p>
+<p><img src="https://toast145145.github.io/images/image-20261228102919068.png" alt="image-20261228102919068"></p>
+<p>点击按钮，<img src="https://toast145145.github.io/images/image-20261228103001919.png" alt="image-20261228103001919"></p>
+<p>刚刚有一闪而过的白色页面，直接在火狐F12，看网络，重新加载<img src="https://toast145145.github.io/images/image-20261228103321833.png" alt="image-20261228103321833"></p>
+<p>发现action.php这个是302，火狐也给了是重定向，</p>
+<p>重定向：当服务器返回一条指令，让客户端跳转地址去访问，覆盖掉前面的网址。</p>
+<p>解决办法：通过抓包重放器实现从不跟随重定向。使网页停留。</p>
+<p>所以抓secret包，放到重放器，确保从不跟随重定向<img src="https://toast145145.github.io/images/image-20261228103931975.png" alt="image-20261228103931975"></p>
+<p>再发包，<img src="https://toast145145.github.io/images/image-20261228104012596.png" alt="image-20261228104012596"></p>
+<p>找到被注释掉的  secr3t.php ，进入。&#96;</p>
+<p><img src="https://toast145145.github.io/images/image-20261228104635729.png" alt="image-20261228104635729"></p>
+<p>得知对查看上下文件，input语句，data伪协议过滤，因为提示找flag.php所以通过php:&#x2F;&#x2F;filter编码为base64来看源码。再放到解码器中，即可</p>
+<h1 id="2-BSidesCF-2020-Had-a-bad-day"><a href="#2-BSidesCF-2020-Had-a-bad-day" class="headerlink" title="2.[BSidesCF 2020]Had a bad day"></a>2.[BSidesCF 2020]Had a bad day</h1><p>打开，<strong>按按钮<img src="https://toast145145.github.io/images/image-20261228160138331.png" alt="image-20261228160138331"></strong></p>
+<p>观察到URL上是通过get传参的，就联想到</p>
+<p>后台是通过include关键字来加载并运行文件。就可以在这里下功夫了。</p>
+<p>1.先尝试filter（因为对环境的要求少）</p>
+<p>在上面输入php:&#x2F;&#x2F;filter&#x2F;read&#x3D;convert.base64-encode&#x2F;resource&#x3D;flag.php</p>
+<p><img src="https://toast145145.github.io/images/image-20261228161917297.png" alt="image-20261228161917297"></p>
+<p>发现是白名单，是必须要有woofers或meowers，所以将最后面的flag前面加上woofers&#x2F;..&#x2F;(..&#x2F;为上一层，所以就回到了flag这层)</p>
+<p><img src="https://toast145145.github.io/images/image-20261228162612615.png" alt="image-20261228162612615"></p>
+<p>发现系统在最后加上了.php,就有两种方法，1.直接借刀杀人，只写flag，让系统加上.php来查找文件flag.php</p>
+<p>2.通过%00截断，将后面的.php屏蔽掉（但是只使用于php版本为<strong>PHP &lt; 5.3.4</strong> 才行，所以先考虑第一种）</p>
+<p><strong>注意</strong>看php版本可以通过火狐上F12中的网络<img src="https://toast145145.github.io/images/image-20261228163156684.png" alt="image-20261228163156684"></p>
+<p>在右下角，可以看到是PHP&#x2F;7.4.3，所以%00截断失效。</p>
+<p>综上，是直接写flag即可，<img src="https://toast145145.github.io/images/image-20261228163402910.png" alt="image-20261228163402910"></p>
+<p>将这串代码解码即可。</p>
+<h1 id="——————————感悟——————————"><a href="#——————————感悟——————————" class="headerlink" title="——————————感悟——————————"></a>——————————感悟——————————</h1><h3 id="今后做文件包含题目顺序："><a href="#今后做文件包含题目顺序：" class="headerlink" title="今后做文件包含题目顺序："></a>今后做文件包含题目顺序：</h3><p>前提由题目直接或间接给出信息是有include,include_once,require,require_once时。</p>
+<p>先找机会看能不能看到index.php的源代码，就是通过filter来看，如果后台没有过滤，就可以清晰看到对文件的过滤，使题目步骤清晰明了。如果没有就通过include类中的报错来观察。</p>
+<p>1.先通过filter伪协议来试水。通过报错来看后台对文件的过滤情况：白名单还是黑名单。</p>
+<p>2.（1）白名单：就是先知道条件，再满足条件  </p>
+<p>​		 <strong>方法</strong>：1.路径白名单：通过白名单&#x2F;..&#x2F;(目标)（使用..&#x2F;回到上一层，等价于（目标））</p>
+<p>​					2.后缀白名单(是直接在后面强制加上后缀的)：直接为我使用；%00截断（看php版本<strong>PHP &lt; 5.3.4</strong> 						）；长度截断（见上一篇的6）</p>
+<p>2.（2）黑名单：绕过条件</p>
+<p>​           <strong>方法</strong>：1.伪协议黑名单：不使用该协议即可</p>
+<p>​					   2.路径黑名单：通过data伪协议，因为data后面的内容可以使用base64编码来输出。?file&#x3D;data:&#x2F;&#x2F;text&#x2F;plain;base64,(加上base64编码后)</p>
+<p>​						3.关键词过滤：双写绕过，大小写绕过</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/28/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E9%A2%98%E7%9B%AE/" data-id="cmy7d6b760013vwth8huy1ff5" data-title="文件包含题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E7%9A%84%E4%BC%AA%E4%BB%A3%E7%A0%81%E4%BD%BF%E7%94%A8/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">后一篇</strong>
+      <div class="article-nav-title">文件包含的伪代码使用</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/SQL%E6%B3%A8%E5%85%A5/" rel="tag">SQL注入</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">标签云</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/SQL%E6%B3%A8%E5%85%A5/" style="font-size: 10px;">SQL注入</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">十二月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">十一月 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/28/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E9%A2%98%E7%9B%AE/">文件包含题目</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E7%9A%84%E4%BC%AA%E4%BB%A3%E7%A0%81%E4%BD%BF%E7%94%A8/">文件包含的伪代码使用</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E6%BC%8F%E6%B4%9E%E7%AE%80%E5%8D%95%E4%BB%8B%E7%BB%8D%E5%8A%A0%E7%AE%80%E5%8D%95%E7%BB%95%E8%BF%87/">文件包含漏洞简单介绍加简单绕过</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/25/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E9%A2%98%E7%9B%AE/">php反序列化的题目</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/">phar反序列化漏洞讲解</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 Toast145145<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
