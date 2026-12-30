@@ -79,9 +79,92 @@
       <div class="outer">
         <section id="main">
   
-    <article id="post-文件上传" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+    <article id="post-文件上传漏洞的题" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
-    <a href="/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" class="article-date">
+    <a href="/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" class="article-date">
+  <time class="dt-published" datetime="2026-12-21T14:06:25.000Z" itemprop="datePublished">2026-12-21</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/">文件上传漏洞的题</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <h1 id="一-ACTF2020-新生赛-Upload"><a href="#一-ACTF2020-新生赛-Upload" class="headerlink" title="一.[ACTF2020 新生赛]Upload"></a>一.[ACTF2020 新生赛]Upload</h1><p>1.思路</p>
+<p>先直接放一个1.php,返回一个<img src="https://toast145145.github.io/images/image-20261221220836482.png" alt="image-20261221220836482"></p>
+<p>这种直接在网页出现的就是前端校验，所以第一步关闭JavaScript或上传png后缀的，再抓包分析后端的过滤情况<img src="https://toast145145.github.io/images/image-20261221221453434.png" alt="image-20261221221453434"></p>
+<p>先后试过了大小写，加空格（不行，应该是系统版本的问题），最终是phtml,然后得到了地址，在蚁剑上操作就行</p>
+<p><img src="https://toast145145.github.io/images/image-20261221223521037.png" alt="image-20261221223521037"></p>
+<h1 id="二-极客大挑战-2019-Upload"><a href="#二-极客大挑战-2019-Upload" class="headerlink" title="二.[极客大挑战 2019]Upload"></a>二.[极客大挑战 2019]Upload</h1><p>1.思路</p>
+<p>交php页面变成了No image,那就上传一个真正的图片，结果png也不行，考虑到是不是后端检验文件内部是不是图片的格式，就看一下gif,jpg，发现gif可以通过上传，所以就考虑在gif下面加上一句话木马（用命令行copy &#x2F;b one.gif + one.txt  new.gif）再通过抓包改为php,发现还有检验，就试大小写等，最终是phtml可以绕过。</p>
+<p>再通过蚁剑找flag</p>
+<p>2.另种思路</p>
+<p>先上传png文件先得知是可以上传的，再抓包放到重放器中，（为了判断校验的类型）先将后缀改为php发现不行，所以后缀有校验，再只改type的值，发现也不行，所以就是MIME和后缀的校验。所以上传一个1.php在重放器中改type再通过大小写，加数字，最后发现phtml是可以 的，再上传，发现<img src="https://toast145145.github.io/images/image-20261229170444465.png" alt="image-20261229170444465"></p>
+<p>会看&lt;?,那就上传<code>&lt;script language=&quot;php&quot;&gt;@eval($_POST[&#39;a&#39;]);&lt;/script&gt;</code><img src="https://toast145145.github.io/images/image-20261229170540550.png" alt="image-20261229170540550"></p>
+<p>发现还不行，那就考虑是对文件的内容进行了查看，那就用图片马，在终端上copy &#x2F;b one.php + one.png new.phtml,再将文件上传，改type即可</p>
+<h1 id="三-MRCTF2020-你传你🐎呢"><a href="#三-MRCTF2020-你传你🐎呢" class="headerlink" title="三.[MRCTF2020]你传你🐎呢"></a>三.[MRCTF2020]你传你🐎呢</h1><h2 id="1-思路"><a href="#1-思路" class="headerlink" title="1.思路"></a>1.思路</h2><p>有一个排除法，就是先看正常的png图片，是可以上传的，就再上传，抓包，放重放器中，改后缀，改type，发现都有校验，然后就改type再通过大小写，加数字，最后发现漏掉了.htaccess,那就好办了，先上传这个，再上传1.png即可</p>
+<h1 id="四-GXYCTF2019-BabyUpload"><a href="#四-GXYCTF2019-BabyUpload" class="headerlink" title="四.[GXYCTF2019]BabyUpload"></a>四.[GXYCTF2019]BabyUpload</h1><h2 id="1-思路-1"><a href="#1-思路-1" class="headerlink" title="1.思路"></a>1.思路</h2><p>依旧上传真正的图片，我发现只有jpg,就再上传，放重放器，改type和后缀，发现是type，后缀有校验，在改后缀的时候，发现是<img src="https://toast145145.github.io/images/image-20261229174915722.png" alt="image-20261229174915722"></p>
+<p>再改成大写也不行，最后想到了.htaccess，然后就上传.htaccess改type,再上传jpg后缀的一句话木马<img src="https://toast145145.github.io/images/image-20261229175319421.png" alt="image-20261229175319421"></p>
+<p>发现可能是对&lt;?的识别，就上传<code>&lt;script language=&quot;php&quot;&gt;@eval($_POST[&#39;a&#39;]);&lt;/script&gt;</code>即可</p>
+<h1 id="五-RoarCTF-2019-Simple-Upload"><a href="#五-RoarCTF-2019-Simple-Upload" class="headerlink" title="五.[RoarCTF 2019]Simple Upload"></a>五.[RoarCTF 2019]Simple Upload</h1><p>1.思路</p>
+<p>这题考的比较新颖，是通过thinkphp版本的漏洞，再通过使用攻击脚本，攻击和爆破该题目，迫于期末考核。所以就先讲一下思路，是参考[WEB漏洞攻防 - 文件上传漏洞 - CTF比赛类应用场景 - <a target="_blank" rel="noopener" href="https://blog.csdn.net/weixin_42250835/article/details/120089518?spm=1001.2101.3001.6650.2&utm_medium=distribute.pc_relevant.none-task-blog-2~default~BlogCommendFromBaidu~activity-2-120089518-blog-104040866.235%5Ev43%5Epc_blog_bottom_relevance_base3&depth_1-utm_source=distribute.pc_relevant.none-task-blog-2~default~BlogCommendFromBaidu~activity-2-120089518-blog-104040866.235%5Ev43%5Epc_blog_bottom_relevance_base3">RoarCTF 2019]Simple Upload-CSDN博客</a></p>
+<p><strong>看代码</strong></p>
+<p>&#96;&lt;?php<br>namespace Home\Controller;</p>
+<p>use Think\Controller;</p>
+<p>class IndexController extends Controller<br>{<br>  public function index()<br>  {<br>    show_source(<strong>FILE</strong>);<br>  }<br>  public function upload()<br>  {<br>    $uploadFile &#x3D; $_FILES[‘file’] ;</p>
+<pre><code>if (strstr(strtolower($uploadFile[&#39;name&#39;]), &quot;.php&quot;) ) &#123;
+  return false;
+&#125;
+
+$upload = new \Think\Upload();// 实例化上传类
+$upload-&gt;maxSize = 4096 ;// 设置附件上传大小
+$upload-&gt;allowExts = array(&#39;jpg&#39;, &#39;gif&#39;, &#39;png&#39;, &#39;jpeg&#39;);// 设置附件上传类型
+$upload-&gt;rootPath = &#39;./Public/Uploads/&#39;;// 设置附件上传目录
+$upload-&gt;savePath = &#39;&#39;;// 设置附件上传子目录
+$info = $upload-&gt;upload() ;
+if(!$info) &#123;// 上传错误提示错误信息
+ $this-&gt;error($upload-&gt;getError());
+ return;
+&#125;else&#123;// 上传成功 获取上传文件信息
+ $url = __ROOT__.substr($upload-&gt;rootPath,1).$info[&#39;file&#39;][&#39;savepath&#39;].$info[&#39;file&#39;][&#39;savename&#39;] ;
+ echo json_encode(array(&quot;url&quot;=&gt;$url,&quot;success&quot;=&gt;1));
+&#125;
+</code></pre>
+<p>  }<br>}&#96;</p>
+<p>通过前面可以知道是thinkphp版本的，可以通过访问不存在的网址，看版本代码</p>
+<p><img src="https://toast145145.github.io/images/image-20261229203006892.png" alt="image-20261229203006892"></p>
+<p>是3.2.4，</p>
+<p>通过上面代码中的 $info &#x3D; $upload-&gt;upload()他这个括号中没有参数，再加上该版本后台是会将网址上面加上按时间编写的一串代码，那如果我们同时上传多个文件（upload下面有好多的文件）且在中间加上一句话木马的话就可以跳过对php的过滤，对后缀的白名单检查。但是在做的时候，发现一句话木马的网址没有显现出来，但是其他都有，就可以比较其他相差几位数，再通过攻击脚本来看哪个是存在的，在通过蚁剑即可。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://toast145145.github.io/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" data-id="cmya3qh0h0012dgth7f23e63s" data-title="文件上传漏洞的题" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-文件上传的题目" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E7%9A%84%E9%A2%98%E7%9B%AE/" class="article-date">
   <time class="dt-published" datetime="2026-12-14T03:01:27.000Z" itemprop="datePublished">2026-12-14</time>
 </a>
     
@@ -93,7 +176,7 @@
         
   
     <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/">文件上传</a>
+      <a class="p-name article-title" href="/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E7%9A%84%E9%A2%98%E7%9B%AE/">文件上传</a>
     </h1>
   
 
@@ -226,7 +309,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" data-id="cmya1vdvw00114cth0ucagvnp" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E7%9A%84%E9%A2%98%E7%9B%AE/" data-id="cmya3qh0h0013dgth2rjm4tqe" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -304,14 +387,14 @@
 <p>所以</p>
 <p><img src="https://toast145145.github.io/images/image-20261213120644227.png" alt="image-20261213120644227"></p>
 <p>#记得将前面的admin改为不可执行的，就出答案了</p>
-<h1 id="五-极客大挑战-2019-EasySQL"><a href="#五-极客大挑战-2019-EasySQL" class="headerlink" title="五.[极客大挑战 2019]EasySQL"></a>五.[极客大挑战 2019]EasySQL</h1><p>先输出admin，admin。F12打开harkbor,先看注入点：一般来说是username后面，但是如果要查找，先在两个后面分别加上‘，看报错，再选择正确的闭合符加上#，结果就是是注入点的会有不一样的显现。<img src="C:\Users\Toast\AppData\Roaming\Typora\typora-user-images\image-20261230162617910.png" alt="image-20261230162617910"></p>
+<h1 id="五-极客大挑战-2019-EasySQL"><a href="#五-极客大挑战-2019-EasySQL" class="headerlink" title="五.[极客大挑战 2019]EasySQL"></a>五.[极客大挑战 2019]EasySQL</h1><p>先输出admin，admin。F12打开harkbor,先看注入点：一般来说是username后面，但是如果要查找，先在两个后面分别加上‘，看报错，再选择正确的闭合符加上#，结果就是是注入点的会有不一样的显现。<img src="https://toast145145.github.io/images/image-20261230162617910.png" alt="image-20261230162617910"></p>
 <p>1.看闭合符</p>
-<p>打单引号，发现<img src="C:\Users\Toast\AppData\Roaming\Typora\typora-user-images\image-20261230162958170.png" alt="image-20261230162958170"></p>
+<p>打单引号，发现<img src="https://toast145145.github.io/images/image-20261230162958170.png" alt="image-20261230162958170"></p>
 <p>得知就是单引号，直接用万能密码admin’ or 1&#x3D;1#</p>
 <p><strong>注意</strong>1.在做这题的时候，我是用admin’ or ‘1’&#x3D;’1#,这样是不对的，因为这个#和前面的1组成的字符串。使#失效</p>
 <p>​		2.对于这个#键，一般是在hackbor上将其url编码，不然在url上就当成了截断点，后面就传不到服务器。</p>
-<h1 id="六-极客大挑战-2019-HardSQL"><a href="#六-极客大挑战-2019-HardSQL" class="headerlink" title="六.[极客大挑战 2019]HardSQL"></a>六.[极客大挑战 2019]HardSQL</h1><p>先看是字符型还是数字型，<img src="C:\Users\Toast\AppData\Roaming\Typora\typora-user-images\image-20261230174919055.png" alt="image-20261230174919055"></p>
-<p>发现是存在过滤。使用字典爆破。<img src="C:\Users\Toast\AppData\Roaming\Typora\typora-user-images\image-20261230175142693.png" alt="image-20261230175142693"></p>
+<h1 id="六-极客大挑战-2019-HardSQL"><a href="#六-极客大挑战-2019-HardSQL" class="headerlink" title="六.[极客大挑战 2019]HardSQL"></a>六.[极客大挑战 2019]HardSQL</h1><p>先看是字符型还是数字型，<img src="https://toast145145.github.io/images/image-20261230174919055.png" alt="image-20261230174919055"></p>
+<p>发现是存在过滤。使用字典爆破。<img src="https://toast145145.github.io/images/image-20261230175142693.png" alt="image-20261230175142693"></p>
 <p>看其长度，不是777就是被过滤了，由此可见报错注入是没有过滤，对于空格，and有过滤，但是没有or的。再加上网页有报错提醒，可以判断是报错注入（通过1’ or 1#进入页面发现没有回显，所以union注入不行）</p>
 <p>有知识点就是&#x3D;可以用like来避免过滤。</p>
 <p>所以1’or(updatexml(1,concat(0x7e,database()),1),1)#</p>
@@ -330,7 +413,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmya1vdv600024cth1b293i9o" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmya3qh090002dgtha6xtdrvc" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -382,7 +465,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmya1vdvf000e4cthda998oyq" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmya3qh0c000edgthedxde1gr" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -429,7 +512,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmya1vdvv000z4cthhcen0r37" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmya3qh0g000ydgthec9uf9rt" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -482,7 +565,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmya1vdvi000k4cth12zt6xbr" data-title="SQL的空格过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmya3qh0d000kdgthhm1v08dt" data-title="SQL的空格过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -527,7 +610,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmya1vdve000c4cth546t7p63" data-title="SQL的and和or过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmya3qh0b000cdgthe6qm4doy" data-title="SQL的and和or过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -584,7 +667,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" data-id="cmya1vdva00064cthclvnan85" data-title="SQL注入过滤注释符绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" data-id="cmya3qh0a0004dgth0qxfggo3" data-title="SQL注入过滤注释符绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -637,7 +720,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84cookie%E6%B3%A8%E5%85%A5/" data-id="cmya1vdvf000d4cthhbk1158c" data-title="SQL的HTTPcookie注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84cookie%E6%B3%A8%E5%85%A5/" data-id="cmya3qh0c000fdgthaggz34vj" data-title="SQL的HTTPcookie注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -682,58 +765,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/" data-id="cmya1vdvb00084cthhkdtclxc" data-title="SQL的HTTP头referer" class="article-share-link"><span class="fa fa-share">分享</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-    <article id="post-SQL的HTTP头uagent注入" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/12/08/SQL%E7%9A%84HTTP%E5%A4%B4uagent%E6%B3%A8%E5%85%A5/" class="article-date">
-  <time class="dt-published" datetime="2026-12-08T11:49:51.000Z" itemprop="datePublished">2026-12-08</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/12/08/SQL%E7%9A%84HTTP%E5%A4%B4uagent%E6%B3%A8%E5%85%A5/">SQL的HTTP头uagent注入</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <h1 id="一-SQL的HTTP头uagent注入"><a href="#一-SQL的HTTP头uagent注入" class="headerlink" title="一.SQL的HTTP头uagent注入"></a>一.SQL的HTTP头uagent注入</h1><p>1.前提</p>
-<p>在post注入时，万能密码无法绕过，且要登录成功</p>
-<ol start="2">
-<li><p>呀</p>
-<p><img src="https://toast145145.github.io/images/image-20261208203149180.png" alt="image-20261208203149180"></p>
-</li>
-</ol>
-<p>因为刚填写的用户名，密码放在库里面时对vagent的审查不严格，所以在这里使用注入：</p>
-<p>因为时post注入，使用抓包工具，<img src="https://toast145145.github.io/images/image-20261208203844328.png" alt="image-20261208203844328"></p>
-<p>输入1’ or updatexml(1,concat(‘~’,(select  database())),3) ,2,3)#</p>
-<p>这里面1‘和，2，3）是迎合标题二中的格式</p>
-<p><img src="https://toast145145.github.io/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-12-08-213141.png" alt="屏幕截图-2026-12-08-213141"></p>
-<p>之后就是老生常谈了</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/08/SQL%E7%9A%84HTTP%E5%A4%B4uagent%E6%B3%A8%E5%85%A5/" data-id="cmya1vdvc00094cthbl5h3qaz" data-title="SQL的HTTP头uagent注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/" data-id="cmya3qh0a0008dgthh9qn3dv0" data-title="SQL的HTTP头referer" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -795,6 +827,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/30/%E5%AF%B9%E4%BA%8ESQL%E6%B3%A8%E5%85%A5%E4%B8%AD%E7%9A%84%E5%B8%B8%E8%A7%81%E8%AF%AD%E5%8F%A5/">对于SQL注入中的常见语句</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/28/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E9%A2%98%E7%9B%AE/">文件包含题目</a>
           </li>
         
@@ -808,10 +844,6 @@
         
           <li>
             <a href="/2026/12/25/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E9%A2%98%E7%9B%AE/">php反序列化的题目</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/">phar反序列化漏洞讲解</a>
           </li>
         
       </ul>

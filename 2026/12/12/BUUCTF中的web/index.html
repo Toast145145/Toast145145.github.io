@@ -34,12 +34,12 @@
 <meta property="og:image" content="https://toast145145.github.io/images/image-20261213115532732.png">
 <meta property="og:image" content="https://toast145145.github.io/images/image-20261213115621889.png">
 <meta property="og:image" content="https://toast145145.github.io/images/image-20261213120644227.png">
-<meta property="og:image" content="c:\Users\Toast\AppData\Roaming\Typora\typora-user-images\image-20261230162617910.png">
-<meta property="og:image" content="c:\Users\Toast\AppData\Roaming\Typora\typora-user-images\image-20261230162958170.png">
-<meta property="og:image" content="c:\Users\Toast\AppData\Roaming\Typora\typora-user-images\image-20261230174919055.png">
-<meta property="og:image" content="c:\Users\Toast\AppData\Roaming\Typora\typora-user-images\image-20261230175142693.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261230162617910.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261230162958170.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261230174919055.png">
+<meta property="og:image" content="https://toast145145.github.io/images/image-20261230175142693.png">
 <meta property="article:published_time" content="2026-12-12T07:11:45.000Z">
-<meta property="article:modified_time" content="2026-12-30T11:08:21.161Z">
+<meta property="article:modified_time" content="2026-12-30T12:19:01.767Z">
 <meta property="article:author" content="Toast145145">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://toast145145.github.io/images/image-20261212153710395.png">
@@ -171,14 +171,14 @@
 <p>所以</p>
 <p><img src="https://toast145145.github.io/images/image-20261213120644227.png" alt="image-20261213120644227"></p>
 <p>#记得将前面的admin改为不可执行的，就出答案了</p>
-<h1 id="五-极客大挑战-2019-EasySQL"><a href="#五-极客大挑战-2019-EasySQL" class="headerlink" title="五.[极客大挑战 2019]EasySQL"></a>五.[极客大挑战 2019]EasySQL</h1><p>先输出admin，admin。F12打开harkbor,先看注入点：一般来说是username后面，但是如果要查找，先在两个后面分别加上‘，看报错，再选择正确的闭合符加上#，结果就是是注入点的会有不一样的显现。<img src="C:\Users\Toast\AppData\Roaming\Typora\typora-user-images\image-20261230162617910.png" alt="image-20261230162617910"></p>
+<h1 id="五-极客大挑战-2019-EasySQL"><a href="#五-极客大挑战-2019-EasySQL" class="headerlink" title="五.[极客大挑战 2019]EasySQL"></a>五.[极客大挑战 2019]EasySQL</h1><p>先输出admin，admin。F12打开harkbor,先看注入点：一般来说是username后面，但是如果要查找，先在两个后面分别加上‘，看报错，再选择正确的闭合符加上#，结果就是是注入点的会有不一样的显现。<img src="https://toast145145.github.io/images/image-20261230162617910.png" alt="image-20261230162617910"></p>
 <p>1.看闭合符</p>
-<p>打单引号，发现<img src="C:\Users\Toast\AppData\Roaming\Typora\typora-user-images\image-20261230162958170.png" alt="image-20261230162958170"></p>
+<p>打单引号，发现<img src="https://toast145145.github.io/images/image-20261230162958170.png" alt="image-20261230162958170"></p>
 <p>得知就是单引号，直接用万能密码admin’ or 1&#x3D;1#</p>
 <p><strong>注意</strong>1.在做这题的时候，我是用admin’ or ‘1’&#x3D;’1#,这样是不对的，因为这个#和前面的1组成的字符串。使#失效</p>
 <p>​		2.对于这个#键，一般是在hackbor上将其url编码，不然在url上就当成了截断点，后面就传不到服务器。</p>
-<h1 id="六-极客大挑战-2019-HardSQL"><a href="#六-极客大挑战-2019-HardSQL" class="headerlink" title="六.[极客大挑战 2019]HardSQL"></a>六.[极客大挑战 2019]HardSQL</h1><p>先看是字符型还是数字型，<img src="C:\Users\Toast\AppData\Roaming\Typora\typora-user-images\image-20261230174919055.png" alt="image-20261230174919055"></p>
-<p>发现是存在过滤。使用字典爆破。<img src="C:\Users\Toast\AppData\Roaming\Typora\typora-user-images\image-20261230175142693.png" alt="image-20261230175142693"></p>
+<h1 id="六-极客大挑战-2019-HardSQL"><a href="#六-极客大挑战-2019-HardSQL" class="headerlink" title="六.[极客大挑战 2019]HardSQL"></a>六.[极客大挑战 2019]HardSQL</h1><p>先看是字符型还是数字型，<img src="https://toast145145.github.io/images/image-20261230174919055.png" alt="image-20261230174919055"></p>
+<p>发现是存在过滤。使用字典爆破。<img src="https://toast145145.github.io/images/image-20261230175142693.png" alt="image-20261230175142693"></p>
 <p>看其长度，不是777就是被过滤了，由此可见报错注入是没有过滤，对于空格，and有过滤，但是没有or的。再加上网页有报错提醒，可以判断是报错注入（通过1’ or 1#进入页面发现没有回显，所以union注入不行）</p>
 <p>有知识点就是&#x3D;可以用like来避免过滤。</p>
 <p>所以1’or(updatexml(1,concat(0x7e,database()),1),1)#</p>
@@ -197,7 +197,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmya1vdv600024cth1b293i9o" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmya3qh090002dgtha6xtdrvc" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -207,7 +207,7 @@
     
 <nav id="article-nav">
   
-    <a href="/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/" id="article-nav-newer" class="article-nav-link-wrap">
+    <a href="/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E7%9A%84%E9%A2%98%E7%9B%AE/" id="article-nav-newer" class="article-nav-link-wrap">
       <strong class="article-nav-caption">前一篇</strong>
       <div class="article-nav-title">
         
@@ -271,6 +271,10 @@
       <ul>
         
           <li>
+            <a href="/2026/12/30/%E5%AF%B9%E4%BA%8ESQL%E6%B3%A8%E5%85%A5%E4%B8%AD%E7%9A%84%E5%B8%B8%E8%A7%81%E8%AF%AD%E5%8F%A5/">对于SQL注入中的常见语句</a>
+          </li>
+        
+          <li>
             <a href="/2026/12/28/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E9%A2%98%E7%9B%AE/">文件包含题目</a>
           </li>
         
@@ -284,10 +288,6 @@
         
           <li>
             <a href="/2026/12/25/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E7%9A%84%E9%A2%98%E7%9B%AE/">php反序列化的题目</a>
-          </li>
-        
-          <li>
-            <a href="/2026/12/24/phar%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E%E8%AE%B2%E8%A7%A3/">phar反序列化漏洞讲解</a>
           </li>
         
       </ul>
