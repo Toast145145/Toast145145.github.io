@@ -150,7 +150,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" data-id="cmya3vic9000zpgth3w0iazgc" data-title="文件上传漏洞的题" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" data-id="cmya6v0fu00154wthdp7w9ztb" data-title="文件上传漏洞的题" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -309,7 +309,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E7%9A%84%E9%A2%98%E7%9B%AE/" data-id="cmya3vica0012pgth8ula7evh" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E7%9A%84%E9%A2%98%E7%9B%AE/" data-id="cmya6v0ft00114wthgcf31vnr" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -405,15 +405,22 @@ if(!$info) &#123;// 上传错误提示错误信息
 <p>爆列~id,username,password</p>
 <p>所以1’or(updatexml(1,concat(0x7e,(select(group_concat(password))from(H4rDsq1)),1),1))#拿到前面后面还没显示。</p>
 <p>再1’or(updatexml(1,concat(0x7e,(select(group_concat((right(password,25))))from(H4rDsq1)),1),1))#</p>
-<p>b2098c4a5c} 拼接</p>
-<p>得到flag</p>
+<p>b2098c4a5c} 拼接得到flag</p>
+<h1 id="七-RootersCTF2019-babyWeb"><a href="#七-RootersCTF2019-babyWeb" class="headerlink" title="七.[RootersCTF2019]babyWeb"></a>七.[RootersCTF2019]babyWeb</h1><p>这题涵盖的知识较多，在这里只去探寻SQL注入相关知识，所以目标是拿到: ‘~admin837461526918364526,john123’</p>
+<p>看页面<img src="https://toast145145.github.io/images/image-20261230213202372.png" alt="image-20261230213202372"></p>
+<p>发现对UNION<code>、</code>SLEEP<code>、</code>‘<code>、</code>“<code>、</code>OR<code>、</code>-<code>、</code>BENCHMARK过滤。则不能使用union联合注入，时间盲注，则考虑报错注入。</p>
+<p><img src="https://toast145145.github.io/images/image-20261230211727289.png" alt="image-20261230211727289"></p>
+<p>报错注入的前面是可以and也可以是or（甚至这题目是可以用||的）上述图片中的0x和后面的数字就是sql_injection16进制化（因为对单引号的敏感，由于<strong>MySQL 4.1 之后，“在字符串上下文自动当成二进制字符串” 这个行为稳定，是 CTF 里这个绕过能用的基础</strong>）就可以将‘sql_injection’换为73716c5f696e6a656374696f6e（这个16进制是不包含<strong>单引号</strong>的，最后要加上0x）</p>
+<p><img src="https://toast145145.github.io/images/image-20261230212630371.png" alt="image-20261230212630371"></p>
+<p><img src="https://toast145145.github.io/images/image-20261230214023534.png" alt="image-20261230214023534"></p>
 <h1 id="—————————总结——————————"><a href="#—————————总结——————————" class="headerlink" title="—————————总结——————————"></a>—————————总结——————————</h1><p>1.就是万能密码是可以用1’ or 1#就可以，因为1就是true。</p>
 <p>2.对于过滤的词，可以是用字典来爆破。</p>
+<p>3.当系统对单引号，双引号敏感是时候，可以通过16进制化绕过。注意：16进制中不用加上引号。16进制编码后记得加上0x让系统识别到</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmya3viby0003pgth4sdfgjud" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmya6v0fl00024wth2q5wg5hh" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -465,7 +472,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmya3vic1000dpgth3yqfhnfk" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmya6v0fo000d4wth2lm06z5w" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -512,7 +519,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmya3vic90010pgtheusp0bte" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmya6v0ft000z4wth4k5q54jg" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -565,7 +572,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmya3vic3000lpgthbmvvbail" data-title="SQL的空格过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmya6v0fp000k4wth58ph7pji" data-title="SQL的空格过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -610,7 +617,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmya3vic0000apgthdzd9anqp" data-title="SQL的and和or过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmya6v0fo000b4wth0fawemqj" data-title="SQL的and和or过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -667,7 +674,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" data-id="cmya3vibz0006pgthe9ed4sz4" data-title="SQL注入过滤注释符绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" data-id="cmya6v0fm00054wth2nz7c4ov" data-title="SQL注入过滤注释符绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -720,7 +727,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84cookie%E6%B3%A8%E5%85%A5/" data-id="cmya3vic1000epgth8vhq5mxe" data-title="SQL的HTTPcookie注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84cookie%E6%B3%A8%E5%85%A5/" data-id="cmya6v0fp000g4wth2nrs4b9u" data-title="SQL的HTTPcookie注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -765,7 +772,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/" data-id="cmya3vic00008pgthct72hc01" data-title="SQL的HTTP头referer" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/" data-id="cmya6v0fn00074wthhyl834zg" data-title="SQL的HTTP头referer" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
