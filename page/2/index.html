@@ -150,7 +150,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" data-id="cmya6v0fu00154wthdp7w9ztb" data-title="文件上传漏洞的题" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E7%9A%84%E9%A2%98/" data-id="cmyegq9mv0010bsth3rg309w4" data-title="文件上传漏洞的题" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -305,11 +305,155 @@ if(!$info) &#123;// 上传错误提示错误信息
 <p>upload-20.php</p>
 <p>复制，粘贴到后面，再改如下</p>
 <p><img src="https://toast145145.github.io/images/image-20261221202555526.png" alt="image-20261221202555526"></p>
+<p>新学一个东西</p>
+<h1 id="user-ini"><a href="#user-ini" class="headerlink" title=".user.ini"></a>.user.ini</h1><p>这个和.htaccess差不多，但是优先选择.htaccess，这个其实是将图片马不能被系统读取的问题解决了。直接讲题目了，不看原理了。</p>
+<p>网站允许上传文件，目录为&#x2F;upload，且目录中有文件（比如说index.php）且可以正常访问。先上传shell.png(里面是一句话木马)，再上传.user.ini，内容是auto_prepend_file&#x3D;shell.png（如果不确定路径使用绝对路径auto_prepend_file&#x3D;&#x2F;var&#x2F;www&#x2F;html&#x2F;upload&#x2F;shell.jpg）意思为在执行该目录中的任意php之前先将shell.png包含在内（就是相当于通过php来读取）然后就访问前面系统有的php文件</p>
+<h1 id="——————————总结——————————"><a href="#——————————总结——————————" class="headerlink" title="——————————总结——————————"></a>——————————总结——————————</h1><p>文件上传漏洞的考点，简单说就是：<strong>文件传到服务器后没有安全处理，导致攻击者能让服务器把上传的文件当成脚本执行，或写入、覆盖任意文件。</strong></p>
+<h2 id="一、上传校验发生在哪些环节"><a href="#一、上传校验发生在哪些环节" class="headerlink" title="一、上传校验发生在哪些环节"></a>一、上传校验发生在哪些环节</h2><table>
+<thead>
+<tr>
+<th>校验环节</th>
+<th>常见检测方式</th>
+<th>常见绕过</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前端</td>
+<td>JS 检查后缀、大小、类型</td>
+<td>删 JS、关闭 JS、抓包去掉前端校验</td>
+</tr>
+<tr>
+<td>MIME</td>
+<td><code>$_FILES[&#39;file&#39;][&#39;type&#39;]</code></td>
+<td>抓包修改 <code>Content-Type</code>，比如改成 <code>image/jpeg</code></td>
+</tr>
+<tr>
+<td>后缀黑名单</td>
+<td>禁止 <code>php</code>、<code>asp</code>、<code>jsp</code></td>
+<td>大小写（<code>.pHp</code>）、双写（<code>.pphphp</code>）、特殊后缀（<code>.php3</code>、<code>.phtml</code>、<code>.phar</code>）、空格或点（<code>.php .</code>、<code>.php.</code>）、<code>::$DATA</code></td>
+</tr>
+<tr>
+<td>后缀白名单</td>
+<td>只允许 <code>jpg</code>、<code>png</code>、<code>gif</code></td>
+<td>双扩展名、<code>%00</code> 截断、解析漏洞、<code>.htaccess</code>、<code>.user.ini</code></td>
+</tr>
+<tr>
+<td>文件内容</td>
+<td>检查文件头、<code>getimagesize()</code>、<code>exif_imagetype()</code></td>
+<td>构造图片马，例如 <code>GIF89a;&lt;?php ...?&gt;</code>、JPEG 或 PNG 正常图片后追加 PHP</td>
+</tr>
+<tr>
+<td>二次处理</td>
+<td>GD 重新生成图片、压缩、转码</td>
+<td>正常图片马可能失效，需要利用 EXIF、注释区、条件竞争或配合解析配置</td>
+</tr>
+<tr>
+<td>WAF、杀软</td>
+<td>查关键字、查 WebShell</td>
+<td>短标签、字符串拼接、编码、免杀马</td>
+</tr>
+</tbody></table>
+<h2 id="二、重点考点清单"><a href="#二、重点考点清单" class="headerlink" title="二、重点考点清单"></a>二、重点考点清单</h2><h3 id="1-后缀过滤"><a href="#1-后缀过滤" class="headerlink" title="1. 后缀过滤"></a>1. 后缀过滤</h3><ul>
+<li>黑名单：大小写、特殊后缀、双写、空格、点、<code>%00</code>、<code>::$DATA</code>、<code>.htaccess</code>、<code>.user.ini</code>。</li>
+<li>白名单：比黑名单难绕过，主要靠<strong>解析漏洞、双扩展名、%00 截断、条件竞争</strong>。</li>
+<li>如果校验只检查<strong>最后一个后缀</strong>，<code>shell.php.jpg</code> 就可能绕过；但检查完整文件名时，<code>shell.php.jpg</code> 可能被拦。</li>
+</ul>
+<h3 id="2-MIME-校验"><a href="#2-MIME-校验" class="headerlink" title="2. MIME 校验"></a>2. MIME 校验</h3><ul>
+<li>服务端只信任请求里的 <code>Content-Type</code> 时，抓包改类型即可。</li>
+<li>你刚才这题就是典型：只允许 <code>image/jpeg</code>，所以 <code>clean.png</code> 必然被拒。</li>
+<li>注意：浏览器对 <code>.jpg</code> 一般发 <code>image/jpeg</code>，对 <code>.png</code> 发 <code>image/png</code>。</li>
+</ul>
+<h3 id="3-内容检测"><a href="#3-内容检测" class="headerlink" title="3. 内容检测"></a>3. 内容检测</h3><ul>
+<li><code>getimagesize()</code>、<code>exif_imagetype()</code>：需要文件真的是图片格式。<ul>
+<li>常见写法：<code>copy clean.jpg+shell.php shell.jpg</code></li>
+<li>或 <code>GIF89a</code> 头 + PHP 代码。</li>
+</ul>
+</li>
+<li>文件内容不检查时，可以随便传带 PHP 代码的假图片。</li>
+<li>二次渲染：图片会被 GD 重新生成，普通图片马会失效，需要单独研究。</li>
+</ul>
+<h3 id="4-解析漏洞"><a href="#4-解析漏洞" class="headerlink" title="4. 解析漏洞"></a>4. 解析漏洞</h3><ul>
+<li><strong>Apache</strong>：多后缀解析、<code>.htaccess</code> 的 <code>AddType</code>、<code>AddHandler</code>。</li>
+<li><strong>Nginx</strong>：路径信息、<code>PATH_INFO</code>、URI 中出现 <code>.php</code> 的解析规则、配置不当。</li>
+<li><strong>IIS</strong>：6.0 分号、目录解析、<code>::$DATA</code>；7.x 也可能有 fastcgi 解析问题。</li>
+<li><strong>PHP-FPM</strong>：Nginx 配置不当导致的解析、<code>CVE-2019-11043</code> 等。</li>
+</ul>
+<h3 id="5-htaccess-与-user-ini"><a href="#5-htaccess-与-user-ini" class="headerlink" title="5. .htaccess 与 .user.ini"></a>5. <code>.htaccess</code> 与 <code>.user.ini</code></h3><ul>
+<li><code>.htaccess</code>（Apache）：让 <code>.jpg</code> 被当 PHP 解析。</li>
+<li><code>.user.ini</code>（PHP-FPM）：<code>auto_prepend_file</code> 自动包含文件。</li>
+<li>前提是上传目录允许这些文件生效，并且服务器对应配置支持。</li>
+</ul>
+<h3 id="6-条件竞争"><a href="#6-条件竞争" class="headerlink" title="6. 条件竞争"></a>6. 条件竞争</h3><ul>
+<li>先上传临时文件，再改名或删除，在校验前访问到临时文件。</li>
+<li>典型：<ul>
+<li>先写后删除；</li>
+<li>先 <code>move</code> 再 <code>rename</code>；</li>
+<li>上传临时文件时直接访问。</li>
+</ul>
+</li>
+<li>常见于 upload-labs Pass-17、Pass-18，需要多线程并发请求。</li>
+</ul>
+<h3 id="7-文件名和保存路径问题"><a href="#7-文件名和保存路径问题" class="headerlink" title="7. 文件名和保存路径问题"></a>7. 文件名和保存路径问题</h3><ul>
+<li><code>../</code> 目录穿越，覆盖或写到其他目录。</li>
+<li>文件名可控时，可能覆盖已有文件、写配置、写定时任务等。</li>
+<li>上传后的目录是否可访问、是否可执行，比文件能否上传本身更关键。</li>
+<li>随机路径、随机文件名能阻止直接预测。</li>
+</ul>
+<h3 id="8-组合题"><a href="#8-组合题" class="headerlink" title="8. 组合题"></a>8. 组合题</h3><ul>
+<li>上传 + 文件包含</li>
+<li>上传 + <code>phar://</code> 反序列化</li>
+<li>上传 + SSRF</li>
+<li>上传 + XSS（存储型）</li>
+<li>上传 + SQL 注入、命令执行</li>
+<li>上传目录可列、可读，能拿到其他文件</li>
+</ul>
+<h2 id="三、做题时的检查顺序"><a href="#三、做题时的检查顺序" class="headerlink" title="三、做题时的检查顺序"></a>三、做题时的检查顺序</h2><ol>
+<li>先正常上传一个 <code>jpg</code>、<code>png</code>、<code>gif</code>，看分别报什么错。（如果是黑名单。就通过爆破找漏掉的关键词）</li>
+<li>抓包查看：<ul>
+<li>文件字段名；</li>
+<li><code>Content-Type</code>；</li>
+<li>服务端是否重命名；</li>
+<li>返回的保存路径。</li>
+</ul>
+</li>
+<li>判断校验点：前端、MIME、后缀、内容，还是二次渲染。</li>
+<li>判断服务器环境：Apache、Nginx、IIS、PHP 版本。</li>
+<li>确认上传后的文件能否访问、能否被解析执行。</li>
+<li>有白名单或内容检测时，考虑图片马、条件竞争、解析漏洞和配置文件。</li>
+</ol>
+<h2 id="四、upload-labs-的对应关系"><a href="#四、upload-labs-的对应关系" class="headerlink" title="四、upload-labs 的对应关系"></a>四、upload-labs 的对应关系</h2><p>大致可以按这个顺序记：</p>
+<ul>
+<li>Pass-01 前端 JS</li>
+<li>Pass-02 MIME</li>
+<li>Pass-03 黑名单特殊后缀</li>
+<li>Pass-04 <code>.htaccess</code></li>
+<li>Pass-05 <code>.user.ini</code></li>
+<li>Pass-06 大小写</li>
+<li>Pass-07 空格</li>
+<li>Pass-08 点</li>
+<li>Pass-09 <code>::$DATA</code></li>
+<li>Pass-10 双写</li>
+<li>Pass-11 和 Pass-12 <code>%00</code> 截断</li>
+<li>Pass-13 图片马加文件包含</li>
+<li>Pass-14 <code>getimagesize</code></li>
+<li>Pass-15 <code>exif_imagetype</code></li>
+<li>Pass-16 二次渲染</li>
+<li>Pass-17、Pass-18 条件竞争</li>
+</ul>
+<h2 id="五、对应你当前这题"><a href="#五、对应你当前这题" class="headerlink" title="五、对应你当前这题"></a>五、对应你当前这题</h2><p>你现在的页面考点很集中：</p>
+<ul>
+<li>后端<strong>只校验 MIME</strong>，要求 <code>image/jpeg</code>；</li>
+<li>不检查真实图片内容；</li>
+<li>只限制最终扩展名不能含 <code>ph</code>；</li>
+<li><code>clean.png</code> 失败是因为浏览器发的 <code>image/png</code> 不在允许范围内；</li>
+<li><code>clean.jpg</code> 按请求本身应当能上传成功。</li>
+</ul>
+<p>如果目标是继续绕过，那么下一步要确认：服务器会不会把 URI 里带 <code>.php</code> 的文件交给 PHP 执行。例如 <code>xxx.php.jpg</code> 这种最终后缀是 <code>jpg</code>、<code>Content-Type</code> 为 <code>image/jpeg</code> 的请求；如果 Nginx 配置和 upload-labs Pass-18 一样，就存在可利用空间；如果标准 Nginx 不解析这类文件，就需要再看 <code>.user.ini</code>、<code>.htaccess</code> 或其他配置。核心考点还是：<strong>MIME 校验 + 只检查最终扩展名 + 上传后解析条件</strong>。</p>
 
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E7%9A%84%E9%A2%98%E7%9B%AE/" data-id="cmya6v0ft00114wthgcf31vnr" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/14/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E7%9A%84%E9%A2%98%E7%9B%AE/" data-id="cmyegq9mw0015bsthhiwn8cf9" data-title="文件上传" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -420,7 +564,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmya6v0fl00024wth2q5wg5hh" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/BUUCTF%E4%B8%AD%E7%9A%84web/" data-id="cmyegq9ml0001bsthf9f7dqjp" data-title="BUUCTF中的web" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -472,7 +616,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmya6v0fo000d4wth2lm06z5w" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/SQL%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%B3%A8%E5%85%A5/" data-id="cmyegq9mp000ebsthg7h4fvh6" data-title="SQL的二次注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -519,7 +663,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmya6v0ft000z4wth4k5q54jg" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/12/sql%E9%A2%98%E7%9B%AE/" data-id="cmyegq9mv000zbsth2yb06bxi" data-title="sql题目" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -572,7 +716,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmya6v0fp000k4wth58ph7pji" data-title="SQL的空格过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84%E7%A9%BA%E6%A0%BC%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmyegq9mr000kbsth8q5866te" data-title="SQL的空格过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -617,7 +761,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmya6v0fo000b4wth0fawemqj" data-title="SQL的and和or过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/10/SQL%E7%9A%84and%E5%92%8Cor%E8%BF%87%E6%BB%A4%E7%BB%95%E8%BF%87/" data-id="cmyegq9mp000cbsth5v3h33ar" data-title="SQL的and和or过滤绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -674,7 +818,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" data-id="cmya6v0fm00054wth2nz7c4ov" data-title="SQL注入过滤注释符绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E6%B3%A8%E5%85%A5%E8%BF%87%E6%BB%A4%E6%B3%A8%E9%87%8A%E7%AC%A6%E7%BB%95%E8%BF%87/" data-id="cmyegq9mn0005bsthfg329oge" data-title="SQL注入过滤注释符绕过" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -727,7 +871,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84cookie%E6%B3%A8%E5%85%A5/" data-id="cmya6v0fp000g4wth2nrs4b9u" data-title="SQL的HTTPcookie注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84cookie%E6%B3%A8%E5%85%A5/" data-id="cmyegq9mp000dbsth1r1ka6ew" data-title="SQL的HTTPcookie注入" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -772,7 +916,7 @@ if(!$info) &#123;// 上传错误提示错误信息
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/" data-id="cmya6v0fn00074wthhyl834zg" data-title="SQL的HTTP头referer" class="article-share-link"><span class="fa fa-share">分享</span></a>
+      <a data-url="https://toast145145.github.io/2026/12/09/SQL%E7%9A%84HTTP%E5%A4%B4referer/" data-id="cmyegq9mo0007bsth3acb0ua6" data-title="SQL的HTTP头referer" class="article-share-link"><span class="fa fa-share">分享</span></a>
       
       
       
@@ -866,7 +1010,7 @@ if(!$info) &#123;// 上传错误提示错误信息
   <div class="outer">
     <div id="footer-info" class="inner">
       
-      &copy; 2026 Toast145145<br>
+      &copy; 2027 Toast145145<br>
       Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
     </div>
   </div>
